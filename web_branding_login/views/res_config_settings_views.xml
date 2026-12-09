@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Settings > Brand Kit: the login page is part of each theme. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.view.form.inherit.web_branding_login</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_branding.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <setting id="branding_login_setting" position="inside">
+                <div
+                    class="content-group mt-2"
+                    invisible="not module_web_branding_login"
+                >
+                    <div class="text-muted small">
+                        Set in each theme (Login tab), previewed and applied with it.
+                    </div>
+                    <button
+                        name="%(web_branding.branding_theme_action)d"
+                        type="action"
+                        string="Open themes"
+                        icon="oi-arrow-right"
+                        class="btn-link ps-0"
+                    />
+                </div>
+            </setting>
+        </field>
+    </record>
+</odoo>

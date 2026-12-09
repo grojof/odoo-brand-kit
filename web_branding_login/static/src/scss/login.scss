@@ -1,0 +1,110 @@
+// Copyright 2026 Guillermo Rojo
+// License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+//
+// Four login styles: card, split, sidebar, minimal. The markup is Odoo's
+// login layout plus a background pane inserted before the content.
+
+$o-brand-kit-login-panel-width: 460px;
+
+.o_web_branding_login {
+    main {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    .o_web_branding_login_content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        justify-content: center;
+        padding: 3rem 1.5rem;
+    }
+
+    .o_web_branding_login_pane {
+        background-color: $gray-200;
+        background-position: center;
+        background-size: cover;
+    }
+
+    // Odoo centres the card with auto margins, which makes a flex item shrink
+    // to its content: give it the full width, capped by its max-width.
+    .card.o_database_list {
+        width: 100%;
+    }
+
+    .card > .card-body {
+        padding: 2.5rem 2.25rem;
+    }
+}
+
+// Card: elevated card over the page or over a full-screen background.
+.o_web_branding_login_card {
+    .o_web_branding_login_pane {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+    }
+
+    .o_web_branding_login_elevated {
+        background-color: $white;
+        border-radius: $border-radius-lg;
+    }
+}
+
+// Split: brand panel on one side, the form on white on the other.
+.o_web_branding_login_split {
+    .o_web_branding_login_pane {
+        display: flex;
+        flex: 0 0 55%;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 4rem;
+    }
+
+    .o_web_branding_login_panel_heading {
+        max-width: 32rem;
+    }
+
+    .o_web_branding_login_content {
+        background-color: $white;
+    }
+
+    &.o_web_branding_login_form_left main {
+        flex-direction: row-reverse;
+    }
+
+    @include media-breakpoint-down(lg) {
+        .o_web_branding_login_pane {
+            display: none;
+        }
+    }
+}
+
+// Sidebar: full-screen background, the form in a white panel docked to a side.
+.o_web_branding_login_sidebar {
+    .o_web_branding_login_pane {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+    }
+
+    // The content is Odoo's Bootstrap .container, centred with auto margins:
+    // dock it to the chosen edge instead.
+    .o_web_branding_login_content {
+        flex: 0 0 $o-brand-kit-login-panel-width;
+        max-width: 100%;
+        margin-right: auto;
+        margin-left: 0;
+        background-color: $white;
+        box-shadow: 0 0 2.5rem rgba($black, 0.25);
+    }
+
+    &.o_web_branding_login_form_right .o_web_branding_login_content {
+        margin-right: 0;
+        margin-left: auto;
+    }
+}
+
+// Minimal: Odoo's markup on a white page; no extra rule is needed.

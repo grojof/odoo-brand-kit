@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        Four login styles (card, split, sidebar, minimal) built on Odoo's own
+        login layout. No node is replaced, so the anchors other login modules
+        rely on (auth_signup, auth_oauth, auth_passkey) stay in place: the
+        container and the card get classes, a background pane is inserted
+        before the container, and the layout itself is CSS (flex on <main>).
+    -->
+    <template
+        id="login_layout"
+        inherit_id="web.login_layout"
+        name="Brand Kit: login layout"
+    >
+        <xpath expr="//t[@t-set='body_classname']" position="after">
+            <t
+                t-set="branding_login"
+                t-value="request.env['web.branding.login'].sudo()._get_login_options()"
+            />
+            <t
+                t-set="body_classname"
+                t-value="'%s o_web_branding_login o_web_branding_login_%s o_web_branding_login_form_%s' % (body_classname if branding_login['layout'] == 'card' else 'bg-white', branding_login['layout'], branding_login['side'])"
+            />
+            <t
+                t-set="disable_footer"
+                t-value="disable_footer or (branding_login['hide_powered_by'] and (disable_database_manager or not branding_login['show_db_manager']))"
+            />
+        </xpath>
+        <xpath
+            expr="//div[hasclass('container')][hasclass('py-5')]"
+            position="attributes"
+        >
+            <attribute
+                name="class"
+                remove="py-5"
+                add="o_web_branding_login_content"
+                separator=" "
+            />
+        </xpath>
+        <xpath expr="//div[hasclass('o_web_branding_login_content')]" position="before">
+            <div
+                t-if="branding_login['background_style']"
+                class="o_web_branding_login_pane"
+                t-att-style="branding_login['panel_style']"
+            >
+                <div
+                    t-if="branding_login['heading_on_panel'] and (branding_login['title'] or branding_login['subtitle'])"
+                    class="o_web_branding_login_panel_heading"
+                >
+                    <h1
+                        t-if="branding_login['title']"
+                        class="display-6 fw-bold mb-2"
+                        t-esc="branding_login['title']"
+                    />
+                    <p
+                        t-if="branding_login['subtitle']"
+                        class="lead mb-0"
+                        t-esc="branding_login['subtitle']"
+                    />
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('card-body')]/.." position="attributes">
+            <attribute name="style">max-width: 400px;</attribute>
+            <attribute
+                name="t-attf-class"
+            >card border-0 mx-auto {{ 'o_web_branding_login_elevated shadow' if branding_login['layout'] == 'card' else 'bg-transparent' }} {{login_card_classes}} o_database_list</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('card-body')]/div[1]" position="attributes">
+            <attribute name="t-if">branding_login['show_logo']</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('card-body')]/div[1]/img" position="attributes">
+            <attribute name="t-attf-src" />
+            <attribute
+                name="t-att-src"
+            >branding_login['logo_url'] or '/web/binary/company_logo' + ('?dbname=' + db if db else '')</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('card-body')]/div[1]" position="after">
+            <div
+                t-if="not branding_login['heading_on_panel'] and (branding_login['title'] or branding_login['subtitle'])"
+                class="o_web_branding_login_heading text-center mb-4"
+            >
+                <h4
+                    t-if="branding_login['title']"
+                    class="mb-1"
+                    t-esc="branding_login['title']"
+                />
+                <p
+                    t-if="branding_login['subtitle']"
+                    class="text-muted small mb-0"
+                    t-esc="branding_login['subtitle']"
+                />
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-if='not disable_database_manager']" position="attributes">
+            <attribute
+                name="t-if"
+            >not disable_database_manager and branding_login['show_db_manager']</attribute>
+        </xpath>
+        <xpath expr="//a[@href='/web/database/manager']" position="attributes">
+            <attribute name="class" />
+            <attribute
+                name="t-att-class"
+            >None if branding_login['hide_powered_by'] else 'border-end pe-2 me-1'</attribute>
+        </xpath>
+        <xpath
+            expr="//a[starts-with(@href, 'https://www.odoo.com')]"
+            position="attributes"
+        >
+            <attribute name="t-if">not branding_login['hide_powered_by']</attribute>
+        </xpath>
+    </template>
+
+    <template id="login" inherit_id="web.login" name="Brand Kit: login form">
+        <!--
+            Odoo hides the form for a logged-in visitor and shows a user switch
+            that needs JavaScript; previews run without scripts, so they show
+            the form instead.
+        -->
+        <xpath expr="//form[@role='form']" position="attributes">
+            <attribute
+                name="t-attf-class"
+            >oe_login_form #{'' if login or request.env['web.branding.login'].sudo()._is_previewing() else 'd-none'}</attribute>
+        </xpath>
+        <xpath
+            expr="//div[@t-if='databases and len(databases) &gt; 1']"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >databases and len(databases) &gt; 1 and request.env['web.branding.login'].sudo()._get_login_options()['show_db_manager']</attribute>
+        </xpath>
+    </template>
+</odoo>

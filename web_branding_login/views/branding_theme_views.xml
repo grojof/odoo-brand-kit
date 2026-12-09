@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="branding_theme_view_form" model="ir.ui.view">
+        <field name="name">web.branding.theme.form.login</field>
+        <field name="model">web.branding.theme</field>
+        <field name="inherit_id" ref="web_branding.branding_theme_view_form" />
+        <field name="arch" type="xml">
+            <page name="identity" position="after">
+                <page string="Login" name="login">
+                    <group>
+                        <field
+                            name="login_layout"
+                            widget="radio"
+                            options="{'horizontal': true}"
+                            readonly="is_preset"
+                        />
+                        <field
+                            name="login_side"
+                            widget="radio"
+                            options="{'horizontal': true}"
+                            readonly="is_preset"
+                            invisible="login_layout not in ('split', 'sidebar')"
+                        />
+                        <field
+                            name="login_background"
+                            widget="radio"
+                            readonly="is_preset"
+                            invisible="login_layout == 'minimal'"
+                        />
+                        <field
+                            name="login_background_color"
+                            widget="branding_color"
+                            readonly="is_preset"
+                            invisible="login_layout == 'minimal' or login_background not in ('color', 'gradient')"
+                        />
+                        <field
+                            name="login_background_image"
+                            widget="image"
+                            readonly="is_preset"
+                            class="o_web_branding_image_field"
+                            invisible="login_layout == 'minimal' or login_background != 'image'"
+                        />
+                        <field
+                            name="login_show_logo"
+                            widget="boolean_toggle"
+                            readonly="is_preset"
+                        />
+                        <field
+                            name="login_title"
+                            readonly="is_preset"
+                            placeholder="e.g. Welcome back"
+                        />
+                        <field name="login_subtitle" readonly="is_preset" />
+                        <field
+                            name="login_hide_powered_by"
+                            widget="boolean_toggle"
+                            readonly="is_preset"
+                        />
+                        <field
+                            name="login_db_manager"
+                            widget="radio"
+                            readonly="is_preset"
+                        />
+                        <field
+                            name="login_db_manager_ips"
+                            readonly="is_preset"
+                            invisible="login_db_manager != 'ip'"
+                            required="login_db_manager == 'ip'"
+                            placeholder="e.g. 10.0.0.0/8, 192.168.1.20"
+                        />
+                    </group>
+                    <p class="text-muted small mb-0">
+                        Images are shown in the preview once the theme is saved. Hiding the
+                        database links does not block the database manager: set
+                        list_db = False in the server configuration for that.
+                    </p>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>
