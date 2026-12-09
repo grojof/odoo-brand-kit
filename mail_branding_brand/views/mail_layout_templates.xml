@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        Emails of a brand with its own email style: the brand's name and contact
+        details where Odoo prints the company's (``branding['details']`` is set
+        only for brands), and the brand's logo in light emails. Odoo's nodes get
+        an added condition only; ``company`` stays the company.
+    -->
+    <template id="owner_details" name="Brand Kit: brand contact details">
+        <b t-out="branding['name']" style="font-size:11px;" />
+        <br />
+        <div style="color: #999999; margin-top:2px; font-size:11px;">
+            <t t-foreach="branding['details']['lines']" t-as="line">
+                <a
+                    t-if="line[1]"
+                    t-att-href="line[1]"
+                    style="text-decoration:none; color: #999999;"
+                    t-out="line[0]"
+                />
+                <t t-else="" t-out="line[0]" />
+                <t t-if="not line_last"> | </t>
+            </t>
+        </div>
+    </template>
+
+    <template
+        id="mail_notification_layout"
+        inherit_id="mail.mail_notification_layout"
+        name="Brand Kit: notification layout, brands"
+    >
+        <xpath expr="//b[@t-out='company.name']" position="before">
+            <t
+                t-if="branding and branding['details']"
+                t-call="mail_branding_brand.owner_details"
+            />
+        </xpath>
+        <xpath expr="//b[@t-out='company.name']" position="attributes">
+            <attribute name="t-if">not (branding and branding['details'])</attribute>
+        </xpath>
+        <xpath
+            expr="//b[@t-out='company.name']/following-sibling::p[1]"
+            position="attributes"
+        >
+            <attribute name="t-if">not (branding and branding['details'])</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="mail_notification_light"
+        inherit_id="mail.mail_notification_light"
+        name="Brand Kit: light layout, brands"
+    >
+        <xpath expr="//b[@t-out='company.name']" position="before">
+            <t
+                t-if="branding and branding['details']"
+                t-call="mail_branding_brand.owner_details"
+            />
+        </xpath>
+        <xpath expr="//b[@t-out='company.name']" position="attributes">
+            <attribute name="t-if">not (branding and branding['details'])</attribute>
+        </xpath>
+        <xpath
+            expr="//b[@t-out='company.name']/following-sibling::div[1]"
+            position="attributes"
+        >
+            <attribute name="t-if">not (branding and branding['details'])</attribute>
+        </xpath>
+        <!-- The logo of the email's owner (the company's own address otherwise). -->
+        <xpath
+            expr="//td[@t-if='company and not company.uses_default_logo']/img"
+            position="attributes"
+        >
+            <attribute
+                name="t-att-src"
+            >branding['logo_url'] if branding else '/logo.png?company=%s' % company.id</attribute>
+            <attribute
+                name="t-att-alt"
+            >branding['name'] if branding else company.name</attribute>
+        </xpath>
+    </template>
+</odoo>
