@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:38+0000\n"
-"PO-Revision-Date: 2026-12-09 13:38+0000\n"
+"POT-Creation-Date: 2026-12-09 15:03+0000\n"
+"PO-Revision-Date: 2026-12-09 15:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -35,6 +35,13 @@ msgstr ""
 #. module: base_branding
 #: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
 msgid ""
+"<i class=\"oi oi-arrow-right\"/> How-to: secure and brand\n"
+"                                the database manager"
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
 "A brand with a layout of its own styles its documents (invoices, quotations,"
 " delivery slips, contracts); the others keep the company's style."
 msgstr ""
@@ -47,11 +54,76 @@ msgid ""
 msgstr ""
 
 #. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_restriction__filter
+msgid "A database filter"
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "A strong admin_passwd (master password)."
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__available
+msgid "Available, not loaded server-wide"
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Behind a reverse proxy (proxy_mode):\n"
+"                                    <b invisible=\"not branding_dbm_proxy_mode\">yes</b>\n"
+"                                    <b invisible=\"branding_dbm_proxy_mode\">no</b>"
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Behind a reverse proxy, proxy_mode = True and block\n"
+"                                    /web/database/ there."
+msgstr ""
+
+#. module: base_branding
 #: model:ir.actions.act_window,name:base_branding.action_branding_configuration
 #: model:ir.model,name:base_branding.model_base_branding
 #: model:ir.ui.menu,name:base_branding.menu_branding_root
 #: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
 msgid "Brand Kit"
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Brand the database manager"
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_default_password
+msgid "Branding Dbm Default Password"
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_enabled
+msgid "Branding Dbm Enabled"
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_module_state
+msgid "Branding Dbm Module State"
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_proxy_mode
+msgid "Branding Dbm Proxy Mode"
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_restriction
+msgid "Branding Dbm Restriction"
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_snippet
+msgid "Branding Dbm Snippet"
 msgstr ""
 
 #. module: base_branding
@@ -120,6 +192,26 @@ msgstr ""
 #. module: base_branding
 #: model:ir.model,name:base_branding.model_res_config_settings
 msgid "Config Settings"
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Database manager"
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Database manager:\n"
+"                                    <b invisible=\"not branding_dbm_enabled\">enabled</b>\n"
+"                                    <b invisible=\"branding_dbm_enabled\">\n"
+"                                        disabled (list_db = False)\n"
+"                                    </b>"
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Databases restricted by:"
 msgstr ""
 
 #. module: base_branding
@@ -197,6 +289,35 @@ msgid "Interface theme"
 msgstr ""
 
 #. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"It is listed in server_wide_modules but could not be\n"
+"                                loaded: check the server log."
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Lines for odoo.conf, with the name and colour of the\n"
+"                                applied theme (restart the server afterwards):"
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__not_loaded
+msgid "Listed server-wide but not loaded"
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__enabled
+msgid "Loaded and enabled"
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__disabled
+msgid "Loaded, branding disabled"
+msgstr ""
+
+#. module: base_branding
 #: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_web_branding_login
 msgid "Login page"
 msgstr ""
@@ -209,6 +330,11 @@ msgstr ""
 #. module: base_branding
 #: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
 msgid "Menus and Odoo references"
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Module:"
 msgstr ""
 
 #. module: base_branding
@@ -242,11 +368,33 @@ msgid "No Odoo online services"
 msgstr ""
 
 #. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__missing
+msgid "Not in the addons path"
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_restriction__none
+msgid "Not restricted"
+msgstr ""
+
+#. module: base_branding
 #: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
 msgid ""
 "Odoo Enterprise: the weekly report is still sent (the\n"
 "                                subscription check depends on it); only the menus\n"
 "                                change."
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Odoo's own settings protect the database manager; the branding module never "
+"replaces them."
+msgstr ""
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_restriction__name
+msgid "One database name"
 msgstr ""
 
 #. module: base_branding
@@ -259,6 +407,11 @@ msgstr ""
 msgid ""
 "Printed documents (invoices, quotations, delivery slips…): a general style "
 "and what each type of document changes, with a live preview."
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Recommended for production"
 msgstr ""
 
 #. module: base_branding
@@ -320,8 +473,33 @@ msgstr ""
 #. module: base_branding
 #: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
 msgid ""
+"The database selector and manager (/web/database/...) run before any "
+"database is chosen, so they are configured in the server configuration file "
+"(odoo.conf, restart needed), not here. What follows is the configuration of "
+"the server process answering this page."
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
 "The design around every email: header, logo, footer and \"Powered by\", with"
 " a preview. The text of each email stays in its email template."
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"The master password is still Odoo's default:\n"
+"                                    anyone reaching the database manager can manage\n"
+"                                    every database. Set admin_passwd in odoo.conf."
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"The module web_database_manager_branding shows your name, logo and colour on"
+" these screens. It is loaded server-wide (every database of the server) and "
+"enabled in odoo.conf; it cannot be installed from here."
 msgstr ""
 
 #. module: base_branding
@@ -335,6 +513,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/base_branding/static/src/editor/theme_colors_button.xml:0
 msgid "Theme colours"
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "This server"
 msgstr ""
 
 #. module: base_branding
@@ -368,4 +551,25 @@ msgstr ""
 #. module: base_branding
 #: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
 msgid "What every user sees when working in Odoo and before signing in."
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Who can reach the database manager. It can create, copy, restore and delete "
+"every database of the server."
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"dbfilter (or db_name) so each address serves its\n"
+"                                    database only."
+msgstr ""
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"list_db = False: no database list and no manager,\n"
+"                                    including its API."
 msgstr ""

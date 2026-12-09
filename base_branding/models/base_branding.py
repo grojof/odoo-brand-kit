@@ -17,3 +17,10 @@ class BaseBranding(models.AbstractModel):
         theme module is installed or no theme is applied (the button is then
         hidden). Extended by web_branding."""
         return False, False
+
+    @api.model
+    def _database_manager_values(self):
+        """Values of the applied theme for the database manager snippet:
+        ``{"name": ..., "primary_color": ...}``; empty without a theme module.
+        Extended by web_branding."""
+        return {}

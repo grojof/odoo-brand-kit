@@ -4,6 +4,8 @@
 from odoo import api, fields, models
 from odoo.release import version_info
 
+from . import database_manager
+
 
 class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
@@ -62,6 +64,49 @@ class ResConfigSettings(models.TransientModel):
         default=lambda self: self.env["ir.module.module"]._get("website").state
         == "installed"
     )
+
+    # Database manager (read from the server configuration; read-only).
+    branding_dbm_enabled = fields.Boolean(
+        default=lambda self: database_manager.manager_enabled()
+    )
+    branding_dbm_restriction = fields.Selection(
+        [
+            ("filter", "A database filter"),
+            ("name", "One database name"),
+            ("none", "Not restricted"),
+        ],
+        default=lambda self: database_manager.restriction(),
+    )
+    branding_dbm_proxy_mode = fields.Boolean(
+        default=lambda self: database_manager.proxy_mode()
+    )
+    branding_dbm_default_password = fields.Boolean(
+        default=lambda self: self._branding_dbm_default_password()
+    )
+    branding_dbm_module_state = fields.Selection(
+        [
+            ("missing", "Not in the addons path"),
+            ("available", "Available, not loaded server-wide"),
+            ("not_loaded", "Listed server-wide but not loaded"),
+            ("disabled", "Loaded, branding disabled"),
+            ("enabled", "Loaded and enabled"),
+        ],
+        default=lambda self: database_manager.module_state(),
+    )
+    branding_dbm_snippet = fields.Text(
+        default=lambda self: database_manager.snippet(
+            self.env["base.branding"]._database_manager_values()
+        )
+    )
+
+    @api.model
+    def _branding_dbm_default_password(self):
+        # Only when the manager is enabled (otherwise it does not matter) and
+        # for system users (the check costs about 0.4 s, defaults run for anyone
+        # opening Settings).
+        if not database_manager.manager_enabled() or not self.env.user._is_system():
+            return False
+        return database_manager.default_master_password()
 
     @api.model
     def _branding_is_enterprise(self):

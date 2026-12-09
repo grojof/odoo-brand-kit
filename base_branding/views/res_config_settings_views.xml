@@ -236,6 +236,116 @@
                             </div>
                         </setting>
                     </block>
+                    <!--
+                        Read-only: the database selector and manager run without a
+                        database, so they are configured in the server
+                        configuration file (odoo.conf), never here.
+                    -->
+                    <block
+                        title="Database manager"
+                        name="branding_database_manager"
+                        help="The database selector and manager (/web/database/...) run before any database is chosen, so they are configured in the server configuration file (odoo.conf, restart needed), not here. What follows is the configuration of the server process answering this page."
+                    >
+                        <setting
+                            id="branding_dbm_status_setting"
+                            string="This server"
+                            help="Who can reach the database manager. It can create, copy, restore and delete every database of the server."
+                        >
+                            <div class="mt-2">
+                                <div>
+                                    Database manager:
+                                    <b invisible="not branding_dbm_enabled">enabled</b>
+                                    <b invisible="branding_dbm_enabled">
+                                        disabled (list_db = False)
+                                    </b>
+                                </div>
+                                <div>
+                                    Databases restricted by:
+                                    <field
+                                    name="branding_dbm_restriction"
+                                    readonly="1"
+                                    class="fw-bold w-auto"
+                                />
+                                </div>
+                                <div>
+                                    Behind a reverse proxy (proxy_mode):
+                                    <b invisible="not branding_dbm_proxy_mode">yes</b>
+                                    <b invisible="branding_dbm_proxy_mode">no</b>
+                                </div>
+                                <div
+                                    class="text-danger mt-2"
+                                    invisible="not branding_dbm_default_password"
+                                >
+                                    The master password is still Odoo's default:
+                                    anyone reaching the database manager can manage
+                                    every database. Set admin_passwd in odoo.conf.
+                                </div>
+                            </div>
+                        </setting>
+                        <setting
+                            id="branding_dbm_production_setting"
+                            string="Recommended for production"
+                            help="Odoo's own settings protect the database manager; the branding module never replaces them."
+                        >
+                            <ul class="mt-2 ps-3 mb-2">
+                                <li>
+                                    list_db = False: no database list and no manager,
+                                    including its API.
+                                </li>
+                                <li>
+                                    dbfilter (or db_name) so each address serves its
+                                    database only.
+                                </li>
+                                <li>A strong admin_passwd (master password).</li>
+                                <li>
+                                    Behind a reverse proxy, proxy_mode = True and block
+                                    /web/database/ there.
+                                </li>
+                            </ul>
+                            <a
+                                href="https://github.com/grojof/odoo-brand-kit/blob/18.0/docs/database-manager.md"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                <i class="oi oi-arrow-right" /> How-to: secure and brand
+                                the database manager
+                            </a>
+                        </setting>
+                        <setting
+                            id="branding_dbm_module_setting"
+                            string="Brand the database manager"
+                            help="The module web_database_manager_branding shows your name, logo and colour on these screens. It is loaded server-wide (every database of the server) and enabled in odoo.conf; it cannot be installed from here."
+                        >
+                            <div class="mt-2">
+                                Module:
+                                <field
+                                name="branding_dbm_module_state"
+                                readonly="1"
+                                class="fw-bold w-auto"
+                            />
+                            </div>
+                            <div
+                                class="text-danger mt-1"
+                                invisible="branding_dbm_module_state != 'not_loaded'"
+                            >
+                                It is listed in server_wide_modules but could not be
+                                loaded: check the server log.
+                            </div>
+                            <div
+                                class="mt-2"
+                                invisible="branding_dbm_module_state == 'missing'"
+                            >
+                                Lines for odoo.conf, with the name and colour of the
+                                applied theme (restart the server afterwards):
+                                <field
+                                name="branding_dbm_snippet"
+                                readonly="1"
+                                widget="CopyClipboardText"
+                                class="d-block mt-1 o_base_branding_snippet"
+                            />
+                            </div>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>

@@ -37,3 +37,11 @@
     overflow: hidden;
     border-radius: $o-border-radius;
 }
+
+// Lines to copy into odoo.conf (Database manager block): kept as written.
+.o_base_branding_snippet {
+    font-family: $font-family-monospace;
+    font-size: 0.8rem;
+    white-space: pre;
+    overflow-x: auto;
+}
