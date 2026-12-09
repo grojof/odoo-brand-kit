@@ -52,6 +52,13 @@ jobs:
             exclude: "report_branding_brand,mail_branding_brand"
             name: test with Odoo
             makepot: "false"
+          # Local change: the theme and login with OCA web_dark_mode and
+          # web_responsive installed (their own tests are not run here).
+          - container: ghcr.io/oca/oca-ci/py3.10-odoo18.0:latest
+            include: "web_branding,web_branding_login"
+            name: test with Odoo (OCA web)
+            makepot: "false"
+            oca_web: "web_dark_mode,web_responsive"
     services:
       postgres:
         image: postgres:12
@@ -77,6 +84,13 @@ jobs:
         run: manifestoo -d . check-dev-status --default-dev-status=Beta
       - name: Initialize test db
         run: oca_init_test_database
+      - name: Install OCA web modules
+        if: ${{ matrix.oca_web }}
+        env:
+          OCA_WEB: ${{ matrix.oca_web }}
+        run: >-
+          odoo -d "${PGDATABASE}" -i "${OCA_WEB}"
+          --http-interface=127.0.0.1 --stop-after-init
       - name: Run tests
         run: oca_run_tests
       - name: Upload screenshots from JS tests

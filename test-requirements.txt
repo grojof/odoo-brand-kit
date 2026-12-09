@@ -1,0 +1,3 @@
+# Cross tests (job "test with Odoo (OCA web)"); pinned to the 18.0 series.
+odoo-addon-web_dark_mode==18.0.*
+odoo-addon-web_responsive==18.0.*
