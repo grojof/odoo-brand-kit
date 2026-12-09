@@ -43,17 +43,21 @@ flowchart TB
         racc["report_branding_account<br/>_sale · _stock · _purchase"]
         mail["mail_branding"]
     end
+    subgraph standalone["Standalone (installed from the hub)"]
+        chat["mail_chat_visibility"]
+        dbm["web_database_manager_branding<br/>(server-wide, opt-in)"]
+    end
+    brand["report_branding_brand<br/>mail_branding_brand<br/>(OCA/brand)"]
     subgraph later["Planned"]
-        dbm["web_database_manager_branding<br/>(server-wide)"]
         compat["web_responsive_branding<br/>web_dark_mode_branding"]
-        brand["report_branding_brand<br/>mail_branding_brand<br/>(OCA/brand)"]
     end
     theme --> hub
     login --> theme
     report --> hub
     racc --> report
     mail --> hub
-    dbm --> hub
+    hub -. explains .-> chat
+    hub -. explains .-> dbm
     compat --> theme
     brand --> report
     brand --> mail
@@ -62,7 +66,8 @@ flowchart TB
     classDef bridge fill:#fef3c7,stroke:#d97706,color:#78350f
     class hub core
     class theme,login,report,mail main
-    class racc,dbm,compat,brand bridge
+    class racc,compat,brand bridge
+    class chat,dbm main
 ```
 
 | Module                                                                   | Purpose                                                                                                                                                                                                                     | Depends on                        |
@@ -76,7 +81,7 @@ flowchart TB
 | `report_branding_stock`                                                  | Document types: delivery slips, picking operations                                                                                                                                                                          | report, `stock`                   |
 | `report_branding_purchase`                                               | Document types: purchase orders, requests for quotation                                                                                                                                                                     | report, `purchase`                |
 | `mail_branding`                                                          | Options of Odoo's email layouts (header band, logo height, footer text, "Powered by", email colours) with a preview of fictitious emails; links to Odoo's email templates                                                   | hub, `mail`, `auth_signup`        |
-| `web_database_manager_branding` (planned)                                | Server-wide: branding and gating of `/web/database/*` from `odoo.conf` keys; inert until enabled                                                                                                                            | hub                               |
+| `web_database_manager_branding`                                          | Server-wide, opt-in: branding of `/web/database/*` from `odoo.conf` keys, no gating ([ADR-0021](decisions/0021-database-manager-branding-only.md))                                                                          | `web` only                        |
 | `web_responsive_branding`, `web_dark_mode_branding` (planned, if needed) | Palette tokens / ordering fixes for OCA `web_responsive` and `web_dark_mode`                                                                                                                                                | theme, OCA module                 |
 | `report_branding_brand`, `mail_branding_brand`                           | Per-brand documents and emails with OCA/brand ([ADR-0018](decisions/0018-styles-per-brand.md))                                                                                                                              | report or mail, OCA brand modules |
 | `mail_chat_visibility`                                                   | Hides the chat from users who cannot see the Discuss app ([ADR-0019](decisions/0019-menus-through-oca-visibility-restriction.md))                                                                                           | `mail`                            |
@@ -97,7 +102,7 @@ Not built, reused from the OCA instead and installed from the hub: menu visibili
 | 4   | Reports                   | `report_branding` and its document type bridges (`_account`, `_sale`, `_stock`, `_purchase`)                                        |
 | 5   | Email                     | `mail_branding`                                                                                                                     |
 | 6   | Menus and Odoo references | Hub block for OCA menu visibility and debranding, `mail_chat_visibility`, application name in dialogs, public pages colours (done)  |
-| 7   | Database manager          | `web_database_manager_branding` (server-wide, opt-in through `odoo.conf`)                                                           |
+| 7   | Database manager          | `web_database_manager_branding` (server-wide, opt-in through `odoo.conf`, branding only) and a read-only status block in the hub    |
 | 8   | Compatibility             | `web_responsive_branding`, `web_dark_mode_branding` if needed, OCA/brand bridges, cross tests with OCA modules                      |
 | 9   | Release                   | Spanish translation, docs review, `18.0.1.0.0`                                                                                      |
 

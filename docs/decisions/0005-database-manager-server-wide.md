@@ -11,7 +11,8 @@ tags: [architecture, security, database-manager]
 
 # ADR-0005 — Database manager customization as a server-wide module configured from `odoo.conf`
 
-**Date:** 2026-11-23 · **Status:** accepted
+**Date:** 2026-11-23 · **Status:** superseded by
+[ADR-0021](0021-database-manager-branding-only.md)
 
 ## Context
 
