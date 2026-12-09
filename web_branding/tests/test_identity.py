@@ -3,12 +3,13 @@
 
 import base64
 import io
+from unittest.mock import patch
 
 from PIL import Image
 
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import BaseCase, HttpCase, tagged
-from odoo.tools import file_open
+from odoo.tools import file_open, mute_logger
 
 from odoo.addons.base_branding.models import image_utils
 
@@ -86,6 +87,14 @@ class TestImageUtils(BaseCase):
         icon = image_utils.square_png(raster("PNG", (300, 100)), 192)
         with Image.open(io.BytesIO(icon)) as image:
             self.assertEqual(image.size, (192, 192))
+
+
+def hoot_id(descriptor):
+    """Id of a hoot suite or test, as Odoo's ``HOOTCommon._generate_hash``."""
+    value = 0
+    for char in descriptor:
+        value = ((value << 5) - value + ord(char)) & 0xFFFFFFFF
+    return f"{value:08x}"
 
 
 @tagged("post_install", "-at_install")
@@ -167,6 +176,100 @@ class TestIdentity(HttpCase):
         web_client = self.url_open("/odoo").text
         self.assertIn('"branding_app_name": "Acme ERP"', web_client)
         self.assertIn('<meta name="theme-color" content="#1f3a5f"', web_client)
+
+    def _offline_page(self):
+        page = self.url_open("/odoo/offline").text
+        return page, page.split("data:image/png;base64,")[1].split('"')[0]
+
+    def test_offline_page(self):
+        """The offline page shows the application's icon and name."""
+        self.env["web.branding.theme"].action_reset_default()
+        page, stock_icon = self._offline_page()
+        self.assertNotIn("Acme ERP", page)
+        self.theme.action_apply()
+        page, icon = self._offline_page()
+        # Language independent: the name is the image's alt text and is in the
+        # sentence; the icon is not Odoo's.
+        self.assertIn('alt="Acme ERP"', page)
+        self.assertEqual(page.count("Acme ERP"), 2)
+        self.assertNotEqual(icon, stock_icon)
+        with Image.open(io.BytesIO(base64.b64decode(icon))) as image:
+            # The theme's favicon (64 px), squared to 192 px.
+            self.assertEqual(image.size, (192, 192))
+
+    def test_offline_page_name_or_icon_only(self):
+        self.env["web.branding.theme"].action_reset_default()
+        _page, stock_icon = self._offline_page()
+        # Name only: Odoo's icon, the name in the sentence, not as icon text.
+        name_only = self.env["web.branding.theme"].create(
+            {"name": "Name only", "brand_light": "#1f3a5f", "app_name": "Acme ERP"}
+        )
+        name_only.action_apply()
+        page, icon = self._offline_page()
+        self.assertEqual(icon, stock_icon)
+        self.assertEqual(page.count("Acme ERP"), 1)
+        self.assertNotIn('alt="Acme ERP"', page)
+        # Icon only: the icon, decorative (empty text), Odoo's sentence.
+        self.theme.app_name = False
+        self.theme.action_apply()
+        page, icon = self._offline_page()
+        self.assertNotEqual(icon, stock_icon)
+        self.assertIn('alt=""', page)
+
+    def test_offline_page_survives_a_broken_icon(self):
+        self.theme.action_apply()
+        Identity = self.env["web.branding.identity"]
+        Identity.env.registry.clear_cache()
+        with (
+            patch(
+                "odoo.addons.web_branding.models.branding_identity.square_png",
+                side_effect=OSError("truncated"),
+            ),
+            mute_logger("odoo.addons.web_branding.models.branding_identity"),
+        ):
+            self.assertIsNone(Identity._get_square_icon_b64(192))
+            response = self.url_open("/odoo/offline")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Acme ERP", response.text)
+
+    def test_service_worker_follows_the_identity(self):
+        """A new name or icon changes the service worker script, so browsers
+        install it again and cache the new offline page."""
+        self.env["web.branding.theme"].action_reset_default()
+        before = self.url_open("/web/service-worker.js").text
+        self.theme.action_apply()
+        after = self.url_open("/web/service-worker.js").text
+        self.assertNotEqual(before, after)
+        self.assertIn("// web_branding ", after)
+
+    def test_app_name_in_dialogs(self):
+        """Hoot tests of the dialogs with the application name (needs Chrome).
+
+        Selected by the id of our suite, as Odoo's own runner does; the file
+        must be in the test bundle, or hoot would succeed with no test."""
+        self.assertEqual(hoot_id("@web/core"), "e39ce9ba")  # Odoo's own example
+        paths = [
+            path
+            for path, *_rest in self.env["ir.asset"]._get_asset_paths(
+                "web.assets_unit_tests", {}
+            )
+        ]
+        self.assertTrue(
+            any(
+                path.endswith("web_branding/static/tests/app_name_dialogs.test.js")
+                for path in paths
+            )
+        )
+        self.browser_js(
+            f"/web/tests?headless&loglevel=2&preset=desktop&timeout=15000"
+            f"&id={hoot_id('@web_branding')}",
+            "",
+            "",
+            login="admin",
+            timeout=300,
+            success_signal="[HOOT] Test suite succeeded",
+            error_checker=lambda message: "[HOOT]" not in message,
+        )
 
     def test_window_title(self):
         """The web client appends the application name (needs Chrome)."""

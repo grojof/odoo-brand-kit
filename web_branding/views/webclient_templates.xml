@@ -25,6 +25,30 @@
     </template>
 
     <template
+        id="webclient_offline"
+        inherit_id="web.webclient_offline"
+        name="Brand Kit: offline page"
+    >
+        <xpath expr="//div[hasclass('card')]/img" position="attributes">
+            <attribute name="t-if">not branding_icon</attribute>
+        </xpath>
+        <!-- The application's icon: its name as text, if any (else decorative). -->
+        <xpath expr="//div[hasclass('card')]/img" position="after">
+            <img
+                t-else=""
+                t-attf-src="data:image/png;base64,{{odoo_icon}}"
+                t-att-alt="branding_app_name or ''"
+            />
+        </xpath>
+        <xpath expr="//div[hasclass('card')]/p" position="attributes">
+            <attribute name="t-if">not branding_offline_text</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('card')]/p" position="after">
+            <p t-else="" t-out="branding_offline_text" />
+        </xpath>
+    </template>
+
+    <template
         id="webclient_bootstrap"
         inherit_id="web.webclient_bootstrap"
         name="Brand Kit: app colour and icon"

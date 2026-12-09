@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <!-- Same texts as Odoo's (and their translations), with the application name. -->
+    <t t-inherit="web.SessionExpiredDialog" t-inherit-mode="extension">
+        <xpath expr="//Dialog" position="attributes">
+            <attribute name="title.translate" />
+            <attribute name="title">brandingTitle</attribute>
+        </xpath>
+        <xpath expr="//div[@role='alert']/p" position="replace">
+            <p class="text-prewrap" t-esc="brandingMessage" />
+        </xpath>
+    </t>
+</templates>

@@ -10,10 +10,13 @@ they compile, so a theme can never break the interface. Every apply is kept in a
 history that can be restored, and the stock Odoo colours can be restored at any
 time.
 
-A theme also carries the brand identity: an application name (browser tab and
-installed app), a logo (SVG, PNG, JPEG or WebP) and a favicon (ICO, PNG or SVG),
-from which the
-icons of the installed web app are generated. SVG files are only accepted when
+A theme also carries the brand identity: an application name, a logo (SVG, PNG,
+JPEG or WebP) and a favicon (ICO, PNG or SVG), from which the icons of the installed
+web app are generated. The application name replaces "Odoo" in the browser tab, the
+installed app, the default title of dialogs, "Odoo Warning", "Odoo Session Expired"
+and the offline page (which also shows the app icon, when it is not SVG). The word is
+replaced inside Odoo's translated texts: languages that translate it keep Odoo's
+text. SVG files are only accepted when
 they are static drawings (no script, event handler, embedded document or external
 reference) and are always served with a policy that forbids running anything.
 
