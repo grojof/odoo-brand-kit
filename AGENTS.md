@@ -82,8 +82,12 @@ Docs follow the living-docs standard (eunomai):
 - One branch per Odoo version (`18.0` is the default); public GitHub remote
   `grojof/odoo-brand-kit` (published 2026-12-09, pre-release: history before then was
   condensed into one commit per module).
+- `18.0` is protected: work on a branch (`18.0-<topic>`), open a pull request, and the
+  owner squash-merges it once CI passed; agents never merge. CI runs on pull requests
+  only ([development](docs/development.md#continuous-integration)).
 - Repository tooling comes from the OCA copier template (`.copier-answers.yml`); update
-  it with `copier update`, never by hand-editing generated files.
+  it with `copier update`, never by hand-editing generated files, except the documented
+  local changes to the workflows (keep them when updating).
 - Commit messages use OCA tags: `[ADD] module: summary`, `[IMP]`, `[FIX]`, `[REF]`,
   `[REM]`, `[DOC]`, `[MIG]`.
 - Commit or push only when asked. Never commit secrets, `.env` files or local

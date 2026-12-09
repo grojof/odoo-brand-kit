@@ -1,13 +1,12 @@
 name: tests
 
+# Pull requests only (local change to the OCA template): 18.0 is protected and only
+# takes squashed pull requests whose checks passed on a branch up to date with it,
+# so a run after the merge would test the same tree again.
 on:
   pull_request:
     branches:
       - "18.0*"
-  push:
-    branches:
-      - "18.0"
-      - "18.0-ocabot-*"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -46,7 +45,8 @@ jobs:
         include:
           - container: ghcr.io/oca/oca-ci/py3.10-odoo18.0:latest
             include: "report_branding_brand,mail_branding_brand"
-            name: test with Odoo
+            # Own name (local change): required checks are matched by name.
+            name: test with Odoo (brand bridges)
             makepot: "false"
           - container: ghcr.io/oca/oca-ci/py3.10-odoo18.0:latest
             exclude: "report_branding_brand,mail_branding_brand"

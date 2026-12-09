@@ -56,12 +56,21 @@ odoo-bin -c odoo.conf -d <dev-db> -u web_branding --test-enable \
 
 ## Continuous integration
 
-GitHub Actions on branch `18.0`:
+GitHub Actions on pull requests to `18.0`, which is protected (ruleset `protect-18.0`):
+changes arrive only through pull requests, squash-merged by the owner once `pre-commit`,
+`Detect unreleased dependencies`, `test with Odoo` and `test with Odoo (brand bridges)`
+passed on a branch up to date with `18.0`. Nothing runs after the merge: that tree was
+already tested.
 
 - `pre-commit.yml` runs the same hooks as locally.
 - `test.yml` installs the modules in the `ghcr.io/oca/oca-ci` image with wkhtmltopdf,
   checks licenses and development status, and runs the tests with warnings as failures
-  (`checklog-odoo.cfg`).
+  (`checklog-odoo.cfg`). The brand bridges run in their own job.
+- Local changes to the OCA template's workflows (keep them on `copier update`): the
+  `push` trigger is removed and the brand bridges job has its own name.
+
+While developing, run the tests of the modules you change locally; the full suites run
+in the pull request.
 
 ## Branches and versions
 
