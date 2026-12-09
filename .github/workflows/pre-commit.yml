@@ -1,14 +1,13 @@
 
 name: pre-commit
 
+# Pull requests only (local change to the OCA template): 18.0 is protected and only
+# takes squashed pull requests whose checks passed on a branch up to date with it,
+# so a run after the merge would test the same tree again.
 on:
   pull_request:
     branches:
       - "18.0*"
-  push:
-    branches:
-      - "18.0"
-      - "18.0-ocabot-*"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
