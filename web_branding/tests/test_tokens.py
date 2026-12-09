@@ -1,7 +1,11 @@
 # Copyright 2026 Guillermo Rojo
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import re
+
 from odoo.tests import BaseCase
+
+from odoo.addons.base_branding.models import color_utils
 
 from ..models import tokens
 
@@ -24,10 +28,56 @@ class TestTokens(BaseCase):
         self.assertIn("$o-brand-odoo: #1f3a5f;", source)
         self.assertIn("$o-community-color: #1f3a5f;", source)
         self.assertIn("$o-brand-primary: #1d6fb8;", source)
-        self.assertIn(
-            "$o-navbar-border-bottom: 1px solid darken(#1f3a5f, 10%);", source
-        )
+        # Light brand-only bar: Odoo derives the bar and its border itself.
+        self.assertNotIn("$o-navbar-border-bottom", source)
+        self.assertNotIn("$o-navbar-background", source)
         self.assertNotIn("color-scheme", source)
+
+    def test_navbar_colour_sets_its_border(self):
+        source = tokens.generate_backend({"navbar_bg_light": "#222222"}, "light")
+        self.assertIn("$o-navbar-background: #222222;", source)
+        self.assertIn(
+            "$o-navbar-border-bottom: 1px solid darken(#222222, 10%);", source
+        )
+
+    def test_dark_brand_drives_the_navbar(self):
+        """OCA web_dark_mode gives the dark bar a grey of its own: the brand
+        colour drives it, as in light, unless a bar colour is set."""
+        source = tokens.generate_backend({"brand_dark": "#1a2433"}, "dark")
+        self.assertIn("$o-navbar-background: #1a2433;", source)
+        self.assertIn(
+            "$o-navbar-border-bottom: 1px solid darken(#1a2433, 10%);", source
+        )
+        own = tokens.generate_backend(
+            {"brand_dark": "#1a2433", "navbar_bg_dark": "#000000"}, "dark"
+        )
+        self.assertIn("$o-navbar-background: #000000;", own)
+        self.assertNotIn("$o-navbar-background: #1a2433;", own)
+
+    def test_dark_primary_from_the_brand(self):
+        """Without a primary colour, dark buttons get a readable accent of the
+        brand, not its deep surface colour."""
+        source = tokens.generate_backend({"brand_dark": "#1a2433"}, "dark")
+        primary = re.search(r"\$o-brand-primary: (#[0-9a-f]{6});", source).group(1)
+        self.assertGreaterEqual(
+            color_utils.contrast_ratio(primary, color_utils.DARK_SURFACE), 4.5
+        )
+        self.assertIn(f"$o-enterprise-action-color: {primary};", source)
+        own = tokens.generate_backend(
+            {"brand_dark": "#1a2433", "primary_dark": "#7fb2e5"}, "dark"
+        )
+        self.assertIn("$o-brand-primary: #7fb2e5;", own)
+        self.assertEqual(own.count("$o-brand-primary"), 1)
+
+    def test_apps_menu_tint(self):
+        """OCA web_responsive's default apps menu: a light tint of the brand."""
+        source = tokens.generate_backend({"brand_light": "#1f3a5f"}, "light")
+        tint = re.search(r"\$app-menu-background-color: (#[0-9a-f]{6});", source).group(
+            1
+        )
+        self.assertGreater(color_utils.relative_luminance(tint), 0.8)
+        self.assertNotIn("$app-menu-text-color", source)
+        self.assertNotIn("$app-menu", tokens.generate_backend({}, "light"))
 
     def test_generate_backend_dark_only_uses_dark_values(self):
         source = tokens.generate_backend(

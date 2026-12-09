@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:38+0000\n"
-"PO-Revision-Date: 2026-12-09 13:38+0000\n"
+"POT-Creation-Date: 2026-12-09 16:20+0000\n"
+"PO-Revision-Date: 2026-12-09 16:20+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -34,6 +34,11 @@ msgstr ""
 msgid ""
 "<span class=\"col-lg-9 text-muted\" invisible=\"branding_theme_id\">Odoo "
 "default</span>"
+msgstr ""
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "<strong>Other modules change the interface too.</strong>"
 msgstr ""
 
 #. module: web_branding
@@ -196,6 +201,11 @@ msgstr ""
 #. module: web_branding
 #: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
 msgid "Colours"
+msgstr ""
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__compatibility
+msgid "Compatibility"
 msgstr ""
 
 #. module: web_branding
@@ -659,6 +669,39 @@ msgstr ""
 
 #. module: web_branding
 #. odoo-python
+#: code:addons/web_branding/models/compatibility.py:0
+msgid ""
+"OCA web_company_color: companies with colours of their own replace the "
+"theme's navigation bar, primary buttons and links (also the apps menu with "
+"web_responsive_company_color)."
+msgstr ""
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/compatibility.py:0
+msgid ""
+"OCA web_favicon: a company's own favicon is shown instead of the theme's, "
+"once a company is selected (not on the sign-in page)."
+msgstr ""
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/compatibility.py:0
+msgid ""
+"OCA web_navbar_light: set both the navigation bar colour and its text "
+"colour, or neither, so that its light bar stays readable."
+msgstr ""
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/compatibility.py:0
+msgid ""
+"OCA web_pwa_customize: the installed app takes its short name and colours "
+"from its own settings, not from the theme."
+msgstr ""
+
+#. module: web_branding
+#. odoo-python
 #: code:addons/web_branding/models/branding_theme.py:0
 msgid "OK"
 msgstr ""
@@ -963,8 +1006,8 @@ msgstr ""
 msgid ""
 "The Website app is installed: public pages,\n"
 "                                        sign-in included, take the colours and fonts of\n"
-"                                        the website theme. Login options (logo, layout,\n"
-"                                        texts) still apply."
+"                                        the website theme, and the sign-in page its\n"
+"                                        layout (see the Login tab)."
 msgstr ""
 
 #. module: web_branding

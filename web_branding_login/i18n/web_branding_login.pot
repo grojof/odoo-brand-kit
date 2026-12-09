@@ -1,0 +1,232 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_branding_login
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 16:20+0000\n"
+"PO-Revision-Date: 2026-12-09 16:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_db_manager_ips
+msgid "Allowed addresses"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_background
+msgid "Background"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_background_color
+msgid "Background colour"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_background_image
+msgid "Background image"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model,name:web_branding_login.model_web_branding_theme
+msgid "Brand Kit Theme"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model,name:web_branding_login.model_web_branding_theme_revision
+msgid "Brand Kit Theme Revision"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model,name:web_branding_login.model_web_branding_preview
+msgid "Brand Kit draft preview"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model,name:web_branding_login.model_web_branding_login
+msgid "Brand Kit login page"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_layout__card
+msgid "Card"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,help:web_branding_login.field_web_branding_theme__login_layout
+msgid ""
+"Card: centred card over the background. Split: brand panel on one side, form"
+" on the other. Sidebar: full-screen background with the form in a side "
+"panel. Minimal: logo and form on a clean white page."
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_background__color
+msgid "Colour"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_db_manager
+msgid "Database links"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,help:web_branding_login.field_web_branding_theme__login_background_color
+msgid "Empty: the brand colour of the theme."
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_side
+msgid "Form position"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_background__gradient
+msgid "Gradient"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_db_manager__hidden
+msgid "Hidden"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_hide_powered_by
+msgid "Hide \"Powered by Odoo\""
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,help:web_branding_login.field_web_branding_theme__login_db_manager_ips
+msgid ""
+"IP addresses or networks, separated by commas (e.g. 10.0.0.0/8, "
+"192.168.1.20). Behind a reverse proxy, the server needs proxy_mode."
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_background__image
+msgid "Image"
+msgstr ""
+
+#. module: web_branding_login
+#: model_terms:ir.ui.view,arch_db:web_branding_login.branding_theme_view_form
+msgid ""
+"Images are shown in the preview once the theme is saved. Hiding the\n"
+"                        database links does not block the database manager: set\n"
+"                        list_db = False in the server configuration for that."
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_side__left
+msgid "Left"
+msgstr ""
+
+#. module: web_branding_login
+#: model_terms:ir.ui.view,arch_db:web_branding_login.branding_theme_view_form
+msgid "Login"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme_revision__login_background
+msgid "Login Background"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_layout__minimal
+msgid "Minimal"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_background__odoo
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_db_manager__odoo
+msgid "Odoo default"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_db_manager__ip
+msgid "Only from allowed addresses"
+msgstr ""
+
+#. module: web_branding_login
+#: model_terms:ir.ui.view,arch_db:web_branding_login.res_config_settings_view_form
+msgid "Open themes"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_side__right
+msgid "Right"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,help:web_branding_login.field_web_branding_theme__login_background_image
+msgid "SVG, PNG, JPEG or WebP, up to 2 MB."
+msgstr ""
+
+#. module: web_branding_login
+#: model_terms:ir.ui.view,arch_db:web_branding_login.res_config_settings_view_form
+msgid "Set in each theme (Login tab), previewed and applied with it."
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_show_logo
+msgid "Show logo"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_layout__sidebar
+msgid "Sidebar"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields.selection,name:web_branding_login.selection__web_branding_theme__login_layout__split
+msgid "Split"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_layout
+msgid "Style"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_subtitle
+msgid "Subtitle"
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,help:web_branding_login.field_web_branding_theme__login_db_manager
+msgid ""
+"The \"Manage Databases\" link and the database selector of the login page. "
+"This only hides links: to block the database manager, set list_db = False in"
+" the server configuration."
+msgstr ""
+
+#. module: web_branding_login
+#: model_terms:ir.ui.view,arch_db:web_branding_login.branding_theme_view_form
+msgid ""
+"The Website app is installed: the sign-in page uses the\n"
+"                        website's layout, so the layout, background, logo, texts and\n"
+"                        \"Powered by\" options below do not apply. The database manager\n"
+"                        options still do."
+msgstr ""
+
+#. module: web_branding_login
+#: model:ir.model.fields,field_description:web_branding_login.field_web_branding_theme__login_title
+msgid "Title"
+msgstr ""
+
+#. module: web_branding_login
+#: model_terms:ir.ui.view,arch_db:web_branding_login.branding_theme_view_form
+msgid "e.g. 10.0.0.0/8, 192.168.1.20"
+msgstr ""
+
+#. module: web_branding_login
+#: model_terms:ir.ui.view,arch_db:web_branding_login.branding_theme_view_form
+msgid "e.g. Welcome back"
+msgstr ""

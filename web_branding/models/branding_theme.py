@@ -15,7 +15,7 @@ from odoo.addons.base_branding.models.color_utils import (
     normalize_hex,
 )
 
-from . import tokens
+from . import compatibility, tokens
 
 ACTIVE_THEME_PARAM = "web_branding.active_theme_id"
 JSON_SCHEMA_VERSION = 1
@@ -116,6 +116,7 @@ class BrandKitTheme(models.Model):
         compute="_compute_dark_mode_available",
         help="A dark mode module is installed, so users can see the dark colours.",
     )
+    compatibility = fields.Text(compute="_compute_compatibility")
     website_rules_public_pages = fields.Boolean(
         compute="_compute_website_rules_public_pages",
         help="The Website app is installed: public pages follow the website theme.",
@@ -198,6 +199,11 @@ class BrandKitTheme(models.Model):
     # ------------------------------------------------------------------
     # Computes
     # ------------------------------------------------------------------
+
+    @api.depends("navbar_bg_light", "navbar_text_light")
+    def _compute_compatibility(self):
+        for theme in self:
+            theme.compatibility = "\n".join(compatibility.theme_warnings(theme))
 
     def _compute_website_rules_public_pages(self):
         skip = self.env["ir.asset"]._branding_skip_frontend_variables()

@@ -114,3 +114,9 @@ def derive_dark_surface(value):
     """Deep, desaturated version of a brand colour for dark backgrounds."""
     hue, lightness, saturation = _to_hls(value)
     return _from_hls(hue, min(lightness, 0.22), min(saturation, 0.45))
+
+
+def light_tint(value, lightness=0.94, max_saturation=0.6):
+    """Very light colour of the same hue, for panels with dark text."""
+    hue, _lightness, saturation = _to_hls(value)
+    return _from_hls(hue, lightness, min(saturation, max_saturation))

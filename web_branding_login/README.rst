@@ -49,6 +49,11 @@ The same styles apply to the other pages built on the login layout (sign
 up, password reset). Options are published with the theme and restored
 with its history.
 
+With the Website app installed, the sign-in page uses the website's
+layout and theme: the layout, background, logo, texts and "Powered by"
+options do not apply (they are read-only in the theme form); the
+database manager options still do.
+
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
    Only for development or testing purpose, do not use in production.

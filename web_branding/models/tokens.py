@@ -14,6 +14,7 @@ from collections import namedtuple
 from odoo.addons.base_branding.models.color_utils import (
     derive_dark_accent,
     derive_dark_surface,
+    light_tint,
     normalize_hex,
 )
 
@@ -338,15 +339,57 @@ def generate_backend(values, scheme):
             continue
         for variable in token.backend:
             lines.append(f"{variable}: {value};")
-        if token.key == "navbar_bg":
-            lines.append(f"$o-navbar-border-bottom: 1px solid darken({value}, 10%);")
-        if token.key == "brand" and not values.get(field_name("navbar_bg", scheme)):
-            lines.append(f"$o-navbar-border-bottom: 1px solid darken({value}, 10%);")
+    lines += _navbar_lines(values, scheme)
+    lines += _dark_primary_lines(values, scheme)
+    lines += _apps_menu_lines(values, scheme)
     lines += _common_lines(values, "o")
     font_key = values.get("font_family") or "system"
     if font_key != "system":
         lines.append(_font_face(font_key))
     return "\n".join(lines) + "\n"
+
+
+def _navbar_lines(values, scheme):
+    """Navigation bar background and border, one effective colour per scheme.
+
+    The navigation bar colour, else the brand colour in dark only: Odoo already
+    derives the light bar and its border from the brand, while OCA web_dark_mode
+    gives the dark bar a grey background of its own.
+    """
+    navbar = values.get(field_name("navbar_bg", scheme))
+    lines = []
+    if not navbar and scheme == "dark":
+        navbar = values.get(field_name("brand", scheme))
+        if navbar:
+            lines.append(f"$o-navbar-background: {navbar};")
+    if navbar:
+        lines.append(f"$o-navbar-border-bottom: 1px solid darken({navbar}, 10%);")
+    return lines
+
+
+def _dark_primary_lines(values, scheme):
+    """Dark primary colour when the theme sets none: derived from the dark
+    brand colour, which is a deep surface colour (primary buttons and links
+    would almost vanish on a dark page)."""
+    if scheme != "dark" or values.get(field_name("primary", scheme)):
+        return []
+    brand = values.get(field_name("brand", scheme))
+    if not brand:
+        return []
+    primary = derive_dark_accent(brand)
+    token = next(t for t in TOKENS if t.key == "primary")
+    return [f"{variable}: {primary};" for variable in token.backend]
+
+
+def _apps_menu_lines(values, scheme):
+    """OCA web_responsive: background of its default apps menu ("milk"), a
+    light tint of the brand colour (its text stays dark: the same variable
+    colours white search boxes). Unused without web_responsive. One place for
+    the third-party variable name (19.0)."""
+    brand = values.get(field_name("brand", scheme))
+    if not brand:
+        return []
+    return [f"$app-menu-background-color: {light_tint(brand)};"]
 
 
 def generate_frontend(values):

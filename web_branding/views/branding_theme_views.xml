@@ -124,6 +124,14 @@
                     <field name="is_preset" invisible="1" />
                     <field name="dark_mode_available" invisible="1" />
                     <field name="website_rules_public_pages" invisible="1" />
+                    <div
+                        class="alert alert-warning small"
+                        role="alert"
+                        invisible="not compatibility"
+                    >
+                        <strong>Other modules change the interface too.</strong>
+                        <field name="compatibility" class="d-block mt-1" nolabel="1" />
+                    </div>
                     <div class="row g-4">
                         <div class="col-xl-4">
                             <div class="oe_title">
@@ -437,8 +445,8 @@
                                     >
                                         The Website app is installed: public pages,
                                         sign-in included, take the colours and fonts of
-                                        the website theme. Login options (logo, layout,
-                                        texts) still apply.
+                                        the website theme, and the sign-in page its
+                                        layout (see the Login tab).
                                     </p>
                                 </page>
                                 <page string="Typography &amp; shape" name="shape">
