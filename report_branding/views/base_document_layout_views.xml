@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        Odoo's dialog stays as it is; a plain link (not a button, which would
+        save the dialog first) opens the full-page document style editor.
+    -->
+    <record id="view_base_document_layout" model="ir.ui.view">
+        <field name="name">base.document.layout.form.branding</field>
+        <field name="model">base.document.layout</field>
+        <field name="inherit_id" ref="web.view_base_document_layout" />
+        <field name="arch" type="xml">
+            <field name="paperformat_id" position="after">
+                <div class="mt-3" colspan="2" name="branding_report_link">
+                    <a
+                        href="/odoo/action-report_branding.document_list_open_action"
+                        class="btn btn-link px-0"
+                        role="button"
+                    >
+                        <i class="fa fa-paint-brush me-1" />
+                        More options and a full-page preview in Brand Kit
+                    </a>
+                </div>
+            </field>
+        </field>
+    </record>
+</odoo>

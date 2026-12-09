@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        Full-page document style editor. It is a second view of Odoo's own
+        document layout wizard (same fields, same preview), laid out like the
+        theme editor: options on the left, a sticky preview on the right.
+        Nothing is written to the company until the form is saved.
+    -->
+    <record id="document_style_view_form" model="ir.ui.view">
+        <field name="name">base.document.layout.form.branding_editor</field>
+        <field name="model">base.document.layout</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form class="o_report_branding_document_form">
+                <sheet>
+                    <field name="external_report_layout_id" invisible="1" />
+                    <field name="branding_theme_primary" invisible="1" />
+                    <field name="branding_theme_secondary" invisible="1" />
+                    <widget
+                        name="branding_follow_company"
+                        action="report_branding.document_style_open_action"
+                    />
+                    <div class="row g-4">
+                        <div class="col-xl-4">
+                            <div class="oe_title">
+                                <h1>General style</h1>
+                            </div>
+                            <!--
+                                Like Odoo's Settings, the editor works on the active
+                                company: choosing another one is navigation (company
+                                switcher of the top bar), not an edit of this form.
+                            -->
+                            <div
+                                class="text-muted mb-2"
+                                groups="base.group_multi_company"
+                            >
+                                <i class="fa fa-building-o me-1" title="Company" />
+                                <field
+                                    name="company_id"
+                                    readonly="1"
+                                    options="{'no_open': True}"
+                                    class="fw-bold"
+                                />
+                                <span class="small ms-1">
+                                    (switch company in the top bar to edit another one)
+                                </span>
+                            </div>
+                            <div class="alert alert-info small" role="status">
+                                <p class="mb-1">
+                                    <strong
+                                >The design of every printed document</strong>
+                                    of this company: invoices, quotations, delivery
+                                    slips, purchase orders and any other document. These
+                                    are Odoo's own document layout settings (Settings &gt;
+                                    Configure Document Layout), with Brand Kit's extras.
+                                </p>
+                                <p class="mb-0">
+                                    In the Documents list, each type of document can change
+                                    its background, header image, margins and the blocks it
+                                    shows; everything else always follows this style.
+                                </p>
+                            </div>
+                            <div
+                                class="alert alert-warning small"
+                                role="alert"
+                                invisible="not branding_report_compatibility"
+                            >
+                                <strong>Other modules change documents too.</strong>
+                                <field
+                                    name="branding_report_compatibility"
+                                    class="d-block mt-1"
+                                    nolabel="1"
+                                    readonly="1"
+                                />
+                            </div>
+                            <notebook>
+                                <page string="Look" name="look">
+                                    <p class="text-muted small mt-2">
+                                        Layout, font, logo and colours of every document.
+                                    </p>
+                                    <group>
+                                        <field
+                                            name="report_layout_id"
+                                            string="Layout"
+                                            widget="selection_badge"
+                                            options="{'horizontal': true, 'size': 'sm'}"
+                                            required="1"
+                                        />
+                                        <field name="font" string="Font" required="1" />
+                                        <field
+                                            name="branding_report_font_size"
+                                            placeholder="Layout default"
+                                        />
+                                        <field
+                                            name="logo"
+                                            widget="image"
+                                            options="{'size': [0, 50]}"
+                                        />
+                                        <field
+                                            name="branding_report_logo_is_webp"
+                                            invisible="1"
+                                        />
+                                        <div
+                                            class="alert alert-warning small mb-0"
+                                            role="alert"
+                                            colspan="2"
+                                            invisible="not branding_report_logo_is_webp"
+                                        >
+                                            This logo is a WebP image: in PDF documents its
+                                            transparent areas print black. Upload it as PNG or
+                                            SVG.
+                                        </div>
+                                        <field
+                                            name="branding_report_logo_height"
+                                            string="Logo height (px)"
+                                        />
+                                        <label for="primary_color" string="Colours" />
+                                        <div class="d-flex align-items-center gap-2">
+                                            <field
+                                                name="primary_color"
+                                                widget="color"
+                                            />
+                                            <field
+                                                name="secondary_color"
+                                                widget="color"
+                                            />
+                                            <widget
+                                                name="branding_theme_colors"
+                                                primary="primary_color"
+                                                secondary="secondary_color"
+                                                clear="branding_report_heading_color"
+                                            />
+                                        </div>
+                                        <field
+                                            name="branding_report_heading_color"
+                                            widget="branding_color"
+                                        />
+                                        <field
+                                            name="branding_report_table_header_color"
+                                            widget="branding_color"
+                                        />
+                                        <field
+                                            name="layout_background"
+                                            string="Background"
+                                            required="1"
+                                            readonly="branding_report_background"
+                                            help="Odoo's own light background behind the content. Locked to Blank while a stationery background is set (Page tab): only one background is printed."
+                                        />
+                                        <field
+                                            name="layout_background_image"
+                                            invisible="layout_background != 'Custom'"
+                                            required="layout_background == 'Custom'"
+                                        />
+                                    </group>
+                                </page>
+                                <page string="Content" name="content">
+                                    <p class="text-muted small mt-2">
+                                        Blocks printed in the header and the footer of every
+                                        document.
+                                    </p>
+                                    <group>
+                                        <field
+                                            name="branding_report_show_company_details"
+                                            widget="boolean_toggle"
+                                            options="{'autosave': False}"
+                                        />
+                                        <field
+                                            name="company_details"
+                                            string="Address"
+                                            invisible="not branding_report_show_company_details"
+                                        />
+                                        <field
+                                            name="branding_report_show_tagline"
+                                            widget="boolean_toggle"
+                                            options="{'autosave': False}"
+                                        />
+                                        <field
+                                            name="report_header"
+                                            string="Tagline"
+                                            invisible="not branding_report_show_tagline"
+                                            placeholder="e.g. Global Business Solutions"
+                                        />
+                                        <field
+                                            name="report_footer"
+                                            string="Footer"
+                                            placeholder="Phone, email, bank account, tax ID..."
+                                        />
+                                        <field
+                                            name="branding_report_show_page_numbers"
+                                            widget="boolean_toggle"
+                                            options="{'autosave': False}"
+                                        />
+                                        <field
+                                            name="branding_report_header_image"
+                                            widget="image"
+                                            options="{'size': [0, 50]}"
+                                        />
+                                        <field
+                                            name="branding_report_header_image_height"
+                                            string="Header image height (px)"
+                                            invisible="not branding_report_header_image"
+                                        />
+                                    </group>
+                                </page>
+                                <page string="Page" name="page">
+                                    <p class="text-muted small mt-2">
+                                        Paper, margins and the stationery printed under every
+                                        page.
+                                    </p>
+                                    <group>
+                                        <field name="paperformat_id" required="1" />
+                                        <field
+                                            name="branding_report_margin_top"
+                                            string="Top margin (mm)"
+                                        />
+                                        <field
+                                            name="branding_report_margin_bottom"
+                                            string="Bottom margin (mm)"
+                                        />
+                                        <field
+                                            name="branding_report_header_spacing"
+                                            string="Header spacing (mm)"
+                                        />
+                                    </group>
+                                    <group string="Page background">
+                                        <field
+                                            name="branding_report_background"
+                                            string="Stationery"
+                                            widget="image"
+                                            options="{'size': [0, 120]}"
+                                        />
+                                        <div
+                                            class="text-muted small"
+                                            colspan="2"
+                                            invisible="not branding_report_background"
+                                        >
+                                            Printed under every document. To print it on some
+                                            documents only, leave it empty here and set it in
+                                            those documents (Documents list).
+                                        </div>
+                                        <field
+                                            name="branding_report_background_margin"
+                                            string="Margin (mm)"
+                                            invisible="not branding_report_background"
+                                        />
+                                    </group>
+                                    <div
+                                        class="alert alert-warning small"
+                                        role="alert"
+                                        invisible="not branding_report_background_conflicts"
+                                    >
+                                        <strong
+                                        >Two backgrounds would be printed.</strong>
+                                        <field
+                                            name="branding_report_background_conflicts"
+                                            class="d-block mt-1"
+                                            nolabel="1"
+                                            readonly="1"
+                                        />
+                                    </div>
+                                    <p class="text-muted small">
+                                        Margins and paper size only show in the PDF. Increase
+                                        the top margin when the header grows (larger logo,
+                                        header image). 0 keeps the paper format.
+                                    </p>
+                                </page>
+                            </notebook>
+                        </div>
+                        <div class="col-xl-8">
+                            <div class="o_base_branding_preview_column">
+                                <div class="card">
+                                    <div
+                                        class="card-header d-flex align-items-center gap-2 py-2"
+                                    >
+                                        <span class="small text-muted me-auto">
+                                            Odoo's sample invoice with the general style.
+                                            Paper size, margins and page breaks show in the
+                                            PDF.
+                                        </span>
+                                        <button
+                                            name="action_branding_pdf_preview"
+                                            type="object"
+                                            string="Save &amp; PDF preview"
+                                            icon="fa-file-pdf-o"
+                                            class="btn-secondary btn-sm text-nowrap"
+                                            help="Save the general style and print a sample document as a real PDF."
+                                        />
+                                    </div>
+                                    <field
+                                        name="preview"
+                                        widget="report_branding_document_preview"
+                                        nolabel="1"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_style_action" model="ir.actions.act_window">
+        <field name="name">General style</field>
+        <field name="res_model">base.document.layout</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="document_style_view_form" />
+        <field name="target">current</field>
+    </record>
+
+    <!-- Opens the general style on the current company (not a new record). -->
+    <record id="document_style_open_action" model="ir.actions.server">
+        <field name="name">General style</field>
+        <field name="model_id" ref="web.model_base_document_layout" />
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_document_style()</field>
+    </record>
+</odoo>

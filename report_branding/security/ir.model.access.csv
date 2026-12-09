@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_document_type_user,document_type user,model_report_branding_document_type,base.group_user,1,0,0,0
+access_document_type_system,document_type system,model_report_branding_document_type,base.group_system,1,1,1,1
+access_document_style_system,document_style system,model_report_branding_document_style,base.group_system,1,1,1,1
+access_document_block_system,document_block system,model_report_branding_document_block,base.group_system,1,1,1,1
+access_document_block_field_system,document_block_field system,model_report_branding_document_block_field,base.group_system,1,1,1,1
+access_design_import_system,design_import system,model_report_branding_design_import,base.group_system,1,1,1,1

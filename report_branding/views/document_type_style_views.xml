@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="document_type_style_view_list" model="ir.ui.view">
+        <field name="name">report.branding.document.style.list</field>
+        <field name="model">report.branding.document.style</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <header>
+                    <button
+                        name="action_open_general_style"
+                        type="object"
+                        string="General style"
+                        icon="fa-paint-brush"
+                        class="btn-primary"
+                        display="always"
+                        help="Layout, fonts, colours, logo, footer and page options of every document."
+                    />
+                    <button
+                        name="action_export_all"
+                        type="object"
+                        string="Export all"
+                        icon="fa-download"
+                        display="always"
+                        help="Download the general style and every document of the company (backup)."
+                    />
+                    <button
+                        name="action_import"
+                        type="object"
+                        string="Import"
+                        icon="fa-upload"
+                        display="always"
+                        help="Replace designs with those of a file exported from Brand Kit."
+                    />
+                </header>
+                <field name="type_id" />
+                <field name="summary" string="Changes from the general style" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Laid out like the general style editor: options left, preview right. -->
+    <record id="document_type_style_view_form" model="ir.ui.view">
+        <field name="name">report.branding.document.style.form</field>
+        <field name="model">report.branding.document.style</field>
+        <field name="arch" type="xml">
+            <form class="o_report_branding_document_form" create="0" delete="0">
+                <sheet>
+                    <div class="row g-4">
+                        <div class="col-xl-4">
+                            <div class="oe_title">
+                                <h1>
+                                    <field name="type_id" readonly="1" />
+                                </h1>
+                            </div>
+                            <div
+                                class="text-muted mb-2"
+                                groups="base.group_multi_company"
+                            >
+                                <i class="fa fa-building-o me-1" title="Company" />
+                                <field
+                                    name="company_id"
+                                    readonly="1"
+                                    options="{'no_open': True}"
+                                    class="fw-bold"
+                                />
+                            </div>
+                            <div class="alert alert-info small" role="status">
+                                <p class="mb-1">
+                                    <strong
+                                >Only for this type of document.</strong> Leave
+                                    an option on "Same as general style" to keep the
+                                    design of every document.
+                                </p>
+                                <p class="mb-0">
+                                    Layout, fonts, colours, logo, address and footer always
+                                    come from the general style.
+                                    <button
+                                    name="action_open_general_style"
+                                    type="object"
+                                    string="Edit the general style"
+                                    class="btn-link p-0 align-baseline small"
+                                />
+                                </p>
+                            </div>
+                            <group string="Page background" name="background">
+                                <field name="background_mode" widget="radio" />
+                                <field
+                                    name="background"
+                                    widget="image"
+                                    options="{'size': [0, 120]}"
+                                    invisible="background_mode != 'custom'"
+                                    required="background_mode == 'custom'"
+                                />
+                                <field
+                                    name="background_margin"
+                                    string="Margin (mm)"
+                                    invisible="background_mode != 'custom'"
+                                />
+                            </group>
+                            <group string="Header image" name="header_image">
+                                <field name="header_image_mode" widget="radio" />
+                                <field
+                                    name="header_image"
+                                    widget="image"
+                                    options="{'size': [0, 50]}"
+                                    invisible="header_image_mode != 'custom'"
+                                    required="header_image_mode == 'custom'"
+                                />
+                                <field
+                                    name="header_image_height"
+                                    string="Height (px)"
+                                    invisible="header_image_mode != 'custom'"
+                                />
+                            </group>
+                            <group string="Content" name="content">
+                                <field
+                                    name="show_company_details"
+                                    widget="radio"
+                                    options="{'horizontal': true}"
+                                />
+                                <field
+                                    name="show_tagline"
+                                    widget="radio"
+                                    options="{'horizontal': true}"
+                                />
+                                <field
+                                    name="show_page_numbers"
+                                    widget="radio"
+                                    options="{'horizontal': true}"
+                                />
+                            </group>
+                            <group
+                                string="Margins (mm, 0 = same as general style)"
+                                name="margins"
+                            >
+                                <field name="margin_top" />
+                                <field name="margin_bottom" />
+                                <field name="header_spacing" />
+                            </group>
+                            <separator string="Extra blocks" />
+                            <p class="text-muted small">
+                                Text and fields of the document (e.g. the customer
+                                reference or a field of your own module), printed before
+                                the lines or after the totals. Text is formatted HTML;
+                                fields are printed as Odoo prints them.
+                            </p>
+                            <field name="block_ids" nolabel="1">
+                                <list>
+                                    <field name="sequence" widget="handle" />
+                                    <field name="position" />
+                                    <field name="title" />
+                                    <field name="field_ids" widget="many2many_tags" />
+                                </list>
+                                <form>
+                                    <field name="res_model" invisible="1" />
+                                    <group>
+                                        <field name="position" widget="radio" />
+                                        <field name="title" />
+                                        <field name="content" />
+                                    </group>
+                                    <field name="field_ids">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle" />
+                                            <field
+                                                name="res_model"
+                                                column_invisible="1"
+                                            />
+                                            <field
+                                                name="field_path"
+                                                widget="DynamicModelFieldSelectorChar"
+                                                options="{'model': 'res_model'}"
+                                            />
+                                            <field
+                                                name="label"
+                                                placeholder="Name of the field"
+                                            />
+                                        </list>
+                                    </field>
+                                </form>
+                            </field>
+                            <div groups="base.group_no_one" class="mt-3">
+                                <separator string="For developers" />
+                                <p class="text-muted small">
+                                    Columns or computed values go in a module of your
+                                    own that extends the document template, as below
+                                    (Odoo's standard way, kept on upgrades).
+                                </p>
+                                <field
+                                    name="developer_snippet"
+                                    widget="code"
+                                    options="{'mode': 'xml'}"
+                                    nolabel="1"
+                                    readonly="1"
+                                />
+                            </div>
+                        </div>
+                        <div class="col-xl-8">
+                            <div class="o_base_branding_preview_column">
+                                <div class="card">
+                                    <div
+                                        class="card-header d-flex align-items-center gap-2 py-2"
+                                    >
+                                        <span class="small text-muted me-auto">
+                                            <field name="document_note" /> Paper size,
+                                            margins and page breaks show in the PDF.
+                                        </span>
+                                        <button
+                                            name="action_export"
+                                            type="object"
+                                            string="Export"
+                                            icon="fa-download"
+                                            class="btn-secondary btn-sm text-nowrap"
+                                            help="Download the design of this document."
+                                        />
+                                        <button
+                                            name="action_pdf_preview"
+                                            type="object"
+                                            string="Save &amp; PDF preview"
+                                            icon="fa-file-pdf-o"
+                                            class="btn-secondary btn-sm text-nowrap"
+                                            help="Save this style and open the sample document as a real PDF."
+                                        />
+                                    </div>
+                                    <field
+                                        name="preview"
+                                        widget="report_branding_document_preview"
+                                        nolabel="1"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_style_list_action" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">report.branding.document.style</field>
+        <field name="view_mode">list,form</field>
+        <field name="target">current</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No documents yet</p>
+            <p>
+                Documents come with the apps: install Invoicing, Sales, Inventory or
+                Purchase to style their documents separately. The general style applies
+                to every document meanwhile.
+            </p>
+        </field>
+    </record>
+
+    <!-- Documents menu: the rows of the active company, created when missing. -->
+    <record id="document_list_open_action" model="ir.actions.server">
+        <field name="name">Documents</field>
+        <field name="model_id" ref="model_report_branding_document_style" />
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_documents()</field>
+    </record>
+
+    <menuitem
+        id="menu_branding_document_style"
+        name="Documents"
+        parent="base_branding.menu_branding_root"
+        action="document_list_open_action"
+        sequence="15"
+    />
+</odoo>

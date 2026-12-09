@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="design_import_view_form" model="ir.ui.view">
+        <field name="name">report.branding.design.import.form</field>
+        <field name="model">report.branding.design.import</field>
+        <field name="arch" type="xml">
+            <form string="Import document designs">
+                <div class="alert alert-warning small" role="alert">
+                    The designs in the file replace those of
+                    <field name="company_id" readonly="1" class="d-inline fw-bold" />:
+                    the general style, if the file has it, and the documents it
+                    contains (with their extra blocks). Export the current designs first
+                    to keep a backup.
+                </div>
+                <group>
+                    <field name="file" filename="filename" />
+                    <field name="filename" invisible="1" />
+                </group>
+                <footer>
+                    <button
+                        name="action_import"
+                        type="object"
+                        string="Import"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="design_import_action" model="ir.actions.act_window">
+        <field name="name">Import document designs</field>
+        <field name="res_model">report.branding.design.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

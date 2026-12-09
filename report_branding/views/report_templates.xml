@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        Options are applied in three ways:
+        1. SCSS appended to the company stylesheet (any layout, including
+           third-party ones): typography, colours, logo size;
+        2. render values (margins and document type, see ir.actions.report);
+        3. small inherits of each core layout, on stable anchors, driven by the
+           effective options ``branding_opts`` of the document (company options
+           with the document style of its type): header image, and showing the
+           company details, tagline and page numbers. Conditions, not CSS, so
+           the layout markup adapts (e.g. boxed and bold footers).
+        ``company`` is the company or, in previews, the editor standing in for
+        it; previews pass ``branding_opts`` and ``branding_preview`` themselves.
+    -->
+    <!--
+        Document options as SCSS rules for one style owner: ``owner`` (a company,
+        or another owner of the same options, e.g. a brand through a bridge) and
+        the ``selector`` of its documents' layout.
+    -->
+    <template id="owner_styles" name="Brand Kit: document style rules">
+        <t t-out="selector" /> {
+            <t t-if="owner.branding_report_font_size">
+                font-size: <t t-esc="owner.branding_report_font_size" />pt;
+            </t>
+            <t t-if="owner.branding_report_logo_height">
+                img.o_company_logo, img.o_company_logo_small, img.o_company_logo_big {
+                    max-height: <t t-esc="owner.branding_report_logo_height" />px;
+                    max-width: none;
+                    height: auto;
+                }
+            </t>
+            <t t-if="owner.branding_report_heading_color">
+                h2, .o_total strong, .o_company_tagline {
+                    color: <t t-esc="owner.branding_report_heading_color" />;
+                }
+            </t>
+            <t t-if="owner.branding_report_table_header_color">
+                table thead th {
+                    background-color: <t
+        t-esc="owner.branding_report_table_header_color"
+    />;
+                    color: preview-color-contrast(<t
+        t-esc="owner.branding_report_table_header_color"
+    />);
+                }
+            </t>
+        }
+    </template>
+
+    <template
+        id="styles_company_report"
+        inherit_id="web.styles_company_report"
+        name="Brand Kit: company report styles"
+    >
+        <xpath expr="//t[@t-foreach='company_ids']" position="inside">
+            <!--
+                OCA brand_external_report_layout marks the pages of a brand's
+                documents ``o_brand_<brand id>_layout o_company_<brand id>_layout``:
+                the rules of the company with the brand's id must not apply there.
+            -->
+            <t t-call="report_branding.owner_styles">
+                <t t-set="owner" t-value="company" />
+                <t
+                    t-set="selector"
+                    t-valuef=".o_company_{{ company.id }}_layout:not(.o_brand_{{ company.id }}_layout)"
+                />
+            </t>
+        </xpath>
+    </template>
+
+    <template
+        id="report_layout"
+        inherit_id="web.report_layout"
+        name="Brand Kit: report layout"
+    >
+        <!-- Odoo honours this attribute but its layout does not emit it. -->
+        <xpath expr="//html" position="attributes">
+            <attribute
+                name="t-att-data-report-margin-bottom"
+            >data_report_margin_bottom</attribute>
+        </xpath>
+    </template>
+
+    <!--
+        The page background is added to PDFs at PDF level (see
+        page_background.py). The HTML preview paints it under the sample page.
+    -->
+    <template
+        id="report_preview_layout"
+        inherit_id="web.report_preview_layout"
+        name="Brand Kit: preview page background"
+    >
+        <xpath expr="//div[@id='wrapwrap']" position="before">
+            <t t-if="branding_preview and branding_background">
+                <!-- The margin as a share of the sheet, like in the PDF. -->
+                <t t-set="branding_paper" t-value="company.paperformat_id" />
+                <t
+                    t-set="branding_inset_x"
+                    t-value="round(100.0 * branding_background_margin / (branding_paper.print_page_width or 210), 3)"
+                />
+                <t
+                    t-set="branding_inset_y"
+                    t-value="round(100.0 * branding_background_margin / (branding_paper.print_page_height or 297), 3)"
+                />
+                <div
+                    class="o_report_branding_preview_background"
+                    t-attf-style="inset: #{branding_inset_y}% #{branding_inset_x}%; background-image: url('#{image_data_uri(branding_background)}');"
+                />
+            </t>
+        </xpath>
+    </template>
+
+    <!--
+        Page numbers: Odoo's element keeps its condition and classes (other
+        modules, e.g. OCA report_display_name_in_footer, select it by them) and
+        is hidden with an inline style: QWeb's t-attf-class would replace its
+        static classes. wkhtmltopdf fills it in PDFs only, so the
+        previews show a sample next to it.
+    -->
+    <!--
+        Preview of a document type without a sample (or whose sample failed
+        to render): its header, footer and page options on a blank page.
+    -->
+    <template id="preview_empty_document" name="Brand Kit: preview without document">
+        <t t-call="web.html_preview_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="o_report_branding_preview_empty text-center text-muted">
+                        <h2 t-out="branding_preview_type_name" />
+                        <p t-if="branding_preview_error">
+                            The sample of this document could not be rendered (see the
+                            server log). Printed documents are not affected. This page
+                            shows the header, footer and page options it is printed
+                            with.
+                        </p>
+                        <p t-else="">
+                            No sample is available for this document. This page shows
+                            the header, footer and page options it is printed with.
+                        </p>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!--
+        PDF of a sample document: its preview template inside the printing
+        container, as Odoo's own web.preview_layout_report does.
+    -->
+    <template id="sample_pdf_document" name="Brand Kit: sample document PDF">
+        <t t-call="web.html_container">
+            <t t-call="{{branding_sample_template}}" />
+        </t>
+    </template>
+
+    <!--
+        Extra blocks of a document type, at a fixed position. Bridge modules
+        call it in each document template with ``branding_block_position`` set.
+        Document templates name their record ``o`` or ``doc`` (sales).
+    -->
+    <template id="document_blocks" name="Brand Kit: document blocks">
+        <t
+            t-set="branding_printed_blocks"
+            t-value="env['report.branding.document.block']._blocks_for(o or doc, branding_doc_type, branding_block_position, branding_blocks)"
+        />
+        <div
+            t-foreach="branding_printed_blocks"
+            t-as="branding_block"
+            t-attf-class="o_report_branding_block o_report_branding_block_#{branding_block_position} mb-3"
+        >
+            <strong t-if="branding_block['title']" t-out="branding_block['title']" />
+            <div t-if="branding_block['content']" t-out="branding_block['content']" />
+            <div t-foreach="branding_block['fields']" t-as="branding_item">
+                <span t-out="branding_item[0]" />: <span t-out="branding_item[1]" />
+            </div>
+        </div>
+    </template>
+
+    <template id="preview_page_numbers" name="Brand Kit: preview page numbers">
+        <span
+            t-if="branding_preview and report_type != 'pdf' and branding_opts['show_page_numbers']"
+            class="o_report_branding_preview_page_numbers text-muted text-nowrap"
+        >Page 1 / 1</span>
+    </template>
+
+    <template id="header_image" name="Brand Kit: report header image">
+        <img
+            t-if="branding_opts['header_image']"
+            class="o_report_branding_header_image"
+            t-att-src="image_data_uri(branding_opts['header_image'])"
+            t-attf-style="max-height: #{branding_opts['header_image_height']}px;"
+            alt=""
+        />
+    </template>
+
+    <template
+        id="external_layout_standard"
+        inherit_id="web.external_layout_standard"
+        name="Brand Kit: standard layout"
+    >
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="before"
+        >
+            <t
+                t-if="not branding_opts"
+                t-set="branding_opts"
+                t-value="env['res.company']._branding_report_options_for(company, o, branding_doc_type)"
+            />
+        </xpath>
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="inside"
+        >
+            <t t-call="report_branding.header_image" />
+        </xpath>
+        <xpath expr="//div[@name='company_address']" position="attributes">
+            <attribute name="t-if">branding_opts['show_company_details']</attribute>
+        </xpath>
+        <xpath expr="//*[hasclass('o_company_tagline')]" position="attributes">
+            <attribute
+                name="t-if"
+            >company.report_header and branding_opts['show_tagline']</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="attributes">
+            <attribute
+                name="t-att-style"
+            >None if branding_opts['show_page_numbers'] else 'display: none'</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="after">
+            <t t-call="report_branding.preview_page_numbers" />
+        </xpath>
+    </template>
+    <template
+        id="external_layout_striped"
+        inherit_id="web.external_layout_striped"
+        name="Brand Kit: striped layout"
+    >
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="before"
+        >
+            <t
+                t-if="not branding_opts"
+                t-set="branding_opts"
+                t-value="env['res.company']._branding_report_options_for(company, o, branding_doc_type)"
+            />
+        </xpath>
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="inside"
+        >
+            <t t-call="report_branding.header_image" />
+        </xpath>
+        <xpath expr="//div[@name='company_address']" position="attributes">
+            <attribute name="t-if">branding_opts['show_company_details']</attribute>
+        </xpath>
+        <xpath expr="//*[hasclass('o_company_tagline')]" position="attributes">
+            <attribute
+                name="t-if"
+            >company.report_header and branding_opts['show_tagline']</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="attributes">
+            <attribute
+                name="t-att-style"
+            >None if branding_opts['show_page_numbers'] else 'display: none'</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="after">
+            <t t-call="report_branding.preview_page_numbers" />
+        </xpath>
+    </template>
+    <template
+        id="external_layout_boxed"
+        inherit_id="web.external_layout_boxed"
+        name="Brand Kit: boxed layout"
+    >
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="before"
+        >
+            <t
+                t-if="not branding_opts"
+                t-set="branding_opts"
+                t-value="env['res.company']._branding_report_options_for(company, o, branding_doc_type)"
+            />
+            <!-- Odoo switches the footer structure on the tagline. -->
+            <t
+                t-set="branding_no_tagline"
+                t-value="is_html_empty(company.report_header) or not branding_opts['show_tagline']"
+            />
+        </xpath>
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="inside"
+        >
+            <t t-call="report_branding.header_image" />
+        </xpath>
+        <xpath expr="//div[@name='company_address']" position="attributes">
+            <attribute name="t-if">branding_opts['show_company_details']</attribute>
+        </xpath>
+        <xpath expr="//*[hasclass('o_company_tagline')]" position="attributes">
+            <attribute name="t-if">not branding_no_tagline</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_footer_content')]" position="attributes">
+            <attribute
+                name="t-attf-class"
+            >{{'d-flex' if branding_no_tagline else 'row' }} o_footer_content border-top pt-2</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_footer_content')]/div[1]" position="attributes">
+            <attribute
+                name="t-attf-class"
+            >{{'flex-grow-1' if branding_no_tagline else 'col-8'}} {{'me-2' if branding_no_tagline and report_type == 'pdf' else ''}}</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_footer_content')]/div[2]" position="attributes">
+            <attribute
+                name="t-attf-class"
+            >{{'' if branding_no_tagline else 'col-4'}} text-end</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="attributes">
+            <attribute
+                name="t-attf-class"
+            >text-muted {{'text-nowrap' if branding_no_tagline else ''}}</attribute>
+            <attribute
+                name="t-att-style"
+            >None if branding_opts['show_page_numbers'] else 'display: none'</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="after">
+            <t t-call="report_branding.preview_page_numbers" />
+        </xpath>
+    </template>
+    <template
+        id="external_layout_bold"
+        inherit_id="web.external_layout_bold"
+        name="Brand Kit: bold layout"
+    >
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="before"
+        >
+            <t
+                t-if="not branding_opts"
+                t-set="branding_opts"
+                t-value="env['res.company']._branding_report_options_for(company, o, branding_doc_type)"
+            />
+            <!-- Odoo switches the footer structure on the tagline. -->
+            <t
+                t-set="branding_no_tagline"
+                t-value="is_html_empty(company.report_header) or not branding_opts['show_tagline']"
+            />
+        </xpath>
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="inside"
+        >
+            <t t-call="report_branding.header_image" />
+        </xpath>
+        <xpath expr="//div[@name='company_address']" position="attributes">
+            <attribute name="t-if">branding_opts['show_company_details']</attribute>
+        </xpath>
+        <xpath expr="//*[hasclass('o_company_tagline')]" position="attributes">
+            <attribute name="t-if">not branding_no_tagline</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_footer_content')]" position="attributes">
+            <attribute
+                name="t-attf-class"
+            >{{'d-flex' if branding_no_tagline else 'row' }} o_footer_content border-top pt-2</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_footer_content')]/div[1]" position="attributes">
+            <attribute
+                name="t-attf-class"
+            >{{'flex-grow-1' if branding_no_tagline else 'col-8'}} {{'me-2' if branding_no_tagline and report_type == 'pdf' else ''}}</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_footer_content')]/div[2]" position="attributes">
+            <attribute
+                name="t-attf-class"
+            >{{'' if branding_no_tagline else 'col-4'}} text-end</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="attributes">
+            <attribute
+                name="t-attf-class"
+            >text-muted {{'text-nowrap' if branding_no_tagline else ''}}</attribute>
+            <attribute
+                name="t-att-style"
+            >None if branding_opts['show_page_numbers'] else 'display: none'</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="after">
+            <t t-call="report_branding.preview_page_numbers" />
+        </xpath>
+    </template>
+    <template
+        id="external_layout_folder"
+        inherit_id="web.external_layout_folder"
+        name="Brand Kit: folder layout"
+    >
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="before"
+        >
+            <t
+                t-if="not branding_opts"
+                t-set="branding_opts"
+                t-value="env['res.company']._branding_report_options_for(company, o, branding_doc_type)"
+            />
+        </xpath>
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="inside"
+        >
+            <t t-call="report_branding.header_image" />
+        </xpath>
+        <xpath expr="//div[@name='company_address']" position="attributes">
+            <attribute name="t-if">branding_opts['show_company_details']</attribute>
+        </xpath>
+        <xpath expr="//*[hasclass('o_company_tagline')]" position="attributes">
+            <attribute
+                name="t-if"
+            >company.report_header and branding_opts['show_tagline']</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="attributes">
+            <attribute
+                name="t-att-style"
+            >None if branding_opts['show_page_numbers'] else 'display: none'</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="after">
+            <t t-call="report_branding.preview_page_numbers" />
+        </xpath>
+    </template>
+    <template
+        id="external_layout_wave"
+        inherit_id="web.external_layout_wave"
+        name="Brand Kit: wave layout"
+    >
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="before"
+        >
+            <t
+                t-if="not branding_opts"
+                t-set="branding_opts"
+                t-value="env['res.company']._branding_report_options_for(company, o, branding_doc_type)"
+            />
+        </xpath>
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="inside"
+        >
+            <t t-call="report_branding.header_image" />
+        </xpath>
+        <xpath expr="//div[@name='company_address']" position="attributes">
+            <attribute name="t-if">branding_opts['show_company_details']</attribute>
+        </xpath>
+        <xpath expr="//*[hasclass('o_company_tagline')]" position="attributes">
+            <attribute
+                name="t-if"
+            >company.report_header and branding_opts['show_tagline']</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="attributes">
+            <attribute
+                name="t-att-style"
+            >None if branding_opts['show_page_numbers'] else 'display: none'</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="after">
+            <t t-call="report_branding.preview_page_numbers" />
+        </xpath>
+    </template>
+    <template
+        id="external_layout_bubble"
+        inherit_id="web.external_layout_bubble"
+        name="Brand Kit: bubble layout"
+    >
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="before"
+        >
+            <t
+                t-if="not branding_opts"
+                t-set="branding_opts"
+                t-value="env['res.company']._branding_report_options_for(company, o, branding_doc_type)"
+            />
+        </xpath>
+        <xpath
+            expr="//div[contains(concat(' ', @t-attf-class, ' '), ' header ')]"
+            position="inside"
+        >
+            <t t-call="report_branding.header_image" />
+        </xpath>
+        <xpath expr="//div[@name='company_address']" position="attributes">
+            <attribute name="t-if">branding_opts['show_company_details']</attribute>
+        </xpath>
+        <xpath expr="//*[hasclass('o_company_tagline')]" position="attributes">
+            <attribute
+                name="t-if"
+            >company.report_header and branding_opts['show_tagline']</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="attributes">
+            <attribute
+                name="t-att-style"
+            >None if branding_opts['show_page_numbers'] else 'display: none'</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('page')]/.." position="after">
+            <t t-call="report_branding.preview_page_numbers" />
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Settings > Brand Kit: options of this part. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.report_branding</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_branding.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <setting id="branding_report_setting" position="inside">
+                <div class="content-group mt-2" invisible="not module_report_branding">
+                    <button
+                        name="%(report_branding.document_list_open_action)d"
+                        type="action"
+                        string="Open documents"
+                        icon="oi-arrow-right"
+                        class="btn-link ps-0"
+                    />
+                </div>
+            </setting>
+        </field>
+    </record>
+
+    <!-- Odoo's own "Document Layout" block (General Settings): link to the editor. -->
+    <record id="res_config_settings_view_form_document_layout" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.view.form.inherit.report_branding.layout</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//setting[@id='document_layout_setting']/div[hasclass('content-group')]"
+                position="inside"
+            >
+                <div groups="base.group_system">
+                    <button
+                        name="%(report_branding.document_list_open_action)d"
+                        type="action"
+                        string="Design documents (Brand Kit)"
+                        icon="oi-arrow-right"
+                        class="oe_link"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
