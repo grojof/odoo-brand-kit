@@ -48,9 +48,6 @@ flowchart TB
         dbm["web_database_manager_branding<br/>(server-wide, opt-in)"]
     end
     brand["report_branding_brand<br/>mail_branding_brand<br/>(OCA/brand)"]
-    subgraph later["Planned"]
-        compat["web_responsive_branding<br/>web_dark_mode_branding"]
-    end
     theme --> hub
     login --> theme
     report --> hub
@@ -58,7 +55,6 @@ flowchart TB
     mail --> hub
     hub -. explains .-> chat
     hub -. explains .-> dbm
-    compat --> theme
     brand --> report
     brand --> mail
     classDef core fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
@@ -66,25 +62,24 @@ flowchart TB
     classDef bridge fill:#fef3c7,stroke:#d97706,color:#78350f
     class hub core
     class theme,login,report,mail main
-    class racc,compat,brand bridge
+    class racc,brand bridge
     class chat,dbm main
 ```
 
-| Module                                                                   | Purpose                                                                                                                                                                                                                     | Depends on                        |
-| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| `base_branding`                                                          | Settings › Brand Kit: every part explained and installable with a tick; Brand Kit menu; shared colour and image checks, colour field, "Theme colours" button, editor company widget                                         | `base_setup`, `web`               |
-| `web_branding`                                                           | Theme records with light/dark tokens, presets, JSON import/export, revisions; editor with live preview; safe apply (compile, check, switch `ir.asset`); WCAG contrast checks; window title, favicon, app name, PWA manifest | hub                               |
-| `web_branding_login`                                                     | Login, signup, reset password and TOTP screens: background, card, logo, texts; "Manage databases" link and "Powered by"                                                                                                     | theme                             |
-| `report_branding`                                                        | Document style editor for every layout (typography, colours, blocks, header image, margins, page background) with a live preview; per-document styles keyed on document types; compatibility warnings                       | hub, `web`                        |
-| `report_branding_account`                                                | Document types: invoices and credit notes, payment receipts                                                                                                                                                                 | report, `account`                 |
-| `report_branding_sale`                                                   | Document type: quotations and sales orders                                                                                                                                                                                  | report, `sale`                    |
-| `report_branding_stock`                                                  | Document types: delivery slips, picking operations                                                                                                                                                                          | report, `stock`                   |
-| `report_branding_purchase`                                               | Document types: purchase orders, requests for quotation                                                                                                                                                                     | report, `purchase`                |
-| `mail_branding`                                                          | Options of Odoo's email layouts (header band, logo height, footer text, "Powered by", email colours) with a preview of fictitious emails; links to Odoo's email templates                                                   | hub, `mail`, `auth_signup`        |
-| `web_database_manager_branding`                                          | Server-wide, opt-in: branding of `/web/database/*` from `odoo.conf` keys, no gating ([ADR-0021](decisions/0021-database-manager-branding-only.md))                                                                          | `web` only                        |
-| `web_responsive_branding`, `web_dark_mode_branding` (planned, if needed) | Palette tokens / ordering fixes for OCA `web_responsive` and `web_dark_mode`                                                                                                                                                | theme, OCA module                 |
-| `report_branding_brand`, `mail_branding_brand`                           | Per-brand documents and emails with OCA/brand ([ADR-0018](decisions/0018-styles-per-brand.md))                                                                                                                              | report or mail, OCA brand modules |
-| `mail_chat_visibility`                                                   | Hides the chat from users who cannot see the Discuss app ([ADR-0019](decisions/0019-menus-through-oca-visibility-restriction.md))                                                                                           | `mail`                            |
+| Module                                         | Purpose                                                                                                                                                                                                                     | Depends on                        |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| `base_branding`                                | Settings › Brand Kit: every part explained and installable with a tick; Brand Kit menu; shared colour and image checks, colour field, "Theme colours" button, editor company widget                                         | `base_setup`, `web`               |
+| `web_branding`                                 | Theme records with light/dark tokens, presets, JSON import/export, revisions; editor with live preview; safe apply (compile, check, switch `ir.asset`); WCAG contrast checks; window title, favicon, app name, PWA manifest | hub                               |
+| `web_branding_login`                           | Login, signup, reset password and TOTP screens: background, card, logo, texts; "Manage databases" link and "Powered by"                                                                                                     | theme                             |
+| `report_branding`                              | Document style editor for every layout (typography, colours, blocks, header image, margins, page background) with a live preview; per-document styles keyed on document types; compatibility warnings                       | hub, `web`                        |
+| `report_branding_account`                      | Document types: invoices and credit notes, payment receipts                                                                                                                                                                 | report, `account`                 |
+| `report_branding_sale`                         | Document type: quotations and sales orders                                                                                                                                                                                  | report, `sale`                    |
+| `report_branding_stock`                        | Document types: delivery slips, picking operations                                                                                                                                                                          | report, `stock`                   |
+| `report_branding_purchase`                     | Document types: purchase orders, requests for quotation                                                                                                                                                                     | report, `purchase`                |
+| `mail_branding`                                | Options of Odoo's email layouts (header band, logo height, footer text, "Powered by", email colours) with a preview of fictitious emails; links to Odoo's email templates                                                   | hub, `mail`, `auth_signup`        |
+| `web_database_manager_branding`                | Server-wide, opt-in: branding of `/web/database/*` from `odoo.conf` keys, no gating ([ADR-0021](decisions/0021-database-manager-branding-only.md))                                                                          | `web` only                        |
+| `report_branding_brand`, `mail_branding_brand` | Per-brand documents and emails with OCA/brand ([ADR-0018](decisions/0018-styles-per-brand.md))                                                                                                                              | report or mail, OCA brand modules |
+| `mail_chat_visibility`                         | Hides the chat from users who cannot see the Discuss app ([ADR-0019](decisions/0019-menus-through-oca-visibility-restriction.md))                                                                                           | `mail`                            |
 
 Not built, reused from the OCA instead and installed from the hub: menu visibility
 (`base_menu_visibility_restriction`), Odoo online services, Enterprise offers and
@@ -94,21 +89,26 @@ Not built, reused from the OCA instead and installed from the hub: menu visibili
 
 ## Phases
 
-| #   | Phase                     | Deliverable                                                                                                                         |
-| --- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Repository foundation     | OCA copier template (own org), pre-commit, CI on `oca-ci` with a compatibility matrix, README map, docs skeleton, ADRs, GitHub repo |
-| 2   | Theme engine and editor   | `web_branding`: model, presets, preview pipeline, safe apply/rollback, editor, tests (asset order, light/dark tours)                |
-| 3   | Login and public screens  | `web_branding_login`                                                                                                                |
-| 4   | Reports                   | `report_branding` and its document type bridges (`_account`, `_sale`, `_stock`, `_purchase`)                                        |
-| 5   | Email                     | `mail_branding`                                                                                                                     |
-| 6   | Menus and Odoo references | Hub block for OCA menu visibility and debranding, `mail_chat_visibility`, application name in dialogs, public pages colours (done)  |
-| 7   | Database manager          | `web_database_manager_branding` (server-wide, opt-in through `odoo.conf`, branding only) and a read-only status block in the hub    |
-| 8   | Compatibility             | `web_responsive_branding`, `web_dark_mode_branding` if needed, OCA/brand bridges, cross tests with OCA modules                      |
-| 9   | Release                   | Spanish translation, docs review, `18.0.1.0.0`                                                                                      |
+| #   | Phase                     | Deliverable                                                                                                                                                                                      |
+| --- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Repository foundation     | OCA copier template (own org), pre-commit, CI on `oca-ci` with a compatibility matrix, README map, docs skeleton, ADRs, GitHub repo                                                              |
+| 2   | Theme engine and editor   | `web_branding`: model, presets, preview pipeline, safe apply/rollback, editor, tests (asset order, light/dark tours)                                                                             |
+| 3   | Login and public screens  | `web_branding_login`                                                                                                                                                                             |
+| 4   | Reports                   | `report_branding` and its document type bridges (`_account`, `_sale`, `_stock`, `_purchase`)                                                                                                     |
+| 5   | Email                     | `mail_branding`                                                                                                                                                                                  |
+| 6   | Menus and Odoo references | Hub block for OCA menu visibility and debranding, `mail_chat_visibility`, application name in dialogs, public pages colours (done)                                                               |
+| 7   | Database manager          | `web_database_manager_branding` (server-wide, opt-in through `odoo.conf`, branding only) and a read-only status block in the hub                                                                 |
+| 8   | Compatibility             | Tokens for OCA `web_dark_mode`/`web_responsive`, warnings for overlapping OCA modules, Website login, CI job with OCA web ([ADR-0022](decisions/0022-compatibility-through-tokens-and-tests.md)) |
+| 9   | Release                   | Spanish translation, docs review, `18.0.1.0.0`                                                                                                                                                   |
 
 ## Progress
 
 - **Phase 1** — done.
+- **Phase 8 (2026-12-09)** — done: compatibility with OCA `web_dark_mode` and
+  `web_responsive` through the theme's variables and a CI job, warnings for overlapping
+  OCA modules, Website login options
+  ([ADR-0022](decisions/0022-compatibility-through-tokens-and-tests.md),
+  [compatibility](compatibility.md)).
 - **Phase 7 (2026-12-09)** — done: `web_database_manager_branding` brands the database
   selector and manager from `odoo.conf` (server-wide, opt-in, no gating); Settings ›
   Brand Kit › Database manager shows the server's configuration read-only, the

@@ -1,0 +1,27 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 16:20+0000\n"
+"PO-Revision-Date: 2026-12-09 16:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: web_branding_login
+#: model_terms:ir.ui.view,arch_db:web_branding_login.branding_theme_view_form
+msgid ""
+"The Website app is installed: the sign-in page uses the\n"
+"                        website's layout, so the layout, background, logo, texts and\n"
+"                        \"Powered by\" options below do not apply. The database manager\n"
+"                        options still do."
+msgstr ""
+"La aplicación Sitio web está instalada: la página de inicio de sesión usa la"
+" disposición del sitio web, así que las opciones de disposición, fondo, "
+"logo, textos y \"Con la tecnología de\" de abajo no se aplican. Las del "
+"gestor de bases de datos sí."

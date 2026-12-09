@@ -1,4 +1,5 @@
 from . import base_branding
+from . import compatibility
 from . import branding_assets
 from . import branding_identity
 from . import branding_preview

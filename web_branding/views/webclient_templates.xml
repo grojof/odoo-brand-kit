@@ -16,11 +16,30 @@
         </xpath>
         <xpath expr="//head/link[@rel='shortcut icon']" position="attributes">
             <attribute
-                name="t-att-href"
-            >x_icon or branding_identity.get('favicon_url') or '/web/static/img/favicon.ico'</attribute>
-            <attribute
                 name="t-att-type"
             >not x_icon and branding_identity.get('favicon_type') or 'image/x-icon'</attribute>
+        </xpath>
+    </template>
+
+    <!--
+        The theme's favicon before Odoo's, added to the expression rather than
+        replacing it, after the other extensions (priority): with OCA
+        web_favicon, a company's favicon, else the theme's, else Odoo's, in any
+        install order.
+    -->
+    <template
+        id="layout_favicon"
+        inherit_id="web.layout"
+        priority="20"
+        name="Brand Kit: favicon"
+    >
+        <xpath expr="//head/link[@rel='shortcut icon']" position="attributes">
+            <attribute
+                name="t-att-href"
+                remove="'/web/static/img/favicon.ico'"
+                add="branding_identity.get('favicon_url') or '/web/static/img/favicon.ico'"
+                separator=" or "
+            />
         </xpath>
     </template>
 

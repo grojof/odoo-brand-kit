@@ -9,54 +9,67 @@
         <field name="arch" type="xml">
             <page name="identity" position="after">
                 <page string="Login" name="login">
+                    <div
+                        class="alert alert-info small"
+                        role="status"
+                        invisible="not website_rules_public_pages"
+                    >
+                        The Website app is installed: the sign-in page uses the
+                        website's layout, so the layout, background, logo, texts and
+                        "Powered by" options below do not apply. The database manager
+                        options still do.
+                    </div>
                     <group>
                         <field
                             name="login_layout"
                             widget="radio"
                             options="{'horizontal': true}"
-                            readonly="is_preset"
+                            readonly="is_preset or website_rules_public_pages"
                         />
                         <field
                             name="login_side"
                             widget="radio"
                             options="{'horizontal': true}"
-                            readonly="is_preset"
+                            readonly="is_preset or website_rules_public_pages"
                             invisible="login_layout not in ('split', 'sidebar')"
                         />
                         <field
                             name="login_background"
                             widget="radio"
-                            readonly="is_preset"
+                            readonly="is_preset or website_rules_public_pages"
                             invisible="login_layout == 'minimal'"
                         />
                         <field
                             name="login_background_color"
                             widget="branding_color"
-                            readonly="is_preset"
+                            readonly="is_preset or website_rules_public_pages"
                             invisible="login_layout == 'minimal' or login_background not in ('color', 'gradient')"
                         />
                         <field
                             name="login_background_image"
                             widget="image"
-                            readonly="is_preset"
+                            readonly="is_preset or website_rules_public_pages"
                             class="o_web_branding_image_field"
                             invisible="login_layout == 'minimal' or login_background != 'image'"
                         />
                         <field
                             name="login_show_logo"
                             widget="boolean_toggle"
-                            readonly="is_preset"
+                            readonly="is_preset or website_rules_public_pages"
                         />
                         <field
                             name="login_title"
-                            readonly="is_preset"
+                            readonly="is_preset or website_rules_public_pages"
                             placeholder="e.g. Welcome back"
                         />
-                        <field name="login_subtitle" readonly="is_preset" />
+                        <field
+                            name="login_subtitle"
+                            readonly="is_preset or website_rules_public_pages"
+                        />
                         <field
                             name="login_hide_powered_by"
                             widget="boolean_toggle"
-                            readonly="is_preset"
+                            readonly="is_preset or website_rules_public_pages"
                         />
                         <field
                             name="login_db_manager"

@@ -24,7 +24,9 @@
 .o_web_branding_preview_frame {
     display: block;
     transform-origin: 0 0;
-    background-color: $white;
+    // Paper: documents, emails and pages are previewed in light, also in
+    // dark mode (where $o-white is black).
+    background-color: #ffffff;
 }
 
 .o_web_branding_image_field img {

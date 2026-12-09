@@ -29,5 +29,7 @@
     display: block;
     border: 0;
     transform-origin: 0 0;
-    background-color: $o-white;
+    // Paper: documents, emails and pages are previewed in light, also in
+    // dark mode (where $o-white is black).
+    background-color: #ffffff;
 }
