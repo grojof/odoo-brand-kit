@@ -1,12 +1,12 @@
 // Copyright 2026 Guillermo Rojo
 // License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import {Component, xml} from "@odoo/owl";
 import {
     RedirectWarningDialog,
     SessionExpiredDialog,
     WarningDialog,
 } from "@web/core/errors/error_dialogs";
-import {Component, xml} from "@odoo/owl";
 import {describe, expect, test} from "@odoo/hoot";
 import {
     makeDialogMockEnv,

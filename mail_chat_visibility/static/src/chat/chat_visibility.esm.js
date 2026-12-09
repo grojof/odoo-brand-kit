@@ -14,6 +14,12 @@
  * is changed.
  */
 
+// Dependencies only, so that the entries and patches below apply on top of
+// theirs (the loader runs a module after all its imports).
+import "@mail/core/public_web/chat_hub_patch";
+import "@mail/core/public_web/messaging_menu";
+import "@mail/core/public_web/thread_model_patch";
+import "@mail/discuss/core/web/command_palette";
 import {AvatarCardPopover} from "@mail/discuss/web/avatar_card/avatar_card_popover";
 import {CallInvitations} from "@mail/discuss/call/common/call_invitations";
 import {ChatHub} from "@mail/core/common/chat_hub";
@@ -22,11 +28,6 @@ import {Thread} from "@mail/core/common/thread_model";
 import {patch} from "@web/core/utils/patch";
 import {registry} from "@web/core/registry";
 import {session} from "@web/session";
-// Loaded first so that the entries and patches below apply on top of them.
-import "@mail/core/public_web/chat_hub_patch";
-import "@mail/core/public_web/messaging_menu";
-import "@mail/core/public_web/thread_model_patch";
-import "@mail/discuss/core/web/command_palette";
 
 export function isChatHidden() {
     return Boolean(session.chat_hidden);

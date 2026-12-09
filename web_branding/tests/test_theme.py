@@ -95,6 +95,32 @@ class TestTheme(TransactionCase):
         with self.assertRaises(UserError):
             self.theme.unlink()
 
+    def test_website_rules_public_pages(self):
+        """With the Website app, the frontend variables are left out of the
+        public bundle (CI does not install website: simulated)."""
+        frontend = SOURCE_URLS["frontend"]
+        IrAsset = type(self.env["ir.asset"])
+        self.addCleanup(self.env.registry.clear_cache, "assets")
+
+        def frontend_urls():
+            self.env.registry.clear_cache("assets")
+            files, _external = self.env["ir.qweb"]._get_asset_content(
+                "web.assets_frontend"
+            )
+            return [file["url"] for file in files]
+
+        with patch.object(
+            IrAsset, "_branding_skip_frontend_variables", lambda self: True
+        ):
+            self.assertNotIn(frontend, frontend_urls())
+            self.assertIn(SOURCE_URLS["light"], frontend_urls())
+            theme = self.env["web.branding.theme"].new({})
+            self.assertTrue(theme.website_rules_public_pages)
+        with patch.object(
+            IrAsset, "_branding_skip_frontend_variables", lambda self: False
+        ):
+            self.assertIn(frontend, frontend_urls())
+
     def test_bundle_wiring(self):
         def urls(bundle):
             files, _external = self.env["ir.qweb"]._get_asset_content(bundle)
@@ -109,6 +135,10 @@ class TestTheme(TransactionCase):
             self.assertNotIn(light, urls(bundle))
         frontend_urls = urls("web.assets_frontend")
         self.assertIn(light, frontend_urls)
+        if self.env["ir.asset"]._branding_skip_frontend_variables():
+            # Website installed: the website theme rules public pages.
+            self.assertNotIn(frontend, frontend_urls)
+            return
         self.assertIn(frontend, frontend_urls)
         # Generated variables come before Odoo's own, so they win over !default.
         self.assertLess(

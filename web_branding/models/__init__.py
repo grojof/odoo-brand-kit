@@ -4,6 +4,7 @@ from . import branding_identity
 from . import branding_preview
 from . import branding_theme
 from . import branding_theme_revision
+from . import ir_asset
 from . import ir_http
 from . import ir_qweb
 from . import res_config_settings

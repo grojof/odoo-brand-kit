@@ -43,7 +43,9 @@ class TestTokens(BaseCase):
         )
         self.assertIn("$primary: #1d6fb8;", source)
         self.assertIn("$border-radius: 0;", source)
+        self.assertIn('$theme-colors: ("primary": #1d6fb8);', source)
         self.assertNotIn("$o-", source)
+        self.assertNotIn("$theme-colors", tokens.generate_frontend({}))
 
     def test_rounded_corners_reach_hover_backgrounds(self):
         source = tokens.generate_backend({"border_radius": "rounded"}, "light")
