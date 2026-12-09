@@ -327,6 +327,10 @@ class TestDocumentStyle(HttpCase):
             self.env.ref("report_branding.document_style_view_form").model,
             "base.document.layout",
         )
+        # Editors of the company's style: no "New" or "Delete".
+        for xmlid in ("document_style_view_form", "document_type_style_view_form"):
+            arch = self.env.ref(f"report_branding.{xmlid}").arch
+            self.assertIn('create="0" delete="0"', arch, xmlid)
 
     def test_link_from_odoo_document_layout_settings(self):
         """Odoo's Document Layout settings link to the Documents list."""

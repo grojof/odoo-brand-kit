@@ -324,13 +324,6 @@ msgid "Email footer text"
 msgstr "Texto del pie de página del correo"
 
 #. module: mail_branding
-#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_header_band
-#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_header_band
-#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_header_band
-msgid "Email header band"
-msgstr "Franja de encabezado del correo"
-
-#. module: mail_branding
 #: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_header_color
 #: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_header_color
 #: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_header_color
@@ -404,29 +397,6 @@ msgstr "GitHub"
 #: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__social_github
 msgid "GitHub Account"
 msgstr "Cuenta de GitHub"
-
-#. module: mail_branding
-#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
-msgid "Header band"
-msgstr "Franja de encabezado"
-
-#. module: mail_branding
-#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
-msgid "Header colour"
-msgstr "Color del encabezado"
-
-#. module: mail_branding
-#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
-msgid ""
-"Header colour: of the header band (empty: Odoo's\n"
-"                                    email header colour). Button colour: Odoo's email\n"
-"                                    button colour (General Settings), which Odoo sets\n"
-"                                    again when the colours of documents change."
-msgstr ""
-"Color del encabezado: el de la franja de encabezado (vacío: el color del "
-"encabezado del correo electrónico de Odoo). Color del botón: el color del "
-"botón del correo electrónico de Odoo (Opciones generales), que Odoo vuelve a"
-" establecer cuando cambian los colores de los documentos."
 
 #. module: mail_branding
 #. odoo-python
@@ -596,21 +566,6 @@ msgstr ""
 "encabezado allí donde Odoo muestra un encabezado. Muchos clientes de correo "
 "solo muestran las imágenes si el lector lo permite: mantenga la información "
 "del correo en su texto."
-
-#. module: mail_branding
-#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_header_band
-#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_header_band
-#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_header_band
-msgid ""
-"Paint the top of emails with the email header colour and the logo: in emails"
-" with a button to the document (quotations, invoices, notifications of "
-"records) and in light emails (invitations, confirmations…). Off: Odoo's "
-"header."
-msgstr ""
-"Pinta la parte superior de los correos con el color del encabezado del "
-"correo y el logo: en los correos con un botón al documento (presupuestos, "
-"facturas, notificaciones de registros) y en los correos sencillos "
-"(invitaciones, confirmaciones…). Desactivado: el encabezado de Odoo."
 
 #. module: mail_branding
 #: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__preview
@@ -846,3 +801,104 @@ msgstr "p. ej. un aviso legal"
 #: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
 msgid "https://…"
 msgstr "https://…"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__logo
+msgid "Company Logo"
+msgstr "Logo de la empresa"
+
+#. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__mail_branding_mixin__branding_mail_header_style__logo
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_brand__branding_mail_header_style__logo
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_company__branding_mail_header_style__logo
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Logo"
+msgstr "Logo"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"The company logo, also in documents. Emails show\n"
+"                                    it when it is not Odoo's default logo."
+msgstr ""
+"El logo de la empresa, también en los documentos. Los correos\n"
+"                                    lo muestran cuando no es el logo por defecto de Odoo."
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_footer_logo
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_footer_logo
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_footer_logo
+msgid ""
+"A small logo above the contact details, in the emails that show the footer."
+msgstr ""
+"Un logo pequeño encima de los datos de contacto, en los correos que muestran"
+" el pie de página."
+
+#. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__mail_branding_mixin__branding_mail_header_style__odoo
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_brand__branding_mail_header_style__odoo
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_company__branding_mail_header_style__odoo
+msgid "As in Odoo"
+msgstr "Como Odoo"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Band colour"
+msgstr "Color de la franja"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"Band colour: empty for Odoo's email header colour.\n"
+"                                    Button colour: Odoo's email button colour (General\n"
+"                                    Settings), which Odoo sets again when the colours\n"
+"                                    of documents change."
+msgstr ""
+"Color de la franja: vacío para usar el color del encabezado del correo\n"
+"                                    de Odoo. Color del botón: el color del botón del correo de Odoo\n"
+"                                    (Ajustes generales), que Odoo vuelve a establecer cuando cambian\n"
+"                                    los colores de los documentos."
+
+#. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__mail_branding_mixin__branding_mail_header_style__band
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_brand__branding_mail_header_style__band
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_company__branding_mail_header_style__band
+msgid "Colour band with logo"
+msgstr "Franja de color con logo"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_header_style
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_header_style
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_header_style
+msgid "Email header"
+msgstr "Encabezado del correo"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Header"
+msgstr "Encabezado"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_footer_logo
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_footer_logo
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_footer_logo
+msgid "Logo in the email footer"
+msgstr "Logo en el pie de página del correo"
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_header_style
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_header_style
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_header_style
+msgid ""
+"Top of the emails with a button to the document (quotations, invoices, "
+"notifications of records) and of light emails (invitations, confirmations…)."
+" As in Odoo: only light emails show the logo. Logo: also the emails with a "
+"button show the logo (or the name) on white. Colour band: the logo on the "
+"header colour in every email."
+msgstr ""
+"Parte superior de los correos con un botón al documento (presupuestos, "
+"facturas, notificaciones de registros) y de los correos sencillos "
+"(invitaciones, confirmaciones…). Como Odoo: solo los correos sencillos "
+"muestran el logo. Logo: también los correos con botón muestran el logo (o el"
+" nombre) sobre blanco. Franja de color: el logo sobre el color del "
+"encabezado en todos los correos."

@@ -64,7 +64,7 @@ class TestBrandEmails(BrandEmailCase):
             {
                 "branding_mail_own_style": True,
                 "branding_mail_footer": "<p>Outdoor notice</p>",
-                "branding_mail_header_band": True,
+                "branding_mail_header_style": "band",
                 "branding_mail_header_color": "#336633",
                 "branding_mail_banner": _png("orange", (600, 100)),
             }
@@ -81,6 +81,15 @@ class TestBrandEmails(BrandEmailCase):
             self.assertNotIn("linkedin.example", body, sample)
         self.assertIn(f"/mail_branding/brand_logo/{self.brand.id}?v=", self._render())
         self.assertIn("#123456", self._render("document"))
+
+    def test_brand_logo_in_the_footer(self):
+        self.brand.write(
+            {"branding_mail_own_style": True, "branding_mail_footer_logo": True}
+        )
+        body = self._render()
+        logo = f"/mail_branding/brand_logo/{self.brand.id}?v="
+        self.assertEqual(body.count(logo), 2, "header and footer")
+        self.assertLess(body.rindex(logo), body.index("hello@outdoor.example"))
 
     def test_live_preview_of_unsaved_values(self):
         draft = self.env["res.brand"].new(

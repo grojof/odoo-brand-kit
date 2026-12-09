@@ -34,6 +34,7 @@ class MailEditor(models.TransientModel):
         ondelete="cascade",
         default=lambda self: self.env.company,
     )
+    logo = fields.Binary(related="company_id.logo", readonly=False)
     email_primary_color = fields.Char(
         related="company_id.email_primary_color", readonly=False
     )
@@ -43,8 +44,11 @@ class MailEditor(models.TransientModel):
     email_secondary_color = fields.Char(
         related="company_id.email_secondary_color", readonly=False
     )
-    branding_mail_header_band = fields.Boolean(
-        related="company_id.branding_mail_header_band", readonly=False
+    branding_mail_header_style = fields.Selection(
+        related="company_id.branding_mail_header_style", readonly=False
+    )
+    branding_mail_footer_logo = fields.Boolean(
+        related="company_id.branding_mail_footer_logo", readonly=False
     )
     branding_mail_logo_height = fields.Integer(
         related="company_id.branding_mail_logo_height", readonly=False
@@ -252,7 +256,9 @@ class MailEditor(models.TransientModel):
         mail = self.env["mail.mail"].new({"body_html": body, "body": sample["body"]})
         body = mail._personalize_outgoing_body(mail._prepare_outgoing_body())
         # Odoo's layouts print ``company.id``: the id of the in-memory copy.
+        # An unsaved logo is embedded, as in the header band.
         return Markup(body).replace(
             escape(f"/logo.png?company={company.id}"),
-            escape(f"/logo.png?company={self.company_id.id}"),
+            company._branding_mail_unsaved_image("logo")
+            or escape(f"/logo.png?company={self.company_id.id}"),
         )
