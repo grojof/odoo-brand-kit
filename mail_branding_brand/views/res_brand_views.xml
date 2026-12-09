@@ -26,7 +26,7 @@
         <field name="model">res.brand</field>
         <field name="priority">100</field>
         <field name="arch" type="xml">
-            <form class="o_mail_branding_form">
+            <form class="o_mail_branding_form" create="0" delete="0">
                 <sheet>
                     <div class="row g-4">
                         <div class="col-xl-4">

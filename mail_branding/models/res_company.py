@@ -71,11 +71,12 @@ class ResCompany(models.Model):
 
     def _branding_mail_identity(self):
         # Odoo's layouts print the company details themselves (``details``
-        # False); the logo of the saved company, also in previews.
+        # False); previews of an unsaved logo embed it.
         return {
             "name": self.name,
             "has_logo": not self.uses_default_logo,
-            "logo_url": f"/logo.png?company={self._origin.id or 0}",
+            "logo_url": self._branding_mail_unsaved_image("logo")
+            or f"/logo.png?company={self._origin.id or 0}",
             "details": False,
         }
 

@@ -196,10 +196,27 @@ class MailBrandingMixin(models.AbstractModel):
         if self.id == origin.id:  # a saved owner
             version = self.branding_mail_banner_version
             return version and f"{self._branding_mail_banner_route()}?v={version}"
-        value = self.with_context(bin_size=False).branding_mail_banner
-        if not value:
+        if not self.with_context(bin_size=False).branding_mail_banner:
             return False
-        if origin and value == origin.with_context(bin_size=False).branding_mail_banner:
-            return origin._branding_mail_banner_src()
+        return (
+            self._branding_mail_unsaved_image("branding_mail_banner")
+            or origin._branding_mail_banner_src()
+        )
+
+    def _branding_mail_unsaved_image(self, field):
+        """The image ``field`` embedded as a data URI when it is unsaved, or False.
+
+        Only previews hold unsaved images (an in-memory copy of the owner with
+        another image); saved images go through their public routes.
+        """
+        self.ensure_one()
+        origin = self._origin
+        if self.id == origin.id:
+            return False
+        value = self.with_context(bin_size=False)[field]
+        if not value or (
+            origin and value == origin.with_context(bin_size=False)[field]
+        ):
+            return False
         raw = base64.b64decode(value)
         return f"data:{guess_mimetype(raw)};base64,{base64.b64encode(raw).decode()}"

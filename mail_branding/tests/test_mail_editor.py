@@ -89,6 +89,28 @@ class TestMailEditor(TransactionCase):
         )
         self.assertIn("data:image/png;base64,", unsaved.preview)
 
+    def test_preview_of_an_unsaved_logo(self):
+        self.company.logo = _png()
+        route = f"/logo.png?company={self.company.id}"
+        for sample in ("light", "document"):
+            values = {
+                "company_id": self.company.id,
+                "sample": sample,
+                "branding_mail_header_band": True,
+            }
+            saved = self.Editor.new(values)
+            self.assertIn(route, saved.preview, sample)
+            self.assertNotIn("data:image/png;base64,", saved.preview, sample)
+            unsaved = self.Editor.new({**values, "logo": _png(color="red")})
+            self.assertIn("data:image/png;base64,", unsaved.preview, sample)
+            self.assertNotIn(route, unsaved.preview, sample)
+        self.assertEqual(self.company.logo, _png(), "the preview saved nothing")
+
+    def test_editor_form_creates_and_deletes_nothing(self):
+        arch = self.Editor.get_views([(False, "form")])["views"]["form"]["arch"]
+        self.assertIn('create="0"', arch)
+        self.assertIn('delete="0"', arch)
+
     def test_header_band_in_notification_layout(self):
         if not self.company.uses_default_logo:
             self.company.logo = False

@@ -11,8 +11,10 @@ MAX_BANNER_SIZE = 512 * 1024
 MAX_BANNER_WIDTH = 1800
 # Height of the logo in Odoo's light email layout.
 DEFAULT_LOGO_HEIGHT = 48
-# Email options of the company, edited in the email editor.
+# Email options of the company, edited in the email editor (the logo is the
+# company's, also in documents).
 MAIL_FIELDS = (
+    "logo",
     "email_primary_color",
     "branding_mail_header_color",
     "email_secondary_color",

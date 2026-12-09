@@ -846,3 +846,22 @@ msgstr "p. ej. un aviso legal"
 #: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
 msgid "https://…"
 msgstr "https://…"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__logo
+msgid "Company Logo"
+msgstr "Logo de la empresa"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Logo"
+msgstr "Logo"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"The company logo, also in documents. Emails show\n"
+"                                    it when it is not Odoo's default logo."
+msgstr ""
+"El logo de la empresa, también en los documentos. Los correos\n"
+"                                    lo muestran cuando no es el logo por defecto de Odoo."

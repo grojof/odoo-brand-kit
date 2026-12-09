@@ -13,7 +13,7 @@
         <field name="model">base.document.layout</field>
         <field name="priority">100</field>
         <field name="arch" type="xml">
-            <form class="o_report_branding_document_form">
+            <form class="o_report_branding_document_form" create="0" delete="0">
                 <sheet>
                     <field name="external_report_layout_id" invisible="1" />
                     <field name="branding_theme_primary" invisible="1" />
