@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <menuitem
+        id="menu_branding_theme"
+        name="Themes"
+        parent="base_branding.menu_branding_root"
+        action="branding_theme_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_branding_revision"
+        name="History"
+        parent="base_branding.menu_branding_root"
+        action="branding_theme_revision_action"
+        sequence="20"
+    />
+</odoo>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="branding_theme_revision_view_list" model="ir.ui.view">
+        <field name="name">web.branding.theme.revision.list</field>
+        <field name="model">web.branding.theme.revision</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="create_date" />
+                <field name="create_uid" />
+                <field name="theme_id" />
+                <field name="kind" />
+                <field name="is_live" widget="boolean" />
+                <button
+                    name="action_restore"
+                    type="object"
+                    string="Restore"
+                    icon="fa-undo"
+                    invisible="is_live"
+                    confirm="These stylesheets will be compiled and applied for every user. Continue?"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="branding_theme_revision_view_form" model="ir.ui.view">
+        <field name="name">web.branding.theme.revision.form</field>
+        <field name="model">web.branding.theme.revision</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button
+                        name="action_restore"
+                        type="object"
+                        string="Restore"
+                        invisible="is_live"
+                        confirm="These stylesheets will be compiled and applied for every user. Continue?"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="create_date" />
+                        <field name="create_uid" />
+                        <field name="theme_id" />
+                        <field name="kind" />
+                        <field name="is_live" />
+                        <field
+                            name="logo"
+                            widget="image"
+                            class="o_web_branding_image_field"
+                        />
+                        <field
+                            name="favicon"
+                            widget="image"
+                            class="o_web_branding_image_field o_web_branding_favicon_field"
+                        />
+                    </group>
+                    <notebook>
+                        <page string="Published values" name="values">
+                            <field
+                                name="values_json"
+                                widget="code"
+                                options="{'mode': 'javascript'}"
+                            />
+                        </page>
+                        <page string="Light" name="light">
+                            <field
+                                name="scss_light"
+                                widget="code"
+                                options="{'mode': 'scss'}"
+                            />
+                        </page>
+                        <page string="Dark" name="dark">
+                            <field
+                                name="scss_dark"
+                                widget="code"
+                                options="{'mode': 'scss'}"
+                            />
+                        </page>
+                        <page string="Frontend" name="frontend">
+                            <field
+                                name="scss_frontend"
+                                widget="code"
+                                options="{'mode': 'scss'}"
+                            />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="branding_theme_revision_action" model="ir.actions.act_window">
+        <field name="name">Theme history</field>
+        <field name="res_model">web.branding.theme.revision</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

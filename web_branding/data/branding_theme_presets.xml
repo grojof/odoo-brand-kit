@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="theme_preset_odoo" model="web.branding.theme">
+        <field name="name">Odoo</field>
+        <field name="sequence">1</field>
+        <field name="is_preset" eval="True" />
+        <field
+            name="description"
+        >Stock Odoo colours. Applying it is the same as resetting to the default.</field>
+    </record>
+    <record id="theme_preset_corporate_blue" model="web.branding.theme">
+        <field name="name">Corporate Blue</field>
+        <field name="sequence">2</field>
+        <field name="is_preset" eval="True" />
+        <field name="description">Navy navigation bar with a clear blue accent.</field>
+        <field name="brand_light">#1f3a5f</field>
+        <field name="primary_light">#1d6fb8</field>
+        <field name="font_family">open_sans</field>
+        <field name="border_radius">subtle</field>
+    </record>
+    <record id="theme_preset_emerald" model="web.branding.theme">
+        <field name="name">Emerald</field>
+        <field name="sequence">3</field>
+        <field name="is_preset" eval="True" />
+        <field name="description">Deep green identity with rounded corners.</field>
+        <field name="brand_light">#0f5132</field>
+        <field name="primary_light">#157347</field>
+        <field name="font_family">montserrat</field>
+        <field name="border_radius">rounded</field>
+    </record>
+    <record id="theme_preset_graphite" model="web.branding.theme">
+        <field name="name">Graphite</field>
+        <field name="sequence">4</field>
+        <field name="is_preset" eval="True" />
+        <field
+            name="description"
+        >Neutral dark navigation bar, steel blue accent, square corners.</field>
+        <field name="brand_light">#2b2d31</field>
+        <field name="primary_light">#3d5a80</field>
+        <field name="font_family">roboto</field>
+        <field name="border_radius">square</field>
+    </record>
+    <record id="theme_preset_burgundy" model="web.branding.theme">
+        <field name="name">Burgundy</field>
+        <field name="sequence">5</field>
+        <field name="is_preset" eval="True" />
+        <field
+            name="description"
+        >Warm wine tones with a classic serif-free typeface.</field>
+        <field name="brand_light">#5c1a2b</field>
+        <field name="primary_light">#8e244d</field>
+        <field name="font_family">lato</field>
+    </record>
+    <record id="theme_preset_ocean" model="web.branding.theme">
+        <field name="name">Ocean</field>
+        <field name="sequence">6</field>
+        <field name="is_preset" eval="True" />
+        <field
+            name="description"
+        >Petrol navigation bar with a teal accent and soft corners.</field>
+        <field name="brand_light">#0b4f6c</field>
+        <field name="primary_light">#0b7190</field>
+        <field name="font_family">raleway</field>
+        <field name="border_radius">soft</field>
+    </record>
+</odoo>

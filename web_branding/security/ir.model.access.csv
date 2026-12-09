@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_web_branding_theme_system,web.branding.theme system,model_web_branding_theme,base.group_system,1,1,1,1
+access_web_branding_theme_revision_system,web.branding.theme.revision system,model_web_branding_theme_revision,base.group_system,1,0,0,1
+access_web_branding_theme_import_system,web.branding.theme.import system,model_web_branding_theme_import,base.group_system,1,1,1,1

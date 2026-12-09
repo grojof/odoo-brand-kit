@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="web_branding.PreviewSystray">
+        <div
+            class="o_web_branding_preview_systray d-flex align-items-center gap-1 px-2"
+        >
+            <span class="badge text-bg-warning" title="Only you see this theme">
+                <i class="fa fa-eye me-1" />
+                Preview: <t t-esc="preview.name" />
+            </span>
+            <button class="btn btn-sm btn-primary" t-on-click="apply">Apply</button>
+            <button class="btn btn-sm btn-secondary" t-on-click="exit">Exit</button>
+        </div>
+    </t>
+</templates>

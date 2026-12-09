@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.web_branding</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_branding.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <setting id="branding_theme_setting" position="inside">
+                <div class="content-group" invisible="not module_web_branding">
+                    <div class="row mt-2">
+                        <label
+                            for="branding_theme_id"
+                            string="Applied"
+                            class="col-lg-3 o_light_label"
+                        />
+                        <field
+                            name="branding_theme_id"
+                            class="col-lg-9 fw-bold"
+                            invisible="not branding_theme_id"
+                        />
+                        <span
+                            class="col-lg-9 text-muted"
+                            invisible="branding_theme_id"
+                        >Odoo default</span>
+                    </div>
+                    <div class="mt-2">
+                        <button
+                            name="%(web_branding.branding_theme_action)d"
+                            type="action"
+                            string="Open themes"
+                            icon="oi-arrow-right"
+                            class="btn-link ps-0"
+                        />
+                        <button
+                            name="action_branding_reset"
+                            type="object"
+                            string="Reset to Odoo default"
+                            icon="fa-undo"
+                            class="btn-link"
+                            invisible="not branding_theme_id"
+                            confirm="Every user will get the stock Odoo colours back. Continue?"
+                        />
+                    </div>
+                </div>
+            </setting>
+        </field>
+    </record>
+</odoo>

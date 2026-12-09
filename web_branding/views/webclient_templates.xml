@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template id="layout" inherit_id="web.layout" name="Brand Kit: title and favicon">
+        <xpath expr="//head/meta[1]" position="before">
+            <t
+                t-set="branding_identity"
+                t-value="request and request.db and request.env['web.branding.identity'].sudo()._get_public_identity() or {}"
+            />
+        </xpath>
+        <xpath expr="//head/title" position="attributes">
+            <attribute
+                name="t-esc"
+            >title or branding_identity.get('app_name') or 'Odoo'</attribute>
+        </xpath>
+        <xpath expr="//head/link[@rel='shortcut icon']" position="attributes">
+            <attribute
+                name="t-att-href"
+            >x_icon or branding_identity.get('favicon_url') or '/web/static/img/favicon.ico'</attribute>
+            <attribute
+                name="t-att-type"
+            >not x_icon and branding_identity.get('favicon_type') or 'image/x-icon'</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="webclient_bootstrap"
+        inherit_id="web.webclient_bootstrap"
+        name="Brand Kit: app colour and icon"
+    >
+        <xpath expr="//meta[@name='theme-color']" position="attributes">
+            <attribute
+                name="t-att-content"
+            >request.env['web.branding.identity'].sudo()._get_public_identity().get('theme_color') or '#71639e'</attribute>
+        </xpath>
+        <xpath expr="//link[@rel='apple-touch-icon']" position="attributes">
+            <attribute
+                name="t-att-href"
+            >(request.env['web.branding.identity'].sudo()._get_public_identity().get('icon_url') or '').format(size=180) or '/web/static/img/odoo-icon-ios.png'</attribute>
+        </xpath>
+    </template>
+</odoo>

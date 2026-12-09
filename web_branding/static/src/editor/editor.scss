@@ -1,0 +1,39 @@
+// Copyright 2026 Guillermo Rojo
+// License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
+// The editor needs the full width: controls on the left, preview on the
+// right. Odoo caps the sheet area at 1534px and aligns it to the left.
+.o_web_branding_theme_form {
+    .o_form_sheet_bg,
+    .o_form_sheet {
+        max-width: none;
+    }
+}
+
+.o_web_branding_preview_stage {
+    background: repeating-conic-gradient(rgba(0, 0, 0, 0.04) 0% 25%, transparent 0% 50%)
+        0 0 / 16px 16px;
+}
+
+.o_web_branding_preview_viewport {
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+// Rendered at a real device width and scaled down by the widget.
+.o_web_branding_preview_frame {
+    display: block;
+    transform-origin: 0 0;
+    background-color: $white;
+}
+
+.o_web_branding_image_field img {
+    max-width: 240px;
+    max-height: 90px;
+    object-fit: contain;
+}
+
+.o_web_branding_favicon_field img {
+    max-width: 48px;
+    max-height: 48px;
+}

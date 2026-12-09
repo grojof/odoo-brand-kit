@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        Generated stylesheets. Their URLs have no leading slash, like core's
+        web/static/asset_styles_company_report.scss: they are bundle paths
+        resolved to these attachments and are never served on their own.
+        noupdate: module upgrades must not overwrite the applied theme.
+    -->
+    <data noupdate="1">
+        <record id="attachment_scss_light" model="ir.attachment">
+            <field name="name">branding_light.scss</field>
+            <field name="type">binary</field>
+            <field name="mimetype">text/scss</field>
+            <field name="url">web_branding/static/generated/branding_light.scss</field>
+            <field
+                name="datas"
+            >Ly8gR2VuZXJhdGVkIGJ5IHdlYl9icmFuZF9raXQuIERvIG5vdCBlZGl0OiBhcHBseSBhIHRoZW1lIGluc3RlYWQuCi8vIE5vIHRoZW1lIGFwcGxpZWQ6IE9kb28gZGVmYXVsdHMgYXJlIHVzZWQuCg==</field>
+        </record>
+        <record id="attachment_scss_dark" model="ir.attachment">
+            <field name="name">branding_dark.scss</field>
+            <field name="type">binary</field>
+            <field name="mimetype">text/scss</field>
+            <field name="url">web_branding/static/generated/branding_dark.scss</field>
+            <field
+                name="datas"
+            >Ly8gR2VuZXJhdGVkIGJ5IHdlYl9icmFuZF9raXQuIERvIG5vdCBlZGl0OiBhcHBseSBhIHRoZW1lIGluc3RlYWQuCi8vIE5vIHRoZW1lIGFwcGxpZWQ6IE9kb28gZGVmYXVsdHMgYXJlIHVzZWQuCg==</field>
+        </record>
+        <record id="attachment_scss_frontend" model="ir.attachment">
+            <field name="name">branding_frontend.scss</field>
+            <field name="type">binary</field>
+            <field name="mimetype">text/scss</field>
+            <field
+                name="url"
+            >web_branding/static/generated/branding_frontend.scss</field>
+            <field
+                name="datas"
+            >Ly8gR2VuZXJhdGVkIGJ5IHdlYl9icmFuZF9raXQuIERvIG5vdCBlZGl0OiBhcHBseSBhIHRoZW1lIGluc3RlYWQuCi8vIE5vIHRoZW1lIGFwcGxpZWQ6IE9kb28gZGVmYXVsdHMgYXJlIHVzZWQuCg==</field>
+        </record>
+    </data>
+    <!--
+        Wiring. Sequence >= 16 makes these directives run after every addon
+        manifest, so the prepends land first and win over any later
+        "!default" declaration (palette > dark theme defaults > core).
+    -->
+    <data>
+        <record id="asset_light_variables" model="ir.asset">
+            <field name="name">Brand Kit: light variables</field>
+            <field name="bundle">web._assets_primary_variables</field>
+            <field name="directive">prepend</field>
+            <field name="path">web_branding/static/generated/branding_light.scss</field>
+            <field name="sequence">100</field>
+        </record>
+        <record id="asset_dark_variables_web" model="ir.asset">
+            <field name="name">Brand Kit: dark variables (web client)</field>
+            <field name="bundle">web.assets_web_dark</field>
+            <field name="directive">replace</field>
+            <field
+                name="target"
+            >web_branding/static/generated/branding_light.scss</field>
+            <field name="path">web_branding/static/generated/branding_dark.scss</field>
+            <field name="sequence">100</field>
+        </record>
+        <record id="asset_dark_variables_lazy" model="ir.asset">
+            <field name="name">Brand Kit: dark variables (lazy views)</field>
+            <field name="bundle">web.assets_backend_lazy_dark</field>
+            <field name="directive">replace</field>
+            <field
+                name="target"
+            >web_branding/static/generated/branding_light.scss</field>
+            <field name="path">web_branding/static/generated/branding_dark.scss</field>
+            <field name="sequence">100</field>
+        </record>
+        <record id="asset_frontend_variables" model="ir.asset">
+            <field name="name">Brand Kit: frontend variables</field>
+            <field name="bundle">web._assets_frontend_helpers</field>
+            <field name="directive">prepend</field>
+            <field
+                name="path"
+            >web_branding/static/generated/branding_frontend.scss</field>
+            <field name="sequence">100</field>
+        </record>
+    </data>
+</odoo>

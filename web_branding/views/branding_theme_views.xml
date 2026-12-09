@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="branding_theme_view_kanban" model="ir.ui.view">
+        <field name="name">web.branding.theme.kanban</field>
+        <field name="model">web.branding.theme</field>
+        <field name="arch" type="xml">
+            <kanban class="o_web_branding_theme_kanban">
+                <field name="is_applied" />
+                <field name="is_preset" />
+                <field name="brand_light" />
+                <field name="primary_light" />
+                <field name="success_light" />
+                <field name="warning_light" />
+                <field name="danger_light" />
+                <templates>
+                    <t t-name="card">
+                        <!-- Unset colours are shown with the Odoo default. -->
+                        <t
+                            t-set="swatch_defaults"
+                            t-value="{brand_light: '#71639e', primary_light: '#71639e', success_light: '#28a745', warning_light: '#ffac00', danger_light: '#dc3545'}"
+                        />
+                        <div class="o_base_branding_swatches d-flex mb-2">
+                            <span
+                                t-foreach="['brand_light', 'primary_light', 'success_light', 'warning_light', 'danger_light']"
+                                t-as="swatch"
+                                t-key="swatch"
+                                class="flex-grow-1"
+                                t-attf-style="background-color: #{record[swatch].raw_value or swatch_defaults[swatch]}"
+                            />
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <field name="name" class="fw-bold fs-5" />
+                            <span
+                                t-if="record.is_applied.raw_value"
+                                class="badge text-bg-success ms-auto"
+                            >Applied</span>
+                            <span
+                                t-elif="record.is_preset.raw_value"
+                                class="badge text-bg-light ms-auto"
+                            >Preset</span>
+                        </div>
+                        <field name="description" class="text-muted small" />
+                        <div class="small text-muted mt-1">
+                            <field name="font_family" /> · <field
+                            name="border_radius"
+                        />
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="branding_theme_view_list" model="ir.ui.view">
+        <field name="name">web.branding.theme.list</field>
+        <field name="model">web.branding.theme</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button
+                        name="%(branding_theme_import_action)d"
+                        type="action"
+                        string="Import"
+                        display="always"
+                    />
+                    <button
+                        name="action_reset_default"
+                        type="object"
+                        string="Reset to Odoo default"
+                        display="always"
+                        confirm="Every user will get the stock Odoo colours back. Continue?"
+                    />
+                </header>
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="description" optional="show" />
+                <field name="brand_light" widget="color" optional="show" />
+                <field name="primary_light" widget="color" optional="show" />
+                <field name="font_family" optional="hide" />
+                <field name="is_preset" optional="show" />
+                <field name="is_applied" widget="boolean_toggle" readonly="1" />
+            </list>
+        </field>
+    </record>
+
+    <record id="branding_theme_view_form" model="ir.ui.view">
+        <field name="name">web.branding.theme.form</field>
+        <field name="model">web.branding.theme</field>
+        <field name="arch" type="xml">
+            <form class="o_web_branding_theme_form">
+                <header>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Apply to everyone"
+                        class="btn-primary"
+                        confirm="The theme will be compiled and applied for every user of this database. Continue?"
+                    />
+                    <button
+                        name="action_preview_session"
+                        type="object"
+                        string="Try in my session"
+                        help="Open the web client with this theme. Only you see it until it is applied."
+                    />
+                    <button name="action_export" type="object" string="Export" />
+                </header>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Applied"
+                        bg_color="text-bg-success"
+                        invisible="not is_applied"
+                    />
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <field name="active" invisible="1" />
+                    <field name="is_applied" invisible="1" />
+                    <field name="is_preset" invisible="1" />
+                    <field name="dark_mode_available" invisible="1" />
+                    <div class="row g-4">
+                        <div class="col-xl-4">
+                            <div class="oe_title">
+                                <label for="name" />
+                                <h1>
+                                    <field name="name" readonly="is_preset" />
+                                </h1>
+                            </div>
+                            <field
+                                name="description"
+                                readonly="is_preset"
+                                placeholder="What this theme is for..."
+                                class="text-muted"
+                            />
+                            <div
+                                class="alert alert-info small mt-2 mb-0"
+                                invisible="not is_preset"
+                                role="status"
+                            >
+                                Presets are read-only. Duplicate this theme to customise it.
+                            </div>
+                            <notebook>
+                                <page string="Colours" name="colours">
+                                    <div class="row g-2 mb-1 small fw-bold text-muted">
+                                        <div class="col-4" />
+                                        <div class="col-4">Light</div>
+                                        <div class="col-4">Dark</div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="brand_light"
+                                                string="Brand"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="brand_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="brand_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="primary_light"
+                                                string="Primary"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="primary_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="primary_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="success_light"
+                                                string="Success"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="success_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="success_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="info_light"
+                                                string="Info"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="info_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="info_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="warning_light"
+                                                string="Warning"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="warning_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="warning_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="danger_light"
+                                                string="Danger"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="danger_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="danger_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="navbar_bg_light"
+                                                string="Navigation bar"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="navbar_bg_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="navbar_bg_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="navbar_text_light"
+                                                string="Navigation bar text"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="navbar_text_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="navbar_text_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="body_bg_light"
+                                                string="Page background"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="body_bg_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="body_bg_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="view_bg_light"
+                                                string="View background"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="view_bg_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="view_bg_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="text_light"
+                                                string="Text"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="text_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="text_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center g-2 mb-1">
+                                        <div class="col-4">
+                                            <label
+                                                for="link_light"
+                                                string="Links"
+                                                class="o_form_label"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="link_light"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                        <div class="col-4">
+                                            <field
+                                                name="link_dark"
+                                                widget="branding_color"
+                                                readonly="is_preset"
+                                            />
+                                        </div>
+                                    </div>
+                                    <p class="text-muted small mt-2 mb-0">
+                                        Empty colours keep the Odoo default.
+                                    </p>
+                                </page>
+                                <page string="Typography &amp; shape" name="shape">
+                                    <group>
+                                        <field
+                                            name="font_family"
+                                            readonly="is_preset"
+                                        />
+                                        <field
+                                            name="border_radius"
+                                            readonly="is_preset"
+                                        />
+                                        <field
+                                            name="dark_mode"
+                                            readonly="is_preset"
+                                            widget="radio"
+                                        />
+                                    </group>
+                                </page>
+                                <page string="Identity" name="identity">
+                                    <group>
+                                        <field
+                                            name="app_name"
+                                            readonly="is_preset"
+                                            placeholder="e.g. Acme ERP"
+                                        />
+                                        <field
+                                            name="logo"
+                                            widget="image"
+                                            filename="logo_filename"
+                                            readonly="is_preset"
+                                            class="o_web_branding_image_field"
+                                        />
+                                        <field name="logo_filename" invisible="1" />
+                                        <field
+                                            name="favicon"
+                                            widget="image"
+                                            filename="favicon_filename"
+                                            readonly="is_preset"
+                                            class="o_web_branding_image_field o_web_branding_favicon_field"
+                                        />
+                                        <field name="favicon_filename" invisible="1" />
+                                    </group>
+                                    <p class="text-muted small mb-0">
+                                        SVG files are only accepted when they contain no script,
+                                        event handler, embedded document or external reference.
+                                    </p>
+                                </page>
+                                <page string="History" name="history">
+                                    <field name="revision_ids" readonly="1">
+                                        <list>
+                                            <field name="create_date" />
+                                            <field name="create_uid" />
+                                            <field name="kind" />
+                                            <field name="is_live" widget="boolean" />
+                                            <button
+                                                name="action_restore"
+                                                type="object"
+                                                string="Restore"
+                                                icon="fa-undo"
+                                                invisible="is_live"
+                                            />
+                                        </list>
+                                    </field>
+                                </page>
+                            </notebook>
+                        </div>
+                        <div class="col-xl-8">
+                            <div class="o_base_branding_preview_column">
+                                <widget name="web_branding_preview" />
+                                <div class="mt-3">
+                                    <div
+                                        class="small fw-bold text-muted mb-1"
+                                    >Contrast (light)</div>
+                                    <field name="contrast_report" nolabel="1" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="branding_theme_view_search" model="ir.ui.view">
+        <field name="name">web.branding.theme.search</field>
+        <field name="model">web.branding.theme</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <filter
+                    name="filter_applied"
+                    string="Applied"
+                    domain="[('is_applied', '=', True)]"
+                />
+                <filter
+                    name="filter_presets"
+                    string="Presets"
+                    domain="[('is_preset', '=', True)]"
+                />
+                <filter
+                    name="filter_custom"
+                    string="Custom"
+                    domain="[('is_preset', '=', False)]"
+                />
+                <separator />
+                <filter
+                    name="filter_archived"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="branding_theme_action" model="ir.actions.act_window">
+        <field name="name">Themes</field>
+        <field name="res_model">web.branding.theme</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a corporate theme</p>
+            <p
+            >Duplicate a preset or start from scratch, preview it and apply it to everyone.</p>
+        </field>
+    </record>
+</odoo>

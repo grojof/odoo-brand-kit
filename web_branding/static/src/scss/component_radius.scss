@@ -1,0 +1,11 @@
+// Copyright 2026 Guillermo Rojo
+// License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+//
+// Hover overlays that Odoo draws over a rounded element without a radius of
+// their own. They inherit the corners of the element they cover, so they
+// follow any theme radius (and the stock one) without hardcoding a value.
+
+// Search bar facets: the cog shown on hover over the facet label.
+.o_searchview_facet_label > .position-absolute {
+    border-radius: inherit;
+}
