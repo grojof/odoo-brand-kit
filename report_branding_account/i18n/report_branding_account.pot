@@ -1,0 +1,164 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* report_branding_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 17:37+0000\n"
+"PO-Revision-Date: 2026-12-09 17:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: report_branding_account
+#: model:ir.model,name:report_branding_account.model_report_branding_document_style
+msgid "Brand Kit document style"
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model,name:report_branding_account.model_base_document_layout
+msgid "Company Document Layout"
+msgstr ""
+
+#. module: report_branding_account
+#: model_terms:ir.ui.view,arch_db:report_branding_account.document_type_style_view_form
+msgid ""
+"Copied into each new invoice and quotation, where they can be\n"
+"                        edited: existing documents keep their own text."
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model.fields,field_description:report_branding_account.field_report_branding_document_style__invoice_terms
+msgid "Default Terms and Conditions"
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model.fields,field_description:report_branding_account.field_report_branding_document_style__use_invoice_terms
+msgid "Default terms and conditions"
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model.fields,field_description:report_branding_account.field_report_branding_document_style__invoice_qr_code
+msgid "Display QR-code on invoices"
+msgstr ""
+
+#. module: report_branding_account
+#: model_terms:ir.ui.view,arch_db:report_branding_account.document_type_style_view_form
+msgid "Invoice options (Odoo settings of Invoicing)"
+msgstr ""
+
+#. module: report_branding_account
+#: model:report.branding.document.type,name:report_branding_account.document_type_invoice
+msgid "Invoices and credit notes"
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model,name:report_branding_account.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: report_branding_account
+#. odoo-python
+#: code:addons/report_branding_account/models/base_document_layout.py:0
+msgid ""
+"OCA account_invoice_supplier_self_invoice prints self-billing invoices with "
+"its own layout: the options set here may not apply to them."
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model.fields,help:report_branding_account.field_report_branding_document_style__use_invoice_terms
+msgid ""
+"Odoo setting for every company: new invoices and quotations get the terms "
+"below."
+msgstr ""
+
+#. module: report_branding_account
+#: model_terms:ir.ui.view,arch_db:report_branding_account.document_type_style_view_form
+msgid ""
+"Odoo settings of the company: switching one saves it, for every\n"
+"                        invoice."
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model.fields,help:report_branding_account.field_report_branding_document_style__invoice_qr_code
+msgid ""
+"Payment QR code on customer invoices with an amount due, when the company "
+"has a bank account and a QR method (e.g. SEPA)."
+msgstr ""
+
+#. module: report_branding_account
+#: model:report.branding.document.type,name:report_branding_account.document_type_payment_receipt
+msgid "Payment receipts"
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model,name:report_branding_account.model_account_payment
+msgid "Payments"
+msgstr ""
+
+#. module: report_branding_account
+#. odoo-python
+#: code:addons/report_branding_account/models/account_move.py:0
+#: code:addons/report_branding_account/models/account_payment.py:0
+msgid "Sample Customer"
+msgstr ""
+
+#. module: report_branding_account
+#. odoo-python
+#: code:addons/report_branding_account/models/account_payment.py:0
+msgid "Sample invoice payment"
+msgstr ""
+
+#. module: report_branding_account
+#. odoo-python
+#: code:addons/report_branding_account/models/account_move.py:0
+msgid "Sample product"
+msgstr ""
+
+#. module: report_branding_account
+#. odoo-python
+#: code:addons/report_branding_account/models/account_move.py:0
+#: code:addons/report_branding_account/models/account_payment.py:0
+msgid "Sample reference"
+msgstr ""
+
+#. module: report_branding_account
+#. odoo-python
+#: code:addons/report_branding_account/models/account_move.py:0
+msgid "Sample service"
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model.fields,help:report_branding_account.field_report_branding_document_style__invoice_tax_company_currency
+msgid "Taxes also in the company currency, on invoices in another currency."
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model.fields,field_description:report_branding_account.field_report_branding_document_style__invoice_tax_company_currency
+msgid "Taxes in company currency"
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model.fields,field_description:report_branding_account.field_report_branding_document_style__terms_type
+msgid "Terms & Conditions format"
+msgstr ""
+
+#. module: report_branding_account
+#: model_terms:ir.ui.view,arch_db:report_branding_account.document_type_style_view_form
+msgid "Terms and conditions (Odoo settings of Invoicing)"
+msgstr ""
+
+#. module: report_branding_account
+#: model_terms:ir.ui.view,arch_db:report_branding_account.document_type_style_view_form
+msgid "Terms printed on new invoices and quotations"
+msgstr ""
+
+#. module: report_branding_account
+#: model:ir.model.fields,field_description:report_branding_account.field_report_branding_document_style__invoice_amount_in_words
+msgid "Total amount of invoice in letters"
+msgstr ""

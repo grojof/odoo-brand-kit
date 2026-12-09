@@ -275,6 +275,12 @@ class TestDocumentStyle(HttpCase):
         self.assertEqual(options, self.env.company._branding_report_options())
 
     def test_compatibility_warnings(self):
+        # Brands with a layout of their own (OCA brand, when installed in the
+        # database) are warned about too: none for this test.
+        if "res.brand" in self.env and (
+            "external_report_layout_id" in self.env["res.brand"]._fields
+        ):
+            self.env["res.brand"].search([]).external_report_layout_id = False
         action = self.env["base.document.layout"].action_open_document_style()
         editor = self.env["base.document.layout"].browse(action["res_id"])
         self.assertFalse(editor.branding_report_compatibility)

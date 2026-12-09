@@ -10,9 +10,9 @@ Brand Kit: Documents
    !! source digest: sha256:63009a205c3f9f083c0aa766cbe889af1050d59d0b3b26979b9246e61fb98948
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Alpha
+    :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
@@ -59,11 +59,6 @@ page of the PDF; the editor warns when another feature (Odoo's layout
 background, OCA ``report_qweb_pdf_watermark``) would print a second one.
 Odoo's *Configure Document Layout* dialog is left as it is, with a link
 to the editor.
-
-.. IMPORTANT::
-   This is an alpha version, the data model and design can change at any time without warning.
-   Only for development or testing purpose, do not use in production.
-   `More details on development status <https://odoo-community.org/page/development-status>`_
 
 **Table of contents**
 

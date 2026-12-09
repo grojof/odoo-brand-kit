@@ -1,10 +1,13 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_branding
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:38+0000\n"
-"PO-Revision-Date: 2026-12-09 13:38+0000\n"
+"POT-Creation-Date: 2026-12-09 17:37+0000\n"
+"PO-Revision-Date: 2026-12-09 17:37+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -15,25 +18,28 @@ msgstr ""
 
 #. module: web_branding
 #. odoo-python
-#: code:addons/web_branding/controllers/webmanifest.py:0
+#: code:addons/web_branding/models/branding_theme.py:0
 msgid ""
-"Check your network connection and come back here. %s will load as soon as "
-"you're back online."
+"%(check)s contrast is %(ratio).2f:1, below the minimum of %(minimum)s:1: the"
+" interface would be unreadable."
 msgstr ""
-"Compruebe su conexión de red y vuelva aquí. %s se cargará en cuanto vuelva a"
-" estar en línea."
+"%(check)s: el contraste es de %(ratio).2f:1, por debajo del mínimo de "
+"%(minimum)s:1; la interfaz sería ilegible."
 
 #. module: web_branding
-#: model:ir.model.fields,help:web_branding.field_web_branding_theme__website_rules_public_pages
-msgid "The Website app is installed: public pages follow the website theme."
-msgstr ""
-"La aplicación Sitio web está instalada: las páginas públicas siguen el tema "
-"del sitio web."
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "%s (copy)"
+msgstr "%s (copia)"
 
 #. module: web_branding
-#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__website_rules_public_pages
-msgid "Website Rules Public Pages"
-msgstr "El sitio web rige las páginas públicas"
+#: model_terms:ir.ui.view,arch_db:web_branding.res_config_settings_view_form
+msgid ""
+"<span class=\"col-lg-9 text-muted\" invisible=\"branding_theme_id\">Odoo "
+"default</span>"
+msgstr ""
+"<span class=\"col-lg-9 text-muted\" invisible=\"branding_theme_id\">Por "
+"defecto de Odoo</span>"
 
 #. module: web_branding
 #: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
@@ -41,9 +47,651 @@ msgid "<strong>Other modules change the interface too.</strong>"
 msgstr "<strong>Otros módulos también cambian la interfaz.</strong>"
 
 #. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__dark_mode_available
+msgid "A dark mode module is installed, so users can see the dark colours."
+msgstr ""
+"Hay un módulo de modo oscuro instalado, así que los usuarios pueden ver los "
+"colores oscuros."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme_import__file
+msgid "A theme exported from Brand Kit (JSON)."
+msgstr "Un tema exportado desde Brand Kit (JSON)."
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__app_name
+msgid "Application name"
+msgstr "Nombre de la aplicación"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__is_applied
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme_revision__kind__apply
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_kanban
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_search
+#: model_terms:ir.ui.view,arch_db:web_branding.res_config_settings_view_form
+msgid "Applied"
+msgstr "Aplicado"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_res_config_settings__branding_theme_id
+msgid "Applied theme"
+msgstr "Tema aplicado"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/systray/preview_systray.xml:0
+msgid "Apply"
+msgstr "Aplicar"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Apply to everyone"
+msgstr "Aplicar a todos"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_ir_asset
+msgid "Asset"
+msgstr "Activo"
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__dark_mode
+msgid ""
+"Automatic: dark colours are derived from the light ones and stay editable. "
+"Custom: dark colours are only changed by hand."
+msgstr ""
+"Automáticos: los colores oscuros se derivan de los claros y siguen siendo "
+"editables. Personalizados: los colores oscuros solo se cambian a mano."
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.esm.js:0
+msgid "Backend"
+msgstr "Backend"
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__body_bg_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__body_bg_light
+msgid "Background behind views (control panel, list margins)."
+msgstr ""
+"Fondo detrás de las vistas (panel de control, márgenes de las listas)."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__view_bg_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__view_bg_light
+msgid "Background of forms, lists, cards and dropdowns."
+msgstr "Fondo de formularios, listas, tarjetas y menús desplegables."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__navbar_bg_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__navbar_bg_light
+msgid "Background of the top navigation bar. Empty: follows the brand colour."
+msgstr ""
+"Fondo de la barra de navegación superior. Vacío: sigue el color Marca."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Below %s:1"
+msgstr "Inferior a %s:1"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Brand"
+msgstr "Marca"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__brand_dark
+msgid "Brand (dark)"
+msgstr "Marca (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__brand_light
+msgid "Brand (light)"
+msgstr "Marca (claro)"
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_base_branding
+msgid "Brand Kit"
+msgstr "Brand Kit"
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_web_branding_theme
+msgid "Brand Kit Theme"
+msgstr "Tema de Brand Kit"
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_web_branding_theme_revision
+msgid "Brand Kit Theme Revision"
+msgstr "Revisión de tema de Brand Kit"
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_web_branding_assets
+msgid "Brand Kit asset pipeline"
+msgstr "Generación de recursos de Brand Kit"
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_web_branding_preview
+msgid "Brand Kit draft preview"
+msgstr "Vista previa de borrador de Brand Kit"
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_web_branding_identity
+msgid "Brand Kit published state"
+msgstr "Estado publicado de Brand Kit"
+
+#. module: web_branding
+#: model:web.branding.theme,name:web_branding.theme_preset_burgundy
+msgid "Burgundy"
+msgstr "Burdeos"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_import_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/controllers/webmanifest.py:0
+msgid ""
+"Check your network connection and come back here. %s will load as soon as "
+"you're back online."
+msgstr ""
+"Revise su conexión a internet y regrese. %s cargará en cuanto vuelva a tener"
+" internet."
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Colours"
+msgstr "Colores"
+
+#. module: web_branding
 #: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__compatibility
 msgid "Compatibility"
 msgstr "Compatibilidad"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.esm.js:0
+msgid "Compiling..."
+msgstr "Compilando..."
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Contrast (light)"
+msgstr "Contraste (claro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__contrast_report
+msgid "Contrast Report"
+msgstr "Informe de contraste"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__border_radius
+msgid "Corners"
+msgstr "Esquinas"
+
+#. module: web_branding
+#: model:web.branding.theme,name:web_branding.theme_preset_corporate_blue
+msgid "Corporate Blue"
+msgstr "Azul corporativo"
+
+#. module: web_branding
+#: model_terms:ir.actions.act_window,help:web_branding.branding_theme_action
+msgid "Create a corporate theme"
+msgstr "Cree un tema corporativo"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__create_uid
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_import__create_uid
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__create_date
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_import__create_date
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__dark_mode__manual
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_search
+msgid "Custom"
+msgstr "Personalizado"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Danger"
+msgstr "Peligro"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__danger_dark
+msgid "Danger (dark)"
+msgstr "Peligro (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__danger_light
+msgid "Danger (light)"
+msgstr "Peligro (claro)"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.xml:0
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_revision_view_form
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Dark"
+msgstr "Oscuro"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__dark_mode_available
+msgid "Dark Mode Available"
+msgstr "Modo oscuro disponible"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__dark_mode
+msgid "Dark colours"
+msgstr "Colores oscuros"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__scss_dark
+msgid "Dark source"
+msgstr "Código fuente (oscuro)"
+
+#. module: web_branding
+#: model:web.branding.theme,description:web_branding.theme_preset_emerald
+msgid "Deep green identity with rounded corners."
+msgstr "Identidad en verde intenso con esquinas redondeadas."
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__dark_mode__auto
+msgid "Derived automatically"
+msgstr "Derivados automáticamente"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.xml:0
+msgid "Desktop"
+msgstr "Escritorio"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__display_name
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_import__display_name
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.esm.js:0
+msgid "Does not compile"
+msgstr "No compila"
+
+#. module: web_branding
+#: model_terms:ir.actions.act_window,help:web_branding.branding_theme_action
+msgid ""
+"Duplicate a preset or start from scratch, preview it and apply it to "
+"everyone."
+msgstr ""
+"Duplique un tema predefinido o empiece desde cero, previsualícelo y "
+"aplíquelo a todos."
+
+#. module: web_branding
+#: model:web.branding.theme,name:web_branding.theme_preset_emerald
+msgid "Emerald"
+msgstr "Esmeralda"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Empty colours keep the Odoo default."
+msgstr "Los colores vacíos mantienen el valor por defecto de Odoo."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__danger_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__danger_light
+msgid "Errors and destructive actions."
+msgstr "Errores y acciones destructivas."
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_list
+#: model_terms:ir.ui.view,arch_db:web_branding.res_config_settings_view_form
+msgid "Every user will get the stock Odoo colours back. Continue?"
+msgstr ""
+"Todos los usuarios volverán a tener los colores originales de Odoo. ¿Desea "
+"continuar?"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/systray/preview_systray.xml:0
+msgid "Exit"
+msgstr "Salir"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Export"
+msgstr "Exportar"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__favicon
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__favicon
+msgid "Favicon"
+msgstr "Favicon"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__favicon_filename
+msgid "Favicon Filename"
+msgstr "Nombre del archivo del favicon"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_import__file
+msgid "File"
+msgstr "Archivo"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_import__filename
+msgid "Filename"
+msgstr "Nombre del archivo"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__font_family
+msgid "Font"
+msgstr "Tipo de letra"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_revision_view_form
+msgid "Frontend"
+msgstr "Frontend"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__scss_frontend
+msgid "Frontend source"
+msgstr "Código fuente (frontend)"
+
+#. module: web_branding
+#: model:web.branding.theme,name:web_branding.theme_preset_graphite
+msgid "Graphite"
+msgstr "Grafito"
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_ir_http
+msgid "HTTP Routing"
+msgstr "Enrutamiento HTTP"
+
+#. module: web_branding
+#: model:ir.ui.menu,name:web_branding.menu_branding_revision
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "History"
+msgstr "Historial"
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__link_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__link_light
+msgid "Hyperlinks. Empty: derived from the primary colour."
+msgstr "Hipervínculos. Vacío: se deriva del color primario."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__favicon
+msgid ""
+"ICO, PNG or SVG, ideally square. Also used to generate the icons of the "
+"installed app."
+msgstr ""
+"ICO, PNG o SVG, idealmente cuadrado. También se usa para generar los iconos "
+"de la aplicación instalada."
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__id
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_import__id
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__id
+msgid "ID"
+msgstr "ID"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Identity"
+msgstr "Identidad"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_import_view_form
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_list
+msgid "Import"
+msgstr "Importar"
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_web_branding_theme_import
+msgid "Import a Brand Kit theme"
+msgstr "Importar un tema de Brand Kit"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_import_view_form
+msgid ""
+"Import a theme exported from another database. It is created as a\n"
+"                    draft: preview it and apply it when ready."
+msgstr ""
+"Importe un tema exportado desde otra base de datos. Se crea como borrador: "
+"previsualícelo y aplíquelo cuando esté listo."
+
+#. module: web_branding
+#: model:ir.actions.act_window,name:web_branding.branding_theme_import_action
+msgid "Import theme"
+msgstr "Importar tema"
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Imported theme"
+msgstr "Tema importado"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Info"
+msgstr "Información"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__info_dark
+msgid "Info (dark)"
+msgstr "Información (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__info_light
+msgid "Info (light)"
+msgstr "Información (claro)"
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__info_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__info_light
+msgid "Informational messages and badges."
+msgstr "Mensajes informativos e insignias."
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.esm.js:0
+msgid "Install a dark mode module (OCA web_dark_mode) to use dark colours."
+msgstr ""
+"Instale un módulo de modo oscuro (OCA web_dark_mode) para usar los colores "
+"oscuros."
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__is_live
+msgid "Is Live"
+msgstr "Vigente"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__write_uid
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_import__write_uid
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__write_date
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_import__write_date
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__font_family__lato
+msgid "Lato"
+msgstr "Lato"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.xml:0
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_revision_view_form
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Light"
+msgstr "Claro"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__scss_light
+msgid "Light source"
+msgstr "Código fuente (claro)"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Links"
+msgstr "Enlaces"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__link_dark
+msgid "Links (dark)"
+msgstr "Enlaces (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__link_light
+msgid "Links (light)"
+msgstr "Enlaces (claro)"
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Links on views"
+msgstr "Enlaces sobre las vistas"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.esm.js:0
+msgid "Login"
+msgstr "Inicio de sesión"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__logo
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__logo
+msgid "Logo"
+msgstr "Logo"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__logo_filename
+msgid "Logo Filename"
+msgstr "Nombre del archivo del logo"
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__text_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__text_light
+msgid "Main body text."
+msgstr "Texto principal."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__brand_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__brand_light
+msgid ""
+"Main identity colour. Drives the navigation bar unless a specific navigation"
+" bar colour is set."
+msgstr ""
+"Color principal de la identidad. Determina la barra de navegación, salvo que"
+" se defina un color específico para ella."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__navbar_text_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__navbar_text_light
+msgid "Menu entries and icons of the navigation bar."
+msgstr "Entradas de menú e iconos de la barra de navegación."
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.xml:0
+msgid "Mobile"
+msgstr "Móvil"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__font_family__montserrat
+msgid "Montserrat"
+msgstr "Montserrat"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Navigation bar"
+msgstr "Barra de navegación"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__navbar_bg_dark
+msgid "Navigation bar (dark)"
+msgstr "Barra de navegación (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__navbar_bg_light
+msgid "Navigation bar (light)"
+msgstr "Barra de navegación (claro)"
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Navigation bar text"
+msgstr "Texto de la barra de navegación"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__navbar_text_dark
+msgid "Navigation bar text (dark)"
+msgstr "Texto de la barra de navegación (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__navbar_text_light
+msgid "Navigation bar text (light)"
+msgstr "Texto de la barra de navegación (claro)"
+
+#. module: web_branding
+#: model:web.branding.theme,description:web_branding.theme_preset_corporate_blue
+msgid "Navy navigation bar with a clear blue accent."
+msgstr "Barra de navegación azul marino con un acento azul vivo."
+
+#. module: web_branding
+#: model:web.branding.theme,description:web_branding.theme_preset_graphite
+msgid "Neutral dark navigation bar, steel blue accent, square corners."
+msgstr ""
+"Barra de navegación oscura y neutra, acento azul acero, esquinas rectas."
 
 #. module: web_branding
 #. odoo-python
@@ -88,6 +736,325 @@ msgstr ""
 "colores de sus propios ajustes, no del tema."
 
 #. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "OK"
+msgstr "Correcto"
+
+#. module: web_branding
+#: model:web.branding.theme,name:web_branding.theme_preset_ocean
+msgid "Ocean"
+msgstr "Océano"
+
+#. module: web_branding
+#: model:web.branding.theme,name:web_branding.theme_preset_odoo
+msgid "Odoo"
+msgstr "Odoo"
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/ir_http.py:0
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__border_radius__default
+msgid "Odoo default"
+msgstr "Por defecto de Odoo"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/systray/preview_systray.xml:0
+msgid "Only you see this theme"
+msgstr "Solo usted ve este tema"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__font_family__open_sans
+msgid "Open Sans"
+msgstr "Open Sans"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid ""
+"Open the web client with this theme. Only you see it until it is applied."
+msgstr ""
+"Abre el cliente web con este tema. Solo usted lo ve hasta que se aplique."
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.res_config_settings_view_form
+msgid "Open themes"
+msgstr "Abrir temas"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Page background"
+msgstr "Fondo de página"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__body_bg_dark
+msgid "Page background (dark)"
+msgstr "Fondo de página (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__body_bg_light
+msgid "Page background (light)"
+msgstr "Fondo de página (claro)"
+
+#. module: web_branding
+#: model:web.branding.theme,description:web_branding.theme_preset_ocean
+msgid "Petrol navigation bar with a teal accent and soft corners."
+msgstr ""
+"Barra de navegación azul petróleo con un acento verde azulado y esquinas "
+"suaves."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__success_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__success_light
+msgid "Positive states and confirmations."
+msgstr "Estados positivos y confirmaciones."
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__is_preset
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_kanban
+msgid "Preset"
+msgstr "Predefinido"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_search
+msgid "Presets"
+msgstr "Predefinidos"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Presets are read-only. Duplicate this theme to customise it."
+msgstr ""
+"Los temas predefinidos son de solo lectura. Duplique este tema para "
+"personalizarlo."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Presets cannot be deleted; archive them instead."
+msgstr "Los temas predefinidos no se pueden eliminar; archívelos en su lugar."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Presets cannot be modified. Duplicate the theme to customise it."
+msgstr ""
+"Los temas predefinidos no se pueden modificar. Duplique el tema para "
+"personalizarlo."
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/systray/preview_systray.xml:0
+msgid "Preview:"
+msgstr "Vista previa:"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Primary"
+msgstr "Primario"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__primary_dark
+msgid "Primary (dark)"
+msgstr "Primario (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__primary_light
+msgid "Primary (light)"
+msgstr "Primario (claro)"
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__primary_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__primary_light
+msgid "Primary buttons, active states, focus rings and default links."
+msgstr ""
+"Botones primarios, estados activos, contornos de foco y enlaces por defecto."
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.esm.js:0
+msgid "Public pages have no dark variant."
+msgstr "Las páginas públicas no tienen variante oscura."
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__values_json
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_revision_view_form
+msgid "Published values"
+msgstr "Valores publicados"
+
+#. module: web_branding
+#: model:ir.model,name:web_branding.model_ir_qweb
+msgid "Qweb"
+msgstr "Qweb"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__font_family__raleway
+msgid "Raleway"
+msgstr "Raleway"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_list
+#: model_terms:ir.ui.view,arch_db:web_branding.res_config_settings_view_form
+msgid "Reset to Odoo default"
+msgstr "Restablecer valores por defecto de Odoo"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme_revision__kind__reset
+msgid "Reset to default"
+msgstr "Restablecido a valores por defecto"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_revision_view_form
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_revision_view_list
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Restore"
+msgstr "Restaurar"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme_revision__kind__restore
+msgid "Restored"
+msgstr "Restaurado"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__revision_ids
+msgid "Revision"
+msgstr "Revisión"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__font_family__roboto
+msgid "Roboto"
+msgstr "Roboto"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__border_radius__rounded
+msgid "Rounded"
+msgstr "Redondeadas"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid ""
+"SVG files are only accepted when they contain no script,\n"
+"                                        event handler, embedded document or external reference."
+msgstr ""
+"Los archivos SVG solo se aceptan si no contienen scripts, controladores de "
+"eventos, documentos incrustados ni referencias externas."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__logo
+msgid ""
+"SVG, PNG, JPEG or WebP. Used on the login page and the database manager. "
+"Empty: the company logo."
+msgstr ""
+"SVG, PNG, JPEG o WebP. Se usa en la página de inicio de sesión y en el "
+"gestor de bases de datos. Vacío: el logo de la compañía."
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.esm.js:0
+msgid "Server unreachable."
+msgstr "No se puede conectar con el servidor."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__is_preset
+msgid "Shipped with the module. Duplicate it to customise."
+msgstr "Incluido con el módulo. Duplíquelo para personalizarlo."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__app_name
+msgid ""
+"Shown in the browser tab and when the web client is installed as an app. "
+"Empty: Odoo's default."
+msgstr ""
+"Se muestra en la pestaña del navegador y cuando el cliente web se instala "
+"como aplicación. Vacío: el valor por defecto de Odoo."
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__snapshot
+msgid "Snapshot"
+msgstr "Instantánea"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__border_radius__soft
+msgid "Soft"
+msgstr "Suaves"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__border_radius__square
+msgid "Square"
+msgstr "Rectas"
+
+#. module: web_branding
+#: model:web.branding.theme,description:web_branding.theme_preset_odoo
+msgid ""
+"Stock Odoo colours. Applying it is the same as resetting to the default."
+msgstr ""
+"Colores originales de Odoo. Aplicarlo equivale a restablecer los valores por"
+" defecto."
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__border_radius__subtle
+msgid "Subtle"
+msgstr "Sutiles"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Success"
+msgstr "Éxito"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__success_dark
+msgid "Success (dark)"
+msgstr "Éxito (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__success_light
+msgid "Success (light)"
+msgstr "Éxito (claro)"
+
+#. module: web_branding
+#: model:ir.model.fields.selection,name:web_branding.selection__web_branding_theme__font_family__system
+msgid "System default"
+msgstr "Por defecto del sistema"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Text"
+msgstr "Texto"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__text_dark
+msgid "Text (dark)"
+msgstr "Texto (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__text_light
+msgid "Text (light)"
+msgstr "Texto (claro)"
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Text on page"
+msgstr "Texto sobre la página"
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Text on views"
+msgstr "Texto sobre las vistas"
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__website_rules_public_pages
+msgid "The Website app is installed: public pages follow the website theme."
+msgstr ""
+"La aplicación Sitio web está instalada: las páginas públicas siguen el tema "
+"del sitio web."
+
+#. module: web_branding
 #: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
 msgid ""
 "The Website app is installed: public pages,\n"
@@ -99,3 +1066,197 @@ msgstr ""
 "inicio de sesión, toman los colores y tipos de letra del tema del sitio web,"
 " y la página de inicio de sesión su disposición (vea la pestaña Inicio de "
 "sesión)."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "The applied theme cannot be deleted. Apply another one first."
+msgstr "El tema aplicado no se puede eliminar. Aplique otro antes."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/wizards/branding_theme_import.py:0
+msgid "The file could not be read."
+msgstr "No se ha podido leer el archivo."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/wizards/branding_theme_import.py:0
+msgid "The file is not a valid theme (JSON)."
+msgstr "El archivo no es un tema válido (JSON)."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/wizards/branding_theme_import.py:0
+msgid "The file is too large for a theme."
+msgstr "El archivo es demasiado grande para un tema."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme_revision.py:0
+msgid "The live revision cannot be deleted: restore another one first."
+msgstr "La revisión vigente no se puede eliminar: restaure otra antes."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid ""
+"The theme was not applied because it does not compile:\n"
+"%s"
+msgstr ""
+"El tema no se ha aplicado porque no compila:\n"
+"%s"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid ""
+"The theme will be compiled and applied for every user of this database. "
+"Continue?"
+msgstr ""
+"El tema se compilará y se aplicará a todos los usuarios de esta base de "
+"datos. ¿Desea continuar?"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme_revision__theme_id
+msgid "Theme"
+msgstr "Tema"
+
+#. module: web_branding
+#: model:ir.actions.act_window,name:web_branding.branding_theme_revision_action
+msgid "Theme history"
+msgstr "Historial de temas"
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.xml:0
+msgid "Theme preview"
+msgstr "Vista previa del tema"
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme_revision__snapshot
+msgid "Theme values at the time (JSON)."
+msgstr "Valores del tema en ese momento (JSON)."
+
+#. module: web_branding
+#: model:ir.actions.act_window,name:web_branding.branding_theme_action
+#: model:ir.ui.menu,name:web_branding.menu_branding_theme
+msgid "Themes"
+msgstr "Temas"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_revision_view_form
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_revision_view_list
+msgid ""
+"These stylesheets will be compiled and applied for every user. Continue?"
+msgstr ""
+"Estas hojas de estilo se compilarán y se aplicarán a todos los usuarios. "
+"¿Desea continuar?"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Try in my session"
+msgstr "Probar en mi sesión"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Typography & shape"
+msgstr "Tipografía y forma"
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Unknown dark mode %s."
+msgstr "Modo oscuro %s desconocido."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Unknown keys in theme file: %s"
+msgstr "Claves desconocidas en el archivo del tema: %s"
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Unsupported search on 'Applied'."
+msgstr "Búsqueda no admitida en 'Aplicado'."
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/models/branding_theme.py:0
+msgid "Unsupported theme file."
+msgstr "Archivo de tema no admitido."
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/editor/preview_widget.esm.js:0
+msgid "Up to date"
+msgstr "Al día"
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme_revision__values_json
+msgid "Values read by pages (application name, login options...), as JSON."
+msgstr ""
+"Valores que leen las páginas (nombre de la aplicación, opciones de inicio de"
+" sesión...), en JSON."
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "View background"
+msgstr "Fondo de vista"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__view_bg_dark
+msgid "View background (dark)"
+msgstr "Fondo de vista (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__view_bg_light
+msgid "View background (light)"
+msgstr "Fondo de vista (claro)"
+
+#. module: web_branding
+#: model:web.branding.theme,description:web_branding.theme_preset_burgundy
+msgid "Warm wine tones with a classic serif-free typeface."
+msgstr "Tonos cálidos de vino con un tipo de letra clásico sin serifa."
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "Warning"
+msgstr "Advertencia"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__warning_dark
+msgid "Warning (dark)"
+msgstr "Advertencia (oscuro)"
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__warning_light
+msgid "Warning (light)"
+msgstr "Advertencia (claro)"
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__warning_dark
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__warning_light
+msgid "Warnings and pending states."
+msgstr "Advertencias y estados pendientes."
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__website_rules_public_pages
+msgid "Website Rules Public Pages"
+msgstr "El sitio web rige las páginas públicas"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "What this theme is for..."
+msgstr "Para qué sirve este tema..."
+
+#. module: web_branding
+#. odoo-javascript
+#: code:addons/web_branding/static/src/identity/app_name_dialogs.xml:0
+msgid "brandingTitle"
+msgstr "brandingTitle"
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid "e.g. Acme ERP"
+msgstr "p. ej. Acme ERP"

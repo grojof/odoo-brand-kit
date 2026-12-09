@@ -10,7 +10,7 @@
     "author": "Guillermo Rojo",
     "maintainers": ["grojof"],
     "license": "AGPL-3",
-    "development_status": "Alpha",
+    "development_status": "Beta",
     # Only web: the module is meant to be loaded server-wide, where the other
     # Brand Kit modules may not be on the addons path.
     "depends": ["web"],

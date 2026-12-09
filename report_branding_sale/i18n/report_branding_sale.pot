@@ -1,0 +1,89 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* report_branding_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 17:37+0000\n"
+"PO-Revision-Date: 2026-12-09 17:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: report_branding_sale
+#. odoo-python
+#: code:addons/report_branding_sale/models/sale_order.py:0
+msgid "A note on the lines of the document."
+msgstr ""
+
+#. module: report_branding_sale
+#: model:ir.model,name:report_branding_sale.model_report_branding_document_style
+msgid "Brand Kit document style"
+msgstr ""
+
+#. module: report_branding_sale
+#: model:ir.model.fields,field_description:report_branding_sale.field_report_branding_document_style__quotation_validity_days
+msgid "Default Quotation Validity"
+msgstr ""
+
+#. module: report_branding_sale
+#: model:ir.model.fields,help:report_branding_sale.field_report_branding_document_style__quotation_validity_days
+msgid ""
+"Odoo setting of the company: expiration date of new quotations, in days. 0: "
+"no expiration date."
+msgstr ""
+
+#. module: report_branding_sale
+#. odoo-python
+#: code:addons/report_branding_sale/models/sale_order.py:0
+msgid "Products"
+msgstr ""
+
+#. module: report_branding_sale
+#: model_terms:ir.ui.view,arch_db:report_branding_sale.document_type_style_view_form
+msgid "Quotation options (Odoo settings of Sales)"
+msgstr ""
+
+#. module: report_branding_sale
+#: model:report.branding.document.type,name:report_branding_sale.document_type_sale_order
+msgid "Quotations and sales orders"
+msgstr ""
+
+#. module: report_branding_sale
+#: model:ir.model,name:report_branding_sale.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: report_branding_sale
+#. odoo-python
+#: code:addons/report_branding_sale/models/sale_order.py:0
+msgid "Sample Customer"
+msgstr ""
+
+#. module: report_branding_sale
+#. odoo-python
+#: code:addons/report_branding_sale/models/sale_order.py:0
+msgid "Sample product"
+msgstr ""
+
+#. module: report_branding_sale
+#. odoo-python
+#: code:addons/report_branding_sale/models/sale_order.py:0
+msgid "Sample reference"
+msgstr ""
+
+#. module: report_branding_sale
+#. odoo-python
+#: code:addons/report_branding_sale/models/sale_order.py:0
+msgid "Sample service"
+msgstr ""
+
+#. module: report_branding_sale
+#: model_terms:ir.ui.view,arch_db:report_branding_sale.document_type_style_view_form
+msgid "Validity (days)"
+msgstr ""

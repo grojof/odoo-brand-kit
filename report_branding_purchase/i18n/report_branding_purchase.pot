@@ -1,0 +1,67 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* report_branding_purchase
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 17:37+0000\n"
+"PO-Revision-Date: 2026-12-09 17:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: report_branding_purchase
+#: model:ir.model,name:report_branding_purchase.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: report_branding_purchase
+#: model:report.branding.document.type,name:report_branding_purchase.document_type_purchase_order
+msgid "Purchase orders"
+msgstr ""
+
+#. module: report_branding_purchase
+#: model:report.branding.document.type,name:report_branding_purchase.document_type_rfq
+msgid "Requests for quotation"
+msgstr ""
+
+#. module: report_branding_purchase
+#. odoo-python
+#: code:addons/report_branding_purchase/models/purchase_order.py:0
+msgid "Sample City"
+msgstr ""
+
+#. module: report_branding_purchase
+#. odoo-python
+#: code:addons/report_branding_purchase/models/purchase_order.py:0
+msgid "Sample Vendor"
+msgstr ""
+
+#. module: report_branding_purchase
+#. odoo-python
+#: code:addons/report_branding_purchase/models/purchase_order.py:0
+msgid "Sample component"
+msgstr ""
+
+#. module: report_branding_purchase
+#. odoo-python
+#: code:addons/report_branding_purchase/models/purchase_order.py:0
+msgid "Sample material"
+msgstr ""
+
+#. module: report_branding_purchase
+#. odoo-python
+#: code:addons/report_branding_purchase/models/purchase_order.py:0
+msgid "Sample notes for the vendor."
+msgstr ""
+
+#. module: report_branding_purchase
+#. odoo-python
+#: code:addons/report_branding_purchase/models/purchase_order.py:0
+msgid "Sample reference"
+msgstr ""

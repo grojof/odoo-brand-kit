@@ -10,9 +10,9 @@ Brand Kit: Login
    !! source digest: sha256:894bb54ea182baf58e63d61955a10774b53de5a891e33d1bc0bf96b22d5e06b3
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Alpha
+    :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
@@ -53,11 +53,6 @@ With the Website app installed, the sign-in page uses the website's
 layout and theme: the layout, background, logo, texts and "Powered by"
 options do not apply (they are read-only in the theme form); the
 database manager options still do.
-
-.. IMPORTANT::
-   This is an alpha version, the data model and design can change at any time without warning.
-   Only for development or testing purpose, do not use in production.
-   `More details on development status <https://odoo-community.org/page/development-status>`_
 
 **Table of contents**
 

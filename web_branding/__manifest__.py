@@ -9,7 +9,7 @@
     "author": "Guillermo Rojo",
     "maintainers": ["grojof"],
     "license": "AGPL-3",
-    "development_status": "Alpha",
+    "development_status": "Beta",
     "depends": ["base_branding"],
     "data": [
         "security/ir.model.access.csv",

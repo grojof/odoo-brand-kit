@@ -34,9 +34,11 @@ flowchart LR
 
 ## Status
 
-Under active development. The module map and delivery phases are in the [roadmap](docs/roadmap.md).
+First public release: `18.0.1.0.0` (Beta), with Spanish translations. Changes are in the
+[changelog](CHANGELOG.md); the module map and what comes next are in the
+[roadmap](docs/roadmap.md).
 
-## Quickstart (target for 18.0.1.0.0)
+## Quickstart
 
 1. Add this repository (or a symlink per module) to your Odoo 18.0 `addons_path`.
 2. Install `base_branding` (Brand Kit) from Apps.
@@ -51,7 +53,7 @@ Development setup, checks and tests: [Development](docs/development.md).
 |---|---|
 | **Understand** | [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) |
 | **Operate** | [Secure and brand the database manager](docs/database-manager.md) · [Compatibility](docs/compatibility.md) |
-| **Contribute** | [Development](docs/development.md) · [Agent and contributor rules](AGENTS.md) |
+| **Contribute** | [Contributing](.github/CONTRIBUTING.md) · [Development](docs/development.md) · [Agent and contributor rules](AGENTS.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) |
 | **Decisions** | [Module suite](docs/decisions/0001-module-suite.md) · [Palettes as generated SCSS](docs/decisions/0002-palette-generated-scss.md) · [Draft, preview, apply](docs/decisions/0003-draft-preview-apply.md) · [One theme per database](docs/decisions/0004-one-theme-per-database.md) · [Database manager](docs/decisions/0005-database-manager-server-wide.md) · [Menu visibility](docs/decisions/0006-menu-visibility-rules.md) · [License](docs/decisions/0007-license-agpl-3.md) · [PDFs outside requests](docs/decisions/0008-report-pdf-outside-requests.md) · [Published state](docs/decisions/0009-published-state-is-the-live-revision.md) · [Page background](docs/decisions/0010-page-background-at-pdf-level.md) · [Per-document styles](docs/decisions/0011-per-document-styles.md) · [Sample previews](docs/decisions/0012-previews-with-fictitious-samples.md) · [Document blocks](docs/decisions/0013-document-blocks-as-data.md) · [Email branding](docs/decisions/0014-email-branding-in-layout-inheritance.md) · [Email texts](docs/decisions/0015-email-texts-stay-in-odoo-templates.md) · [OCA placement, names and hub](docs/decisions/0016-oca-placement-naming-and-hub.md) · [Email banner and footer](docs/decisions/0017-email-banner-route-and-recipient-footer.md) · [Styles per brand](docs/decisions/0018-styles-per-brand.md) · [Menus through OCA](docs/decisions/0019-menus-through-oca-visibility-restriction.md) · [Odoo references and application name](docs/decisions/0020-odoo-references-reuse-oca-and-app-name.md) · [Database manager](docs/decisions/0021-database-manager-branding-only.md) · [Compatibility without bridges](docs/decisions/0022-compatibility-through-tokens-and-tests.md) |
 | **Research** | [Theming surfaces](docs/research/research-visual.md) · [Functional features and OCA](docs/research/research-functional-oca.md) · [Reports and emails](docs/research/research-report-mail.md) · [Visual editor](docs/research/research-visual-editor.md) |
 

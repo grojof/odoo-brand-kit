@@ -10,9 +10,9 @@ Brand Kit: Emails per brand
    !! source digest: sha256:bdd750886f9eac154cee5c47a1550e52107eb59ccfae02eb050b92048c3abb32
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Alpha
+    :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
@@ -34,11 +34,6 @@ them per company). Emails of records without a brand, or of a brand
 without its own style, keep the company's design. Installed
 automatically with ``mail_branding`` and ``brand`` (OCA ``mail_brand``
 is not needed).
-
-.. IMPORTANT::
-   This is an alpha version, the data model and design can change at any time without warning.
-   Only for development or testing purpose, do not use in production.
-   `More details on development status <https://odoo-community.org/page/development-status>`_
 
 **Table of contents**
 
