@@ -373,22 +373,16 @@ THEME_COLOR_VARIABLES = ("$primary", "$success", "$info", "$warning", "$danger")
 
 
 def _theme_color_lines(theme_colors):
-    """Frontend maps built by ``web_editor`` (always installed: auto-install on
-    ``web``) from Odoo's palette, whose main colour is the backend brand colour.
-    ``web_editor`` merges the palette under the keys already set, so these keys
-    keep the theme's colours; the others keep Odoo's. Primary buttons have maps
-    of their own (``bootstrap_review_frontend.scss``)."""
+    """The frontend map built by ``web_editor`` (always installed: auto-install
+    on ``web``) from Odoo's palette, whose main colour is the backend brand
+    colour. ``web_editor`` merges the palette under the keys already set, so
+    these keys keep the theme's colours and the others keep Odoo's; without
+    ``web_editor``, ``web/static/src/scss/pre_variables.scss`` merges
+    Bootstrap's defaults the same way. Buttons fall back to this map."""
     if not theme_colors:
         return []
     items = ", ".join(f'"{name}": {value}' for name, value in theme_colors.items())
-    lines = [f"$theme-colors: ({items});"]
-    if "primary" in theme_colors:
-        primary = theme_colors["primary"]
-        lines += [
-            f'$o-btn-bg-colors: ("primary": {primary});',
-            f'$o-btn-border-colors: ("primary": {primary});',
-        ]
-    return lines
+    return [f"$theme-colors: ({items});"]
 
 
 def generate_sources(values):

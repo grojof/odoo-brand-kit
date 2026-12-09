@@ -99,6 +99,8 @@ class TestTheme(TransactionCase):
         """With the Website app, the frontend variables are left out of the
         public bundle (CI does not install website: simulated)."""
         frontend = SOURCE_URLS["frontend"]
+        IrAsset = type(self.env["ir.asset"])
+        self.addCleanup(self.env.registry.clear_cache, "assets")
 
         def frontend_urls():
             self.env.registry.clear_cache("assets")
@@ -108,16 +110,16 @@ class TestTheme(TransactionCase):
             return [file["url"] for file in files]
 
         with patch.object(
-            type(self.env["ir.asset"]),
-            "_branding_skip_frontend_variables",
-            lambda self: True,
+            IrAsset, "_branding_skip_frontend_variables", lambda self: True
         ):
             self.assertNotIn(frontend, frontend_urls())
             self.assertIn(SOURCE_URLS["light"], frontend_urls())
-            self.assertTrue(
-                self.env["web.branding.theme"].new({}).website_rules_public_pages
-            )
-        self.assertIn(frontend, frontend_urls())
+            theme = self.env["web.branding.theme"].new({})
+            self.assertTrue(theme.website_rules_public_pages)
+        with patch.object(
+            IrAsset, "_branding_skip_frontend_variables", lambda self: False
+        ):
+            self.assertIn(frontend, frontend_urls())
 
     def test_bundle_wiring(self):
         def urls(bundle):

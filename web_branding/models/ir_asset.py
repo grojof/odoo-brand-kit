@@ -22,4 +22,5 @@ class IrAsset(models.Model):
 
     @api.model
     def _branding_skip_frontend_variables(self):
-        return self.env["ir.module.module"]._get("website").state == "installed"
+        # The list the bundles are built from (also during installs/upgrades).
+        return "website" in self._get_installed_addons_list()

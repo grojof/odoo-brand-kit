@@ -57,6 +57,8 @@ class TestPreview(HttpCase):
         the theme's primary colour, not its brand colour (Odoo builds them from
         its palette, whose main colour is the backend brand colour); state
         colours use the theme's too."""
+        if self.env["ir.asset"]._branding_skip_frontend_variables():
+            self.skipTest("Website installed: public pages follow the website theme.")
         self.authenticate("admin", "admin")
         payload = encode_values(
             {

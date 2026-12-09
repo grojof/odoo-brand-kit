@@ -21,8 +21,9 @@ they are static drawings (no script, event handler, embedded document or externa
 reference) and are always served with a policy that forbids running anything.
 
 Public pages (sign-in, portal) take the theme's colours too: primary buttons,
-links and state colours follow the theme, other colours keep Odoo's. With the
-Website app installed, public pages follow the website theme instead.
+links and state colours follow the theme, other colours keep Odoo's. The chatter
+of portal documents keeps the brand colour (Odoo sets its primary from the brand).
+With the Website app installed, public pages follow the website theme instead.
 
 Themes are edited in a visual editor with a live preview of unsaved changes
 (backend and login page, light and dark, desktop and mobile), can be tried in
