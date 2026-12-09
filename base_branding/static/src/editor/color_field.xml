@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="base_branding.ColorField">
+        <div class="o_base_branding_color d-flex align-items-center gap-1">
+            <span
+                class="o_base_branding_swatch position-relative flex-shrink-0 rounded border"
+                t-att-class="{'o_base_branding_swatch_empty': !value}"
+                t-attf-style="background-color: {{ value or 'transparent' }}"
+            >
+                <input
+                    type="color"
+                    class="position-absolute top-0 start-0 w-100 h-100 opacity-0"
+                    t-att-value="value or '#ffffff'"
+                    t-att-disabled="props.readonly"
+                    t-on-input="onPick"
+                />
+            </span>
+            <input
+                class="o_input font-monospace"
+                t-att-class="{'o_field_invalid': state.invalid}"
+                t-att-value="value"
+                t-att-readonly="props.readonly"
+                t-att-placeholder="placeholder"
+                maxlength="7"
+                t-on-change="onText"
+            />
+            <button
+                t-if="value and !props.readonly"
+                type="button"
+                class="btn btn-link btn-sm p-0 text-muted"
+                title="Use the Odoo default"
+                t-on-click="clear"
+            >
+                <i class="fa fa-times" />
+            </button>
+        </div>
+    </t>
+</templates>

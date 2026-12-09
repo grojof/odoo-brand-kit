@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Settings > Brand Kit; each installed part adds its menu here. -->
+    <menuitem
+        id="menu_branding_root"
+        name="Brand Kit"
+        parent="base.menu_administration"
+        sequence="45"
+        groups="base.group_system"
+    />
+    <menuitem
+        id="menu_branding_overview"
+        name="Overview"
+        parent="menu_branding_root"
+        action="action_branding_configuration"
+        sequence="1"
+    />
+</odoo>

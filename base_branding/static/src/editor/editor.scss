@@ -1,0 +1,39 @@
+// Copyright 2026 Guillermo Rojo
+// License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
+// Shared by the Brand Kit editors.
+
+// Preview column next to the options, kept in view while scrolling.
+.o_base_branding_preview_column {
+    position: sticky;
+    top: 0;
+}
+
+// Colour field with an empty value meaning "Odoo's default".
+.o_base_branding_color {
+    .o_base_branding_swatch {
+        width: 1.75rem;
+        height: 1.75rem;
+        cursor: pointer;
+    }
+
+    // Empty value: the Odoo default applies.
+    .o_base_branding_swatch_empty {
+        background-image: linear-gradient(
+            to top right,
+            transparent calc(50% - 1px),
+            $o-danger,
+            transparent calc(50% + 1px)
+        );
+    }
+
+    .o_input {
+        max-width: 6.5rem;
+    }
+}
+
+.o_base_branding_swatches {
+    height: 2rem;
+    overflow: hidden;
+    border-radius: $o-border-radius;
+}

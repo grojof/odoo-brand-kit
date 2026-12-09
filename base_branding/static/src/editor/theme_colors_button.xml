@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="base_branding.ThemeColorsButton">
+        <button
+            t-if="primary and !props.readonly"
+            type="button"
+            class="btn btn-secondary btn-sm text-nowrap"
+            title="Use the colours of the applied Brand Kit theme"
+            t-on-click="apply"
+        >
+            <i class="fa fa-paint-brush me-1" />Theme colours
+        </button>
+    </t>
+</templates>

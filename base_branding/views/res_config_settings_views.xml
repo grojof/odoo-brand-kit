@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        Settings > Brand Kit: every part of Brand Kit in one place, with what it
+        changes. A part not installed shows a box to install it (Odoo's module_*
+        settings); once installed, its module fills the setting with its options
+        and links (inherit the setting by id, position="inside").
+    -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.base_branding</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app
+                    data-string="Brand Kit"
+                    string="Brand Kit"
+                    name="base_branding"
+                    groups="base.group_system"
+                >
+                    <block
+                        title="Interface"
+                        name="branding_interface"
+                        help="What every user sees when working in Odoo and before signing in."
+                    >
+                        <setting
+                            id="branding_theme_setting"
+                            help="Colours, font and corners of the interface in light and dark, application name, logo and icons. Previewed before it is applied to everyone."
+                        >
+                            <field name="module_web_branding" />
+                        </setting>
+                        <setting
+                            id="branding_login_setting"
+                            help="The sign-in page: logo, layout, background, texts and links. Installs the interface theme too."
+                        >
+                            <field name="module_web_branding_login" />
+                        </setting>
+                    </block>
+                    <block
+                        title="Documents and emails"
+                        name="branding_documents"
+                        help="What customers and suppliers receive. Settings of each company: switch company in the top bar to configure another one."
+                    >
+                        <setting
+                            id="branding_report_setting"
+                            help="Printed documents (invoices, quotations, delivery slips…): a general style and what each type of document changes, with a live preview."
+                        >
+                            <field name="module_report_branding" />
+                        </setting>
+                        <setting
+                            id="branding_mail_setting"
+                            help="The design around every email: header, logo, footer and &quot;Powered by&quot;, with a preview. The text of each email stays in its email template."
+                        >
+                            <field name="module_mail_branding" />
+                        </setting>
+                    </block>
+                    <block
+                        title="Brands"
+                        name="branding_brands"
+                        help="Several brands in one company (OCA brand): documents and emails of a record with a brand can carry the brand's own design. Needs the OCA brand modules."
+                    >
+                        <setting
+                            id="branding_brand_report_setting"
+                            help="A brand with a layout of its own styles its documents (invoices, quotations, delivery slips, contracts); the others keep the company's style."
+                        >
+                            <field name="module_report_branding_brand" />
+                        </setting>
+                        <setting
+                            id="branding_brand_mail_setting"
+                            help="A brand with its own email style puts its name, contact details, logo, colours, banner and footer text in the emails of its records."
+                        >
+                            <field name="module_mail_branding_brand" />
+                        </setting>
+                    </block>
+                    <!--
+                        Every entry is a direct <setting> of the block: OCA
+                        remove_odoo_enterprise hides blocks without one. OCA ticks
+                        are read-only while the module is not available (a tick on
+                        a module Odoo does not know does nothing).
+                    -->
+                    <block
+                        title="Menus and Odoo references"
+                        name="branding_odoo_references"
+                        help="Hide menus and the chat from some users, and remove Odoo's online services, offers and &quot;Powered by&quot;. Most entries install an OCA module; unticking one uninstalls it."
+                    >
+                        <setting
+                            id="branding_menu_restriction_setting"
+                            help="Hide menus from the members of chosen groups, e.g. a &quot;Restricted interface&quot; group without Discuss. A display setting, not a permission: access rights do not change and direct addresses still work."
+                        >
+                            <field
+                                name="module_base_menu_visibility_restriction"
+                                readonly="not branding_menu_restriction_available"
+                            />
+                            <div
+                                class="text-warning mt-2"
+                                invisible="branding_menu_restriction_available"
+                            >
+                                Requires the OCA repository server-ux in the addons
+                                path, then Apps &gt; Update Apps List.
+                            </div>
+                            <field
+                                name="branding_menu_restriction_installed"
+                                invisible="1"
+                            />
+                            <div
+                                class="mt-2"
+                                invisible="not branding_menu_restriction_installed"
+                            >
+                                <ol class="ps-3 mb-2">
+                                    <li>
+                                        <b>Groups</b>: create a group (e.g.
+                                        &quot;Restricted interface&quot;) and add its
+                                        users in its Users tab.
+                                    </li>
+                                    <li>
+                                        <b>Menus</b>: open each menu to hide, tab
+                                        Visibility, and add the group to Excluded
+                                        Groups. Exclude a parent menu to hide all its
+                                        menus.
+                                    </li>
+                                </ol>
+                                <div class="text-muted mb-2">
+                                    Never exclude &quot;Internal User&quot;:
+                                    administrators belong to it too. The Menus tab of
+                                    a group does the opposite (shows menus to it).
+                                    Unticking this box uninstalls the module and
+                                    loses every exclusion.
+                                </div>
+                                <button
+                                    name="%(base.action_res_groups)d"
+                                    type="action"
+                                    string="Groups"
+                                    icon="oi-arrow-right"
+                                    class="btn-link"
+                                />
+                                <button
+                                    name="%(base.grant_menu_access)d"
+                                    type="action"
+                                    string="Menus"
+                                    icon="oi-arrow-right"
+                                    class="btn-link"
+                                />
+                            </div>
+                        </setting>
+                        <setting
+                            id="branding_chat_visibility_setting"
+                            help="Users who cannot see the Discuss app lose the chat: no conversations icon, chat windows, chat notifications, call invitations, &quot;Send message&quot; on user cards, nor &quot;@&quot;/&quot;#&quot; searches in the command palette. Messages, notes and activities on records stay."
+                        >
+                            <field name="module_mail_chat_visibility" />
+                            <div
+                                class="text-muted mt-2"
+                                invisible="not module_mail_chat_visibility"
+                            >
+                                Colleagues can still write to these users: those
+                                direct messages are not shown or emailed to them.
+                                Keep their notification preference on &quot;Handle by
+                                Emails&quot;; with &quot;Handle in Odoo&quot; their
+                                notifications cannot be reached. Changes apply when
+                                the user reloads the page.
+                            </div>
+                        </setting>
+                        <setting
+                            id="branding_online_setting"
+                            help="Stops the weekly report sent to odoo.com (database, number of users, installed apps, company name, email and phone), removes Documentation, Support and My Odoo.com account from the user menu, and moves the app store menus under Technical &gt; Parameters. After uninstalling, those menus stay there until the Base module is updated."
+                        >
+                            <field
+                                name="module_disable_odoo_online"
+                                readonly="not branding_online_available"
+                            />
+                            <field name="branding_is_enterprise" invisible="1" />
+                            <div
+                                class="text-warning mt-2"
+                                invisible="not branding_is_enterprise"
+                            >
+                                Odoo Enterprise: the weekly report is still sent (the
+                                subscription check depends on it); only the menus
+                                change.
+                            </div>
+                            <div
+                                class="text-warning mt-2"
+                                invisible="branding_online_available"
+                            >
+                                Requires the OCA repository server-brand in the addons
+                                path, then Apps &gt; Update Apps List.
+                            </div>
+                        </setting>
+                        <setting
+                            id="branding_enterprise_setting"
+                            help="Hides the Enterprise-only settings, the upgrade dialog and the paid apps in Apps. Also hides Odoo's About block in Settings."
+                        >
+                            <field
+                                name="module_remove_odoo_enterprise"
+                                readonly="not branding_enterprise_available"
+                            />
+                            <div
+                                class="text-warning mt-2"
+                                invisible="branding_enterprise_available"
+                            >
+                                Requires the OCA repository server-brand in the addons
+                                path, then Apps &gt; Update Apps List.
+                            </div>
+                        </setting>
+                        <setting
+                            id="branding_portal_debranding_setting"
+                            help="Removes &quot;Powered by Odoo&quot; from the footer of public and portal pages and from the portal sidebar. The sign-in page has its own option in the login part; emails have theirs in the email part."
+                        >
+                            <field
+                                name="module_portal_odoo_debranding"
+                                readonly="not branding_portal_available"
+                            />
+                            <div
+                                class="text-warning mt-2"
+                                invisible="branding_portal_available"
+                            >
+                                Requires the OCA repository server-brand in the addons
+                                path, then Apps &gt; Update Apps List.
+                            </div>
+                        </setting>
+                        <setting
+                            id="branding_website_debranding_setting"
+                            invisible="not branding_website_installed"
+                            help="Removes the website footer promotion of Odoo."
+                        >
+                            <field
+                                name="module_website_odoo_debranding"
+                                readonly="not branding_website_available"
+                            />
+                            <div
+                                class="text-warning mt-2"
+                                invisible="branding_website_available"
+                            >
+                                Requires the OCA repository website in the addons
+                                path, then Apps &gt; Update Apps List.
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_branding_configuration" model="ir.actions.act_window">
+        <field name="name">Brand Kit</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'base_branding', 'bin_size': False}</field>
+    </record>
+</odoo>
