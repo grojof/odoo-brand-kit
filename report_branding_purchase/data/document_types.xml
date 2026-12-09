@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="document_type_purchase_order" model="report.branding.document.type">
+        <field name="code">purchase_order</field>
+        <field name="document_template">purchase.report_purchaseorder_document</field>
+        <field name="record_variable">o</field>
+        <field name="name">Purchase orders</field>
+        <field name="sequence">60</field>
+        <field
+            name="report_ids"
+            eval="[Command.set([ref('purchase.action_report_purchase_order')])]"
+        />
+        <field name="res_model">purchase.order</field>
+        <field
+            name="preview_template"
+        >report_branding_purchase.preview_purchase_order</field>
+    </record>
+
+    <record id="document_type_rfq" model="report.branding.document.type">
+        <field name="code">request_for_quotation</field>
+        <field
+            name="document_template"
+        >purchase.report_purchasequotation_document</field>
+        <field name="record_variable">o</field>
+        <field name="name">Requests for quotation</field>
+        <field name="sequence">70</field>
+        <field
+            name="report_ids"
+            eval="[Command.set([ref('purchase.report_purchase_quotation')])]"
+        />
+        <field name="res_model">purchase.order</field>
+        <field name="preview_template">report_branding_purchase.preview_rfq</field>
+    </record>
+</odoo>

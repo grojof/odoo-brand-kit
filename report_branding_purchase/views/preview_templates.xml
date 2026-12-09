@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- As purchase.report_purchaseorder, in Odoo's preview page. -->
+    <template id="preview_purchase_order">
+        <t t-call="web.html_preview_container">
+            <t
+                t-call="purchase.report_purchaseorder_document"
+                t-lang="o.partner_id.lang"
+            />
+        </t>
+    </template>
+
+    <!-- As purchase.report_purchasequotation, in Odoo's preview page. -->
+    <template id="preview_rfq">
+        <t t-call="web.html_preview_container">
+            <t
+                t-call="purchase.report_purchasequotation_document"
+                t-lang="o.partner_id.lang"
+            />
+        </t>
+    </template>
+</odoo>

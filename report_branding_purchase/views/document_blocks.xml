@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Extra blocks of the document style, at fixed positions. -->
+    <template
+        id="purchase_order_blocks"
+        inherit_id="purchase.report_purchaseorder_document"
+        name="Brand Kit: purchase order blocks"
+    >
+        <xpath expr="//table[hasclass('o_main_table')]" position="before">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'top'" />
+            </t>
+        </xpath>
+        <xpath expr="//div[@id='total']" position="after">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'bottom'" />
+            </t>
+        </xpath>
+    </template>
+
+    <template
+        id="rfq_blocks"
+        inherit_id="purchase.report_purchasequotation_document"
+        name="Brand Kit: request for quotation blocks"
+    >
+        <xpath expr="//div[hasclass('page')]//table[1]" position="before">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'top'" />
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'bottom'" />
+            </t>
+        </xpath>
+    </template>
+</odoo>
