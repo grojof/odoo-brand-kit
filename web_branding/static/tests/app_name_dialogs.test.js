@@ -12,8 +12,10 @@ import {
     makeDialogMockEnv,
     mockService,
     mountWithCleanup,
+    patchTranslations,
     patchWithCleanup,
 } from "@web/../tests/web_test_helpers";
+import {ActionDialog} from "@web/webclient/actions/action_dialog";
 import {Dialog} from "@web/core/dialog/dialog";
 import {session} from "@web/session";
 import {withAppName} from "@web_branding/identity/app_name_dialogs.esm";
@@ -25,6 +27,13 @@ class UntitledDialog extends Component {
     static components = {Dialog};
     static props = ["*"];
     static template = xml`<Dialog><p>Body</p></Dialog>`;
+}
+
+/** A dialog with its own title, which must be kept. */
+class TitledDialog extends Component {
+    static components = {Dialog};
+    static props = ["*"];
+    static template = xml`<Dialog title="'Odoo partner'"><p>Body</p></Dialog>`;
 }
 
 describe("web_branding application name", () => {
@@ -60,6 +69,34 @@ describe("web_branding application name", () => {
         setAppName("Acme ERP");
         await mount(UntitledDialog);
         expect("header .modal-title").toHaveText("Acme ERP");
+    });
+
+    test("explicit titles are kept", async () => {
+        setAppName("Acme ERP");
+        await mount(TitledDialog);
+        expect("header .modal-title").toHaveText("Odoo partner");
+    });
+
+    test("action dialogs without a name", () => {
+        // Their defaults are a copy of Dialog's made when the module loaded.
+        setAppName("Acme ERP");
+        expect(ActionDialog.defaultProps.title).toBe("Acme ERP");
+        setAppName("");
+        expect(ActionDialog.defaultProps.title).toBe("Odoo");
+    });
+
+    test("translated warning title", async () => {
+        patchTranslations({"Odoo Warning": "Advertencia de Odoo"});
+        setAppName("Acme ERP");
+        await mount(WarningDialog, {data: {arguments: ["Message"]}});
+        expect("header .modal-title").toHaveText("Advertencia de Acme ERP");
+    });
+
+    test("translations without the word keep Odoo's text", async () => {
+        patchTranslations({"Odoo Warning": "Ostrzeżenie"});
+        setAppName("Acme ERP");
+        await mount(WarningDialog, {data: {arguments: ["Message"]}});
+        expect("header .modal-title").toHaveText("Ostrzeżenie");
     });
 
     test("warning fallback title", async () => {

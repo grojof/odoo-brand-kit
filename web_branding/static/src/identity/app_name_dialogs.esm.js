@@ -15,10 +15,15 @@ import {
     SessionExpiredDialog,
     WarningDialog,
 } from "@web/core/errors/error_dialogs";
+import {ActionDialog} from "@web/webclient/actions/action_dialog";
 import {Dialog} from "@web/core/dialog/dialog";
 import {_t} from "@web/core/l10n/translation";
 import {patch} from "@web/core/utils/patch";
 import {session} from "@web/session";
+
+// Odoo's own terms, looked up through an alias: the translation extractor does
+// not copy them into this module's catalog, so Odoo's translations apply.
+const odooTerm = _t;
 
 export function brandingAppName() {
     return session.branding_app_name || "";
@@ -41,16 +46,19 @@ export function withAppName(text) {
 }
 
 function isOdooWarning(title) {
-    return String(title) === String(_t("Odoo Warning"));
+    return String(title) === String(odooTerm("Odoo Warning"));
 }
 
 // OWL reads ``defaultProps`` at every instantiation: a getter follows the
-// published name.
-patch(Dialog.defaultProps, {
-    get title() {
-        return brandingAppName() || "Odoo";
-    },
-});
+// published name. Dialogs that copied Odoo's defaults when their module was
+// loaded (``{...Dialog.defaultProps}``) get the getter too.
+for (const DialogClass of [Dialog, ActionDialog]) {
+    patch(DialogClass.defaultProps, {
+        get title() {
+            return brandingAppName() || "Odoo";
+        },
+    });
+}
 
 patch(WarningDialog.prototype, {
     inferTitle() {
@@ -71,11 +79,13 @@ patch(RedirectWarningDialog.prototype, {
 
 patch(SessionExpiredDialog.prototype, {
     get brandingTitle() {
-        return withAppName(_t("Odoo Session Expired"));
+        return withAppName(odooTerm("Odoo Session Expired"));
     },
     get brandingMessage() {
         return withAppName(
-            _t("Your Odoo session expired. The current page is about to be refreshed.")
+            odooTerm(
+                "Your Odoo session expired. The current page is about to be refreshed."
+            )
         );
     },
 });

@@ -1,12 +1,9 @@
 # Copyright 2026 Guillermo Rojo
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import base64
-
 from odoo import http
 from odoo.http import request
 
-from odoo.addons.base_branding.models.image_utils import SVG, square_png
 from odoo.addons.web.controllers.webmanifest import WebManifest
 
 
@@ -40,16 +37,32 @@ class BrandKitWebManifest(WebManifest):
                 ]
         return manifest
 
+    def _get_service_worker_content(self):
+        """The service worker caches the offline page when it is installed:
+        a different script (name or icon changed) makes browsers install it
+        again, with the new page."""
+        body = super()._get_service_worker_content()
+        identity = request.env["web.branding.identity"].sudo()
+        return f"{body}\n// web_branding {identity._get_identity_version()}\n"
+
     @http.route()
     def offline(self):
-        """The offline page shows the application's icon and name. The icon
-        must be raster: the page embeds it as a PNG data URI."""
+        """The offline page shows the application's icon and name."""
         response = super().offline()
         identity = request.env["web.branding.identity"].sudo()
-        response.qcontext["branding_app_name"] = identity._get_public_identity()[
-            "app_name"
-        ]
-        icon = identity._get_icon_source()
-        if icon and icon[1] != SVG:
-            response.qcontext["odoo_icon"] = base64.b64encode(square_png(icon[0], 192))
+        name = identity._get_public_identity()["app_name"]
+        icon = identity._get_square_icon_b64(192)
+        if icon:
+            response.qcontext["odoo_icon"] = icon
+        response.qcontext.update(
+            branding_icon=bool(icon),
+            branding_app_name=name,
+            # One sentence for translators, the name as a placeholder.
+            branding_offline_text=name
+            and request.env._(
+                "Check your network connection and come back here. %s will load"
+                " as soon as you're back online.",
+                name,
+            ),
+        )
         return response
