@@ -181,6 +181,28 @@ class TestIdentity(HttpCase):
         page = self.url_open("/odoo/offline").text
         return page, page.split("data:image/png;base64,")[1].split('"')[0]
 
+    def test_database_manager_values(self):
+        """The hub's odoo.conf snippet takes the published name and colour."""
+        Branding = self.env["base.branding"]
+        self.env["web.branding.theme"].action_reset_default()
+        self.assertEqual(
+            Branding._database_manager_values(), {"name": "", "primary_color": ""}
+        )
+        self.theme.action_apply()
+        self.assertEqual(
+            Branding._database_manager_values(),
+            {"name": "Acme ERP", "primary_color": "#1f3a5f"},
+        )
+        # Editing the theme does not change what is published.
+        self.theme.app_name = "Draft name"
+        self.assertEqual(Branding._database_manager_values()["name"], "Acme ERP")
+        # Primary first: it colours primary buttons and links of the manager.
+        self.theme.primary_light = "#1d6fb8"
+        self.theme.action_apply()
+        self.assertEqual(
+            Branding._database_manager_values()["primary_color"], "#1d6fb8"
+        )
+
     def test_offline_page(self):
         """The offline page shows the application's icon and name."""
         self.env["web.branding.theme"].action_reset_default()

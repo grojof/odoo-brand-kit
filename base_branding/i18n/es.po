@@ -433,3 +433,243 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
 msgid "What every user sees when working in Odoo and before signing in."
 msgstr "Lo que ve cada usuario al trabajar en Odoo y antes de iniciar sesión."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"<i class=\"oi oi-arrow-right\"/> How-to: secure and brand\n"
+"                                the database manager"
+msgstr ""
+"<i class=\"oi oi-arrow-right\"/> Guía: proteger y dar marca al gestor de "
+"bases de datos"
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_restriction__filter
+msgid "A database filter"
+msgstr "Un filtro de bases de datos"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "A strong admin_passwd (master password)."
+msgstr "Una admin_passwd (contraseña maestra) robusta."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Behind a reverse proxy (proxy_mode):\n"
+"                                    <b invisible=\"not branding_dbm_proxy_mode\">yes</b>\n"
+"                                    <b invisible=\"branding_dbm_proxy_mode\">no</b>"
+msgstr ""
+"Detrás de un proxy inverso (proxy_mode): <b invisible=\"not "
+"branding_dbm_proxy_mode\">sí</b> <b "
+"invisible=\"branding_dbm_proxy_mode\">no</b>"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Behind a reverse proxy, proxy_mode = True and block\n"
+"                                    /web/database/ there."
+msgstr ""
+"Detrás de un proxy inverso, proxy_mode = True y bloquee /web/database/ en el"
+" proxy."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Brand the database manager"
+msgstr "Marca en el gestor de bases de datos"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_default_password
+msgid "Branding Dbm Default Password"
+msgstr "Contraseña maestra por defecto"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_enabled
+msgid "Branding Dbm Enabled"
+msgstr "Gestor de bases de datos activado"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_module_state
+msgid "Branding Dbm Module State"
+msgstr "Estado del módulo de marca del gestor"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_proxy_mode
+msgid "Branding Dbm Proxy Mode"
+msgstr "Modo proxy"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_restriction
+msgid "Branding Dbm Restriction"
+msgstr "Restricción de bases de datos"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_dbm_snippet
+msgid "Branding Dbm Snippet"
+msgstr "Líneas para odoo.conf"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Database manager"
+msgstr "Gestor de bases de datos"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Database manager:\n"
+"                                    <b invisible=\"not branding_dbm_enabled\">enabled</b>\n"
+"                                    <b invisible=\"branding_dbm_enabled\">\n"
+"                                        disabled (list_db = False)\n"
+"                                    </b>"
+msgstr ""
+"Gestor de bases de datos: <b invisible=\"not "
+"branding_dbm_enabled\">activado</b> <b invisible=\"branding_dbm_enabled\"> "
+"desactivado (list_db = False) </b>"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Databases restricted by:"
+msgstr "Bases de datos restringidas por:"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"It is listed in server_wide_modules but could not be\n"
+"                                loaded: check the server log."
+msgstr ""
+"Está en server_wide_modules pero no se ha podido cargar: revise el registro "
+"del servidor."
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__enabled
+msgid "Loaded and enabled"
+msgstr "Cargado y activado"
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__disabled
+msgid "Loaded, branding disabled"
+msgstr "Cargado, marca desactivada"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Module:"
+msgstr "Módulo:"
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__missing
+msgid "Not in the addons path"
+msgstr "No está en la ruta de módulos"
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_restriction__none
+msgid "Not restricted"
+msgstr "Sin restringir"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Odoo's own settings protect the database manager; the branding module never "
+"replaces them."
+msgstr ""
+"Los ajustes del propio Odoo protegen el gestor de bases de datos; el módulo "
+"de marca nunca los sustituye."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Recommended for production"
+msgstr "Recomendado en producción"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"The database selector and manager (/web/database/...) run before any "
+"database is chosen, so they are configured in the server configuration file "
+"(odoo.conf, restart needed), not here. What follows is the configuration of "
+"the server process answering this page."
+msgstr ""
+"El selector y el gestor de bases de datos (/web/database/...) funcionan "
+"antes de elegir una base de datos, así que se configuran en el archivo de "
+"configuración del servidor (odoo.conf, hay que reiniciar), no aquí. Lo que "
+"sigue es la configuración del proceso del servidor que responde esta página."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"The master password is still Odoo's default:\n"
+"                                    anyone reaching the database manager can manage\n"
+"                                    every database. Set admin_passwd in odoo.conf."
+msgstr ""
+"La contraseña maestra sigue siendo la de Odoo por defecto: cualquiera que "
+"llegue al gestor de bases de datos puede gestionar todas las bases de datos."
+" Configure admin_passwd en odoo.conf."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"The module web_database_manager_branding shows your name, logo and colour on"
+" these screens. It is loaded server-wide (every database of the server) and "
+"enabled in odoo.conf; it cannot be installed from here."
+msgstr ""
+"El módulo web_database_manager_branding muestra su nombre, logo y color en "
+"estas pantallas. Se carga en todo el servidor (todas sus bases de datos) y "
+"se activa en odoo.conf; no se puede instalar desde aquí."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "This server"
+msgstr "Este servidor"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Who can reach the database manager. It can create, copy, restore and delete "
+"every database of the server."
+msgstr ""
+"Quién puede llegar al gestor de bases de datos. Puede crear, copiar, "
+"restaurar y borrar todas las bases de datos del servidor."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"dbfilter (or db_name) so each address serves its\n"
+"                                    database only."
+msgstr ""
+"dbfilter (o db_name) para que cada dirección sirva solo su base de datos."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"list_db = False: no database list and no manager,\n"
+"                                    including its API."
+msgstr ""
+"list_db = False: sin lista de bases de datos ni gestor, incluida su API."
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__available
+msgid "Available, not in server_wide_modules"
+msgstr "Disponible, no está en server_wide_modules"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Copy"
+msgstr "Copiar"
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_restriction__name
+msgid "Database names (db_name)"
+msgstr "Nombres de bases de datos (db_name)"
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__not_loaded
+msgid "In server_wide_modules but not loaded"
+msgstr "En server_wide_modules pero sin cargar"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Lines for the [options] section of odoo.conf, with the\n"
+"                                name and colour of the applied theme (restart the\n"
+"                                server afterwards):"
+msgstr ""
+"Líneas para la sección [options] de odoo.conf, con el nombre y el color del "
+"tema aplicado (reinicie el servidor después):"

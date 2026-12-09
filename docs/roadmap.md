@@ -109,6 +109,12 @@ Not built, reused from the OCA instead and installed from the hub: menu visibili
 ## Progress
 
 - **Phase 1** — done.
+- **Phase 7 (2026-12-09)** — done: `web_database_manager_branding` brands the database
+  selector and manager from `odoo.conf` (server-wide, opt-in, no gating); Settings ›
+  Brand Kit › Database manager shows the server's configuration read-only, the
+  recommended production settings and the lines for `odoo.conf`
+  ([ADR-0021](decisions/0021-database-manager-branding-only.md),
+  [how-to](database-manager.md)).
 - **Phase 6 (2026-12-09)** — done: Settings › Brand Kit › Menus and Odoo references
   installs and explains OCA menu visibility and debranding modules;
   `mail_chat_visibility` hides the chat from users without the Discuss app; the
