@@ -60,7 +60,7 @@ flowchart LR
 | Menus                                                         | Rules evaluated in `ir.ui.menu._visible_menu_ids`                                            | OCA `base_menu_visibility_restriction`                 |
 | Chat for users without Discuss                                | `session_info` flag + client patches                                                         | `mail_chat_visibility`                                 |
 | Odoo branding and upsells                                     | Registries, QWeb inheritance, settings                                                       | OCA/server-brand, OCA/website (installed from the hub) |
-| Database selector and manager                                 | Server-wide controller override, `odoo.conf` keys                                            | `web_database_manager_branding`                        |
+| Database selector and manager                                 | Server-wide override of `Database._render_template` (HTML post-processed), `odoo.conf` keys  | `web_database_manager_branding`                        |
 
 ## Theme lifecycle
 
@@ -115,7 +115,7 @@ and the error is logged; printed documents are not affected.
 - One active theme per database ([ADR-0004](decisions/0004-one-theme-per-database.md)).
 - What pages display is read from the latest revision, which every module extends
   ([ADR-0009](decisions/0009-published-state-is-the-live-revision.md)).
-- The database manager has no database and is configured from `odoo.conf`
-  ([ADR-0005](decisions/0005-database-manager-server-wide.md)).
+- The database manager has no database and is configured from `odoo.conf`; access stays
+  with Odoo's switches ([ADR-0021](decisions/0021-database-manager-branding-only.md)).
 - Menu and chat hiding is UX, not security
   ([ADR-0019](decisions/0019-menus-through-oca-visibility-restriction.md)).
