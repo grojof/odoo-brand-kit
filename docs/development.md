@@ -67,7 +67,14 @@ already tested.
   checks licenses and development status, and runs the tests with warnings as failures
   (`checklog-odoo.cfg`). The brand bridges run in their own job.
 - Local changes to the OCA template's workflows (keep them on `copier update`): the
-  `push` trigger is removed and the brand bridges job has its own name.
+  `push` trigger is removed, the brand bridges job has its own name, and a third job
+  `test with Odoo (OCA web)` runs `web_branding` and `web_branding_login` with OCA
+  `web_dark_mode` and `web_responsive` installed (a step installs them; their own tests
+  are not run; versions pinned in `test-requirements.txt`).
+
+Cross tests skip when the OCA module is missing. Locally, install `web_dark_mode` and
+`web_responsive` on the development database and run the `web_branding` and
+`web_branding_login` tests.
 
 While developing, run the tests of the modules you change locally; the full suites run
 in the pull request.
