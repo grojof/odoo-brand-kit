@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="document_type_sale_order" model="report.branding.document.type">
+        <field name="code">sale_order</field>
+        <field name="document_template">sale.report_saleorder_document</field>
+        <field name="record_variable">doc</field>
+        <field name="name">Quotations and sales orders</field>
+        <field name="sequence">30</field>
+        <field
+            name="report_ids"
+            eval="[Command.set([ref('sale.action_report_saleorder'), ref('sale.action_report_pro_forma_invoice')])]"
+        />
+        <field name="res_model">sale.order</field>
+        <field name="preview_template">sale.quote_document_layout_preview</field>
+    </record>
+</odoo>
