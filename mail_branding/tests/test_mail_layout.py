@@ -228,7 +228,7 @@ class TestMailLayout(TransactionCase):
         whole HTML) stays readable with every option on."""
         self.company.write(
             {
-                "branding_mail_header_band": True,
+                "branding_mail_header_style": "band",
                 "branding_mail_banner": self._png(),
                 "branding_mail_banner_url": "https://example.com/offer",
                 "branding_mail_footer": "<p>Registered in Nowhere</p>",
@@ -258,7 +258,7 @@ class TestMailLayout(TransactionCase):
     def test_header_band_light(self):
         self.company.write(
             {
-                "branding_mail_header_band": True,
+                "branding_mail_header_style": "band",
                 "email_primary_color": "#112233",
                 "branding_mail_logo_height": 64,
             }
@@ -268,10 +268,32 @@ class TestMailLayout(TransactionCase):
         self.assertIn("color: #ffffff;", body, "readable text on a dark band")
         self.assertIn("height: 64px;", body)
 
+    def test_header_logo_keeps_odoo_light_header(self):
+        """Logo: light emails keep Odoo's header, which has the logo (emails
+        with a button: see the email editor tests)."""
+        self.company.write(
+            {"branding_mail_header_style": "logo", "email_primary_color": "#112233"}
+        )
+        light = self._post("mail.mail_notification_light")
+        self.assertNotIn("bgcolor", light)
+        self.assertIn(f"/logo.png?company={self.company.id}", light)
+
+    def test_footer_logo(self):
+        """Logo in the footer: above the contact details, in both layouts."""
+        logo = f"/logo.png?company={self.company.id}"
+        layout = "mail.mail_notification_layout"
+        self.assertNotIn(logo, self._post(layout, email_notification_force_footer=True))
+        self.company.branding_mail_footer_logo = True
+        body = self._post(layout, email_notification_force_footer=True)
+        self.assertIn(logo, body)
+        self.assertLess(body.index(logo), body.index("info@example.com"))
+        light = self._post("mail.mail_notification_light")
+        self.assertEqual(light.count(logo), 2, "header and footer")
+
     def test_own_header_colour(self):
         self.company.write(
             {
-                "branding_mail_header_band": True,
+                "branding_mail_header_style": "band",
                 "email_primary_color": "#112233",
                 "branding_mail_header_color": "#AA0000",
             }
@@ -283,7 +305,10 @@ class TestMailLayout(TransactionCase):
 
     def test_invalid_header_colour_does_not_block_emails(self):
         self.company.write(
-            {"branding_mail_header_band": True, "email_primary_color": "not a colour"}
+            {
+                "branding_mail_header_style": "band",
+                "email_primary_color": "not a colour",
+            }
         )
         with self.assertLogs(
             "odoo.addons.mail_branding.models.mail_branding_mixin", "WARNING"

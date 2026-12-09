@@ -16,8 +16,9 @@ First public release for Odoo 18.0 Community. Modules are in **Beta**.
 - **`report_branding`** and the bridges `report_branding_account`, `_sale`, `_stock`,
   `_purchase` — A general document style and per-document styles with a live preview of
   sample documents, stationery and extra blocks, export and import.
-- **`mail_branding`** — Email layouts: header band, logo, banner, footer text, social
-  links and "Powered by", with a preview.
+- **`mail_branding`** — Email layouts: header (as in Odoo, logo on white or colour
+  band), logo also in the footer, banner, footer text, social links and "Powered by",
+  with a preview.
 - **`mail_chat_visibility`** — Hides the chat from users who cannot see the Discuss app.
 - **`report_branding_brand`**, **`mail_branding_brand`** — Documents and emails per
   brand with OCA `brand`.

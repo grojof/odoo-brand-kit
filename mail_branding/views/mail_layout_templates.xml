@@ -20,8 +20,11 @@
           layout's logo `<img>` inside `<tbody>`).
     -->
 
-    <!-- Header band of the notification layout (it has no logo of its own). -->
-    <template id="header_band" name="Brand Kit: email header band">
+    <!--
+        Header of the notification layout (it has no logo of its own): the logo
+        or the name, on the colour band or on white.
+    -->
+    <template id="email_header" name="Brand Kit: email header">
         <table
             role="presentation"
             border="0"
@@ -32,7 +35,9 @@
             t-attf-style="max-width: 900px; width: 100%; background-color: {{ branding['header_color'] }}; border-collapse: separate; margin-bottom: 8px;"
         >
             <tr>
-                <td style="padding: 12px 16px;">
+                <td
+                    t-attf-style="padding: {{ '12px 16px' if branding['header_style'] == 'band' else '12px 0px' }};"
+                >
                     <img
                         t-if="branding['has_logo']"
                         t-att-src="branding['logo_url']"
@@ -47,6 +52,18 @@
                 </td>
             </tr>
         </table>
+    </template>
+
+    <!-- Logo above the contact details of the footer (option). -->
+    <template id="footer_logo" name="Brand Kit: email footer logo">
+        <t t-if="branding and branding['footer_logo'] and branding['has_logo']">
+            <img
+                t-att-src="branding['logo_url']"
+                style="height: 32px; padding: 0px; margin: 0px 0px 6px 0px;"
+                t-att-alt="branding['name']"
+            />
+            <br />
+        </t>
     </template>
 
     <!-- Footer text, under the company details. -->
@@ -122,8 +139,8 @@
         <!-- Where Odoo shows its header: emails with a button to the record. -->
         <xpath expr="//t[@t-call='mail.notification_preview']" position="after">
             <t
-                t-if="branding and branding['header_band'] and show_header"
-                t-call="mail_branding.header_band"
+                t-if="branding and branding['header_style'] != 'odoo' and show_header"
+                t-call="mail_branding.email_header"
             />
             <div
                 t-if="branding and branding['banner_url'] and show_header"
@@ -132,6 +149,9 @@
                 <t t-set="branding_banner_width" t-value="900" />
                 <t t-call="mail_branding.banner" />
             </div>
+        </xpath>
+        <xpath expr="//b[@t-out='company.name']" position="before">
+            <t t-call="mail_branding.footer_logo" />
         </xpath>
         <xpath expr="//b[@t-out='company.name']/.." position="inside">
             <t t-call="mail_branding.footer_text" />
@@ -178,7 +198,10 @@
                 t-set="branding"
                 t-value="company and 'branding_mail_powered_by' in company and company._branding_mail_values(branding_lang, record)"
             />
-            <t t-set="branding_band" t-value="branding and branding['header_band']" />
+            <t
+                t-set="branding_band"
+                t-value="branding and branding['header_style'] == 'band'"
+            />
         </xpath>
         <!--
             Header band: the first row of the header (document name and logo),
@@ -240,6 +263,9 @@
             <attribute
                 name="t-att-style"
             >'padding: 0px; margin: 0px; height: %spx;' % (branding and branding['logo_height'] or 48)</attribute>
+        </xpath>
+        <xpath expr="//b[@t-out='company.name']" position="before">
+            <t t-call="mail_branding.footer_logo" />
         </xpath>
         <xpath expr="//b[@t-out='company.name']/.." position="inside">
             <t t-call="mail_branding.footer_text" />

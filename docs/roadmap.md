@@ -76,7 +76,7 @@ flowchart TB
 | `report_branding_sale`                         | Document type: quotations and sales orders                                                                                                                                                                                  | report, `sale`                    |
 | `report_branding_stock`                        | Document types: delivery slips, picking operations                                                                                                                                                                          | report, `stock`                   |
 | `report_branding_purchase`                     | Document types: purchase orders, requests for quotation                                                                                                                                                                     | report, `purchase`                |
-| `mail_branding`                                | Options of Odoo's email layouts (header band, logo height, footer text, "Powered by", email colours) with a preview of fictitious emails; links to Odoo's email templates                                                   | hub, `mail`, `auth_signup`        |
+| `mail_branding`                                | Options of Odoo's email layouts (header with logo or colour band, logo in the footer, logo height, footer text, "Powered by", email colours) with a preview of fictitious emails; links to Odoo's email templates           | hub, `mail`, `auth_signup`        |
 | `web_database_manager_branding`                | Server-wide, opt-in: branding of `/web/database/*` from `odoo.conf` keys, no gating ([ADR-0021](decisions/0021-database-manager-branding-only.md))                                                                          | `web` only                        |
 | `report_branding_brand`, `mail_branding_brand` | Per-brand documents and emails with OCA/brand ([ADR-0018](decisions/0018-styles-per-brand.md))                                                                                                                              | report or mail, OCA brand modules |
 | `mail_chat_visibility`                         | Hides the chat from users who cannot see the Discuss app ([ADR-0019](decisions/0019-menus-through-oca-visibility-restriction.md))                                                                                           | `mail`                            |
@@ -132,9 +132,9 @@ Not built, reused from the OCA instead and installed from the hub: menu visibili
   `base_branding` hub (Settings › Brand Kit); documents and emails no longer depend on
   the theme engine ([ADR-0016](decisions/0016-oca-placement-naming-and-hub.md)).
 - **Phase 5** — v1 done: `mail_branding` adds options to Odoo's two email layouts and
-  every variant built on them (header band, logo height, footer text, "Powered by",
-  Odoo's email colours with the theme colours button), edited in Settings > Brand Kit >
-  Emails with a preview of fictitious emails
+  every variant built on them (header with logo or colour band, logo height, footer
+  text, "Powered by", Odoo's email colours with the theme colours button), edited in
+  Settings > Brand Kit > Emails with a preview of fictitious emails
   ([ADR-0014](decisions/0014-email-branding-in-layout-inheritance.md)). Next (1.1):
   banner image, social links, footer in every external email. Portal branding moved to
   phase 6.

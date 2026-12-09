@@ -84,10 +84,17 @@
                             <group string="Look">
                                 <field name="email_primary_color" invisible="1" />
                                 <field
-                                    name="branding_mail_header_color"
-                                    string="Header colour"
-                                    widget="branding_color"
+                                    name="branding_mail_header_style"
+                                    string="Header"
+                                    widget="radio"
                                 />
+                                <field
+                                    name="branding_mail_header_color"
+                                    string="Band colour"
+                                    widget="branding_color"
+                                    invisible="branding_mail_header_style != 'band'"
+                                />
+
                                 <label
                                     for="email_secondary_color"
                                     string="Button colour"
@@ -104,17 +111,11 @@
                                     />
                                 </div>
                                 <div class="text-muted small" colspan="2">
-                                    Header colour: of the header band (empty: Odoo's
-                                    email header colour). Button colour: Odoo's email
-                                    button colour (General Settings), which Odoo sets
-                                    again when the colours of documents change.
+                                    Band colour: empty for Odoo's email header colour.
+                                    Button colour: Odoo's email button colour (General
+                                    Settings), which Odoo sets again when the colours
+                                    of documents change.
                                 </div>
-                                <field
-                                    name="branding_mail_header_band"
-                                    string="Header band"
-                                    widget="boolean_toggle"
-                                    options="{'autosave': False}"
-                                />
                                 <field
                                     name="logo"
                                     string="Logo"
@@ -167,6 +168,12 @@
                                     images are not allowed. The preview shows the
                                     change when you click outside the text.
                                 </div>
+                                <field
+                                    name="branding_mail_footer_logo"
+                                    string="Logo"
+                                    widget="boolean_toggle"
+                                    options="{'autosave': False}"
+                                />
                                 <field
                                     name="branding_mail_social_links"
                                     string="Social links"

@@ -9,7 +9,8 @@ from odoo.addons.mail_branding.models.mail_editor import SAMPLES
 PREVIEW_FIELDS = (
     "branding_mail_own_style",
     "branding_mail_header_color",
-    "branding_mail_header_band",
+    "branding_mail_header_style",
+    "branding_mail_footer_logo",
     "branding_mail_logo_height",
     "branding_mail_footer",
     "branding_mail_banner",

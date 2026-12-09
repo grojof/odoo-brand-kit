@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:42+0000\n"
-"PO-Revision-Date: 2026-12-09 19:42+0000\n"
+"POT-Creation-Date: 2026-12-09 19:51+0000\n"
+"PO-Revision-Date: 2026-12-09 19:51+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -131,6 +131,14 @@ msgid ""
 msgstr ""
 
 #. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_footer_logo
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_footer_logo
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_footer_logo
+msgid ""
+"A small logo above the contact details, in the emails that show the footer."
+msgstr ""
+
+#. module: mail_branding
 #: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_footer
 #: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_footer
 #: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_footer
@@ -148,6 +156,27 @@ msgstr ""
 #. module: mail_branding
 #: model:ir.model.fields.selection,name:mail_branding.selection__res_company__branding_mail_footer_scope__odoo
 msgid "As Odoo: quotations, orders and invoices sent by email"
+msgstr ""
+
+#. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__mail_branding_mixin__branding_mail_header_style__odoo
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_brand__branding_mail_header_style__odoo
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_company__branding_mail_header_style__odoo
+msgid "As in Odoo"
+msgstr ""
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Band colour"
+msgstr ""
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"Band colour: empty for Odoo's email header colour.\n"
+"                                    Button colour: Odoo's email button colour (General\n"
+"                                    Settings), which Odoo sets again when the colours\n"
+"                                    of documents change."
 msgstr ""
 
 #. module: mail_branding
@@ -189,6 +218,13 @@ msgstr ""
 #. module: mail_branding
 #: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
 msgid "Button colour"
+msgstr ""
+
+#. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__mail_branding_mixin__branding_mail_header_style__band
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_brand__branding_mail_header_style__band
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_company__branding_mail_header_style__band
+msgid "Colour band with logo"
 msgstr ""
 
 #. module: mail_branding
@@ -294,10 +330,10 @@ msgid "Email footer text"
 msgstr ""
 
 #. module: mail_branding
-#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_header_band
-#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_header_band
-#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_header_band
-msgid "Email header band"
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_header_style
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_header_style
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_header_style
+msgid "Email header"
 msgstr ""
 
 #. module: mail_branding
@@ -377,21 +413,7 @@ msgstr ""
 
 #. module: mail_branding
 #: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
-msgid "Header band"
-msgstr ""
-
-#. module: mail_branding
-#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
-msgid "Header colour"
-msgstr ""
-
-#. module: mail_branding
-#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
-msgid ""
-"Header colour: of the header band (empty: Odoo's\n"
-"                                    email header colour). Button colour: Odoo's email\n"
-"                                    button colour (General Settings), which Odoo sets\n"
-"                                    again when the colours of documents change."
+msgid "Header"
 msgstr ""
 
 #. module: mail_branding
@@ -495,6 +517,9 @@ msgid ""
 msgstr ""
 
 #. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__mail_branding_mixin__branding_mail_header_style__logo
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_brand__branding_mail_header_style__logo
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_company__branding_mail_header_style__logo
 #: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
 msgid "Logo"
 msgstr ""
@@ -502,6 +527,13 @@ msgstr ""
 #. module: mail_branding
 #: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
 msgid "Logo height (px)"
+msgstr ""
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_footer_logo
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_footer_logo
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_footer_logo
+msgid "Logo in the email footer"
 msgstr ""
 
 #. module: mail_branding
@@ -541,17 +573,6 @@ msgid ""
 "                                    Many email clients show images only when the\n"
 "                                    reader allows it: keep the information of the\n"
 "                                    email in its text."
-msgstr ""
-
-#. module: mail_branding
-#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_header_band
-#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_header_band
-#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_header_band
-msgid ""
-"Paint the top of emails with the email header colour and the logo: in emails"
-" with a button to the document (quotations, invoices, notifications of "
-"records) and in light emails (invitations, confirmations…). Off: Odoo's "
-"header."
 msgstr ""
 
 #. module: mail_branding
@@ -699,6 +720,18 @@ msgstr ""
 #. module: mail_branding
 #: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__social_tiktok
 msgid "TikTok Account"
+msgstr ""
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_header_style
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_header_style
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_header_style
+msgid ""
+"Top of the emails with a button to the document (quotations, invoices, "
+"notifications of records) and of light emails (invitations, confirmations…)."
+" As in Odoo: only light emails show the logo. Logo: also the emails with a "
+"button show the logo (or the name) on white. Colour band: the logo on the "
+"header colour in every email."
 msgstr ""
 
 #. module: mail_branding

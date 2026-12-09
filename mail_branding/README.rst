@@ -25,13 +25,15 @@ Brand Kit: Emails
 Branded emails for every company, edited with a live preview of
 fictitious emails (*Settings > Brand Kit > Emails*):
 
-- **Header band**: the top of emails painted with a header colour, with
-  the logo, in emails with a button to the document (quotations,
-  invoices, notifications of records) and in light emails (invitations,
-  confirmations…).
+- **Header**: as in Odoo (only light emails show the logo), the **logo**
+  on white also in emails with a button to the document (quotations,
+  invoices, notifications of records), or a **colour band** with the
+  logo in every email.
+- **Logo**: the company logo (also used in documents), shown in the
+  header and, optionally, in the footer.
 - **Banner** under the header (PNG or JPEG, optional link), served to
   mail clients from a public address.
-- **Logo height** of light emails and of the header band.
+- **Logo height** in the header.
 - **Footer**: a text (e.g. a legal notice, translatable), links to the
   company's social media accounts, "Powered by Odoo" shown or hidden
   (also in password reset and new login emails), and optionally the

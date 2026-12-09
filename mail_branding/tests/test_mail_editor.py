@@ -56,7 +56,7 @@ class TestMailEditor(TransactionCase):
                 {
                     "company_id": self.company.id,
                     "sample": sample,
-                    "branding_mail_header_band": True,
+                    "branding_mail_header_style": "band",
                     "email_primary_color": "#112233",
                     "branding_mail_footer": "<p>Unsaved notice</p>",
                     "branding_mail_powered_by": False,
@@ -73,7 +73,7 @@ class TestMailEditor(TransactionCase):
             if sample == "document":
                 self.assertIn("Alex Smith", preview)
         self.assertEqual(self._rows_written(), before, "the preview wrote rows")
-        self.assertFalse(self.company.branding_mail_header_band)
+        self.assertEqual(self.company.branding_mail_header_style, "odoo")
         self.assertNotEqual(self.company.email_primary_color, "#112233")
 
     def test_preview_of_an_unsaved_banner(self):
@@ -96,7 +96,7 @@ class TestMailEditor(TransactionCase):
             values = {
                 "company_id": self.company.id,
                 "sample": sample,
-                "branding_mail_header_band": True,
+                "branding_mail_header_style": "band",
             }
             saved = self.Editor.new(values)
             self.assertIn(route, saved.preview, sample)
@@ -111,6 +111,24 @@ class TestMailEditor(TransactionCase):
         self.assertIn('create="0"', arch)
         self.assertIn('delete="0"', arch)
 
+    def test_header_logo_on_white_in_notification_layout(self):
+        self.company.logo = _png()
+        editor = self.Editor.new(
+            {
+                "company_id": self.company.id,
+                "sample": "document",
+                "branding_mail_header_style": "logo",
+                "email_primary_color": "#112233",
+            }
+        )
+        preview = editor.preview
+        self.assertIn('bgcolor="#ffffff"', preview)
+        self.assertIn(f"/logo.png?company={self.company.id}", preview)
+        self.assertIn("padding: 12px 0px;", preview, "aligned with the text")
+        self.assertNotIn('bgcolor="#112233"', preview)
+        odoo = self.Editor.new({"company_id": self.company.id, "sample": "document"})
+        self.assertNotIn(f"/logo.png?company={self.company.id}", odoo.preview)
+
     def test_header_band_in_notification_layout(self):
         if not self.company.uses_default_logo:
             self.company.logo = False
@@ -118,7 +136,7 @@ class TestMailEditor(TransactionCase):
             {
                 "company_id": self.company.id,
                 "sample": "document",
-                "branding_mail_header_band": True,
+                "branding_mail_header_style": "band",
                 "email_primary_color": "#f0f0f0",
             }
         )

@@ -41,12 +41,26 @@ class MailBrandingMixin(models.AbstractModel):
         help="Colour of the header band. Empty: Odoo's email header colour "
         "(General Settings).",
     )
-    branding_mail_header_band = fields.Boolean(
-        "Email header band",
-        help="Paint the top of emails with the email header colour and the "
-        "logo: in emails with a button to the document (quotations, invoices, "
-        "notifications of records) and in light emails (invitations, "
-        "confirmations…). Off: Odoo's header.",
+    branding_mail_header_style = fields.Selection(
+        [
+            ("odoo", "As in Odoo"),
+            ("logo", "Logo"),
+            ("band", "Colour band with logo"),
+        ],
+        "Email header",
+        default="odoo",
+        required=True,
+        help="Top of the emails with a button to the document (quotations, "
+        "invoices, notifications of records) and of light emails "
+        "(invitations, confirmations…). As in Odoo: only light emails show the "
+        "logo. Logo: also the emails with a button show the logo (or the "
+        "name) on white. Colour band: the logo on the header colour in every "
+        "email.",
+    )
+    branding_mail_footer_logo = fields.Boolean(
+        "Logo in the email footer",
+        help="A small logo above the contact details, in the emails that show "
+        "the footer.",
     )
     branding_mail_logo_height = fields.Integer(
         "Email logo height",
@@ -172,13 +186,17 @@ class MailBrandingMixin(models.AbstractModel):
                 self.display_name,
             )
             header_color = "#000000"
+        style = self.branding_mail_header_style or "odoo"
+        # The header background: the colour band, or white behind the logo.
+        header_background = header_color if style == "band" else "#ffffff"
         footer = self.branding_mail_footer
         return {
             **self._branding_mail_identity(),
-            "header_band": self.branding_mail_header_band,
-            "header_color": header_color,
-            "header_text_color": best_text_color(header_color),
+            "header_style": style,
+            "header_color": header_background,
+            "header_text_color": best_text_color(header_background),
             "logo_height": self.branding_mail_logo_height or DEFAULT_LOGO_HEIGHT,
+            "footer_logo": self.branding_mail_footer_logo,
             "footer": False if is_html_empty(footer) else footer,
             "banner_url": self._branding_mail_banner_src(),
             "banner_link": _web_url(self.branding_mail_banner_url),

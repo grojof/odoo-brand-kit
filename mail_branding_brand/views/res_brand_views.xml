@@ -60,15 +60,15 @@
                                 invisible="not branding_mail_own_style"
                             >
                                 <field
-                                    name="branding_mail_header_color"
-                                    string="Header colour"
-                                    widget="branding_color"
+                                    name="branding_mail_header_style"
+                                    string="Header"
+                                    widget="radio"
                                 />
                                 <field
-                                    name="branding_mail_header_band"
-                                    string="Header band"
-                                    widget="boolean_toggle"
-                                    options="{'autosave': False}"
+                                    name="branding_mail_header_color"
+                                    string="Band colour"
+                                    widget="branding_color"
+                                    invisible="branding_mail_header_style != 'band'"
                                 />
                                 <field
                                     name="branding_mail_logo_height"
@@ -98,6 +98,12 @@
                                     class="oe-bordered-editor"
                                     options="{'disableImage': true, 'disableFile': true}"
                                     placeholder="e.g. a legal notice"
+                                />
+                                <field
+                                    name="branding_mail_footer_logo"
+                                    string="Logo"
+                                    widget="boolean_toggle"
+                                    options="{'autosave': False}"
                                 />
                             </group>
                         </div>
