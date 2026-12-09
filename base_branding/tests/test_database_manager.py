@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from lxml import etree
 
+from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, new_test_user, tagged
 from odoo.tools import config
 
@@ -85,6 +86,31 @@ class TestDatabaseManagerStatus(TransactionCase):
                 self.assertFalse(settings._branding_dbm_default_password())
         self.assertEqual(verify.call_count, 1)
 
+    def test_real_master_password_check(self):
+        """Odoo's own check (PBKDF2): once per stored value, even when it
+        replaces a plain "admin" by its hash in memory."""
+        with (
+            patch.dict(config.options, {"admin_passwd": "admin"}),
+            patch.object(
+                config, "verify_admin_password", wraps=config.verify_admin_password
+            ) as verify,
+        ):
+            self.assertTrue(database_manager.default_master_password())
+            self.assertTrue(database_manager.default_master_password())
+            self.assertEqual(verify.call_count, 1)
+        with patch.dict(config.options, {"admin_passwd": "a strong secret"}):
+            self.assertFalse(database_manager.default_master_password())
+
+    def test_unusual_master_password_value(self):
+        """``admin_passwd = True`` is read as a boolean: Settings still opens."""
+        with patch.dict(config.options, {"admin_passwd": True}):
+            self.assertFalse(database_manager.default_master_password())
+
+    def test_settings_values_need_settings_access(self):
+        user = new_test_user(self.env, login="bk_dbm2", groups="base.group_user")
+        with self.assertRaises(AccessError):
+            self.env["res.config.settings"].with_user(user).onchange({}, [], SPEC)
+
     def test_module_state(self):
         module = database_manager.MODULE
         with patch.object(database_manager, "get_module_path", return_value=False):
@@ -116,16 +142,30 @@ class TestDatabaseManagerStatus(TransactionCase):
                 (True, "enabled"),
                 ("yes", "enabled"),
                 ("0", "disabled"),
+                (False, "disabled"),
+                (None, "disabled"),
             ):
                 with patch.dict(config.options, {database_manager.ENABLED_KEY: value}):
                     self.assertEqual(database_manager.module_state(), state, value)
 
     def test_snippet(self):
-        snippet = database_manager.snippet(
-            {"name": "Acme\nERP", "primary_color": "#1d6fb8"}
-        )
+        with patch.object(
+            database_manager,
+            "server_wide_modules",
+            return_value=["base", "web", "queue_job"],
+        ):
+            snippet = database_manager.snippet(
+                {"name": "Acme\nERP", "primary_color": "#1d6fb8"}
+            )
+        # The operator's server-wide modules are kept; no section header (a
+        # second [options] stops Odoo).
         self.assertIn(
-            "server_wide_modules = base,web,web_database_manager_branding", snippet
+            "server_wide_modules = base,web,queue_job,web_database_manager_branding",
+            snippet,
+        )
+        self.assertNotIn("[options]\n", snippet)
+        self.assertFalse(
+            [line for line in snippet.splitlines() if line.startswith("[")]
         )
         self.assertIn("web_database_manager_branding_enabled = True", snippet)
         self.assertIn("web_database_manager_branding_name = Acme ERP", snippet)

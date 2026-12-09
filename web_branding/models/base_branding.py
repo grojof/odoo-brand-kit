@@ -17,8 +17,9 @@ class BaseBranding(models.AbstractModel):
 
     @api.model
     def _database_manager_values(self):
-        """The published application name and primary colour (what users see,
-        not the theme being edited)."""
+        """The published application name and colour (what users see, not the
+        theme being edited). The colour is the primary one, else the brand one:
+        on the database manager it colours primary buttons and links."""
         identity = self.env["web.branding.identity"].sudo()
         revision = identity._get_live_revision()
         snapshot = json.loads(revision.snapshot or "{}") if revision else {}

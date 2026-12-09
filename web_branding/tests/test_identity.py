@@ -196,6 +196,12 @@ class TestIdentity(HttpCase):
         # Editing the theme does not change what is published.
         self.theme.app_name = "Draft name"
         self.assertEqual(Branding._database_manager_values()["name"], "Acme ERP")
+        # Primary first: it colours primary buttons and links of the manager.
+        self.theme.primary_light = "#1d6fb8"
+        self.theme.action_apply()
+        self.assertEqual(
+            Branding._database_manager_values()["primary_color"], "#1d6fb8"
+        )
 
     def test_offline_page(self):
         """The offline page shows the application's icon and name."""

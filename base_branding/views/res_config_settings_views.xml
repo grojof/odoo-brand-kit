@@ -335,13 +335,19 @@
                                 class="mt-2"
                                 invisible="branding_dbm_module_state == 'missing'"
                             >
-                                Lines for odoo.conf, with the name and colour of the
-                                applied theme (restart the server afterwards):
+                                Lines for the [options] section of odoo.conf, with the
+                                name and colour of the applied theme (restart the
+                                server afterwards):
                                 <field
                                 name="branding_dbm_snippet"
                                 readonly="1"
-                                widget="CopyClipboardText"
                                 class="d-block mt-1 o_base_branding_snippet"
+                            />
+                                <field
+                                name="branding_dbm_snippet"
+                                widget="CopyClipboardButton"
+                                string="Copy"
+                                class="mt-1"
                             />
                             </div>
                         </setting>

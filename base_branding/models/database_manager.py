@@ -46,9 +46,16 @@ def default_master_password():
     """Whether the master password is still Odoo's default (``admin``), as the
     database manager itself warns publicly while it is enabled."""
     stored = config.get("admin_passwd")
-    if stored not in _insecure_cache:
-        _insecure_cache[stored] = bool(config.verify_admin_password("admin"))
-    return _insecure_cache[stored]
+    if stored in _insecure_cache:
+        return _insecure_cache[stored]
+    try:
+        insecure = bool(config.verify_admin_password("admin"))
+    except Exception:  # e.g. admin_passwd = True, read as a boolean
+        insecure = False
+    # The check may replace a plain "admin" by its hash in memory: remember
+    # both values.
+    _insecure_cache[stored] = _insecure_cache[config.get("admin_passwd")] = insecure
+    return insecure
 
 
 def server_wide_modules():
@@ -71,12 +78,18 @@ def module_state():
 
 
 def snippet(values):
-    """Lines for ``odoo.conf`` from the applied theme's ``values`` (name,
-    primary colour); no inline comments (Odoo would read them as values)."""
+    """Lines for the ``[options]`` section of ``odoo.conf`` from the applied
+    theme's ``values`` (name, primary colour). No section header (a second
+    ``[options]`` stops Odoo), the current server-wide modules kept, comments
+    on their own lines (Odoo would read an inline comment as part of the
+    value)."""
+    modules = server_wide_modules() or ["base", "web"]
+    if MODULE not in modules:
+        modules.append(MODULE)
     lines = [
-        "[options]",
-        "; add web_database_manager_branding to any server_wide_modules you have",
-        f"server_wide_modules = base,web,{MODULE}",
+        "; In the [options] section. Edit server_wide_modules if it is there",
+        "; already: a key written twice stops Odoo from starting.",
+        f"server_wide_modules = {','.join(modules)}",
         f"{ENABLED_KEY} = True",
     ]
     name = " ".join(str(values.get("name") or "").split())

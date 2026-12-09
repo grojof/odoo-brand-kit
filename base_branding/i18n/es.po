@@ -454,11 +454,6 @@ msgid "A strong admin_passwd (master password)."
 msgstr "Una admin_passwd (contraseña maestra) robusta."
 
 #. module: base_branding
-#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__available
-msgid "Available, not loaded server-wide"
-msgstr "Disponible, no cargado en todo el servidor"
-
-#. module: base_branding
 #: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
 msgid ""
 "Behind a reverse proxy (proxy_mode):\n"
@@ -546,20 +541,6 @@ msgstr ""
 "del servidor."
 
 #. module: base_branding
-#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
-msgid ""
-"Lines for odoo.conf, with the name and colour of the\n"
-"                                applied theme (restart the server afterwards):"
-msgstr ""
-"Líneas para odoo.conf, con el nombre y el color del tema aplicado (reinicie "
-"el servidor después):"
-
-#. module: base_branding
-#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__not_loaded
-msgid "Listed server-wide but not loaded"
-msgstr "En todo el servidor pero sin cargar"
-
-#. module: base_branding
 #: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__enabled
 msgid "Loaded and enabled"
 msgstr "Cargado y activado"
@@ -592,11 +573,6 @@ msgid ""
 msgstr ""
 "Los ajustes del propio Odoo protegen el gestor de bases de datos; el módulo "
 "de marca nunca los sustituye."
-
-#. module: base_branding
-#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_restriction__name
-msgid "One database name"
-msgstr "Un nombre de base de datos"
 
 #. module: base_branding
 #: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
@@ -667,3 +643,33 @@ msgid ""
 "                                    including its API."
 msgstr ""
 "list_db = False: sin lista de bases de datos ni gestor, incluida su API."
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__available
+msgid "Available, not in server_wide_modules"
+msgstr "Disponible, no está en server_wide_modules"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Copy"
+msgstr "Copiar"
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_restriction__name
+msgid "Database names (db_name)"
+msgstr "Nombres de bases de datos (db_name)"
+
+#. module: base_branding
+#: model:ir.model.fields.selection,name:base_branding.selection__res_config_settings__branding_dbm_module_state__not_loaded
+msgid "In server_wide_modules but not loaded"
+msgstr "En server_wide_modules pero sin cargar"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Lines for the [options] section of odoo.conf, with the\n"
+"                                name and colour of the applied theme (restart the\n"
+"                                server afterwards):"
+msgstr ""
+"Líneas para la sección [options] de odoo.conf, con el nombre y el color del "
+"tema aplicado (reinicie el servidor después):"

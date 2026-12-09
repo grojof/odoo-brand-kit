@@ -72,7 +72,7 @@ class ResConfigSettings(models.TransientModel):
     branding_dbm_restriction = fields.Selection(
         [
             ("filter", "A database filter"),
-            ("name", "One database name"),
+            ("name", "Database names (db_name)"),
             ("none", "Not restricted"),
         ],
         default=lambda self: database_manager.restriction(),
@@ -86,8 +86,8 @@ class ResConfigSettings(models.TransientModel):
     branding_dbm_module_state = fields.Selection(
         [
             ("missing", "Not in the addons path"),
-            ("available", "Available, not loaded server-wide"),
-            ("not_loaded", "Listed server-wide but not loaded"),
+            ("available", "Available, not in server_wide_modules"),
+            ("not_loaded", "In server_wide_modules but not loaded"),
             ("disabled", "Loaded, branding disabled"),
             ("enabled", "Loaded and enabled"),
         ],

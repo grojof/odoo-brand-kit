@@ -19,12 +19,12 @@ configuration of the server process answering, read-only.
 
 ## 1. Protect it (Odoo's own settings)
 
-| Setting                                 | Effect                                                                                                                                                                      |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `list_db = False`                       | No database list and no manager, including the database API over `/jsonrpc` and `/xmlrpc`. The recommended production setting.                                              |
-| `dbfilter = ^%d$` (or `db_name = mydb`) | Each address serves its own database only; visitors never see the selector.                                                                                                 |
-| `admin_passwd = <strong secret>`        | The master password. While it is Odoo's default (`admin`), the manager page itself says it is not protected. Odoo stores it hashed after the first change from the manager. |
-| `proxy_mode = True`                     | Behind a reverse proxy, Odoo trusts its forwarded headers. Block `/web/database/` at the proxy too.                                                                         |
+| Setting                                 | Effect                                                                                                                                                                                                                                                                                    |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list_db = False`                       | No database list and no manager, including the database API over `/jsonrpc` and `/xmlrpc`. The recommended production setting.                                                                                                                                                            |
+| `dbfilter = ^%d$` (or `db_name = mydb`) | Each address is sent straight to its own database. The selector and manager stay reachable by address, and the filter does not limit what the manager can act on: use `list_db = False`. With several databases behind one proxy, OCA `dbfilter_from_header` sets the filter per request. |
+| `admin_passwd = <strong secret>`        | The master password. While it is Odoo's default (`admin`), the manager page itself says it is not protected. Odoo stores it hashed after the first change from the manager.                                                                                                               |
+| `proxy_mode = True`                     | Behind a reverse proxy, Odoo trusts its forwarded headers. Block `/web/database/` at the proxy too.                                                                                                                                                                                       |
 
 Notes:
 
@@ -43,11 +43,12 @@ and support address. Database names, error messages, forms and the sentence abou
 sent to Odoo online services (true for databases created there) stay Odoo's.
 
 1. Put the module on the addons path (it depends on `web` only).
-2. Load it server-wide and enable it in `odoo.conf` (Settings › Brand Kit › Database
-   manager offers these lines with the name and colour of the applied theme):
+2. Load it server-wide and enable it in the `[options]` section of `odoo.conf` (Settings
+   › Brand Kit › Database manager offers these lines with the name and colour of the
+   applied theme). If `server_wide_modules` is already there, add the module to that
+   line: a key written twice, or a second `[options]` section, stops Odoo from starting.
 
    ```ini
-   [options]
    server_wide_modules = base,web,web_database_manager_branding
    web_database_manager_branding_enabled = True
    web_database_manager_branding_name = Acme ERP
@@ -58,7 +59,8 @@ sent to Odoo online services (true for databases created there) stay Odoo's.
 3. Restart the server.
 
 All keys and limits are in the module's README. Keep each value on its own line, without
-a comment after it (Odoo would read the comment as part of the value).
+a comment after it (Odoo would read the comment as part of the value). Changing the
+master password from the manager rewrites `odoo.conf`: the keys stay, comments are lost.
 
 Loaded server-wide, the module affects every database of the server. It cannot be
 uninstalled from Odoo: remove it from `server_wide_modules` and restart. It stores
