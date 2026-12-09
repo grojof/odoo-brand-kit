@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Extra blocks of the document style, at fixed positions. -->
+    <template
+        id="delivery_slip_blocks"
+        inherit_id="stock.report_delivery_document"
+        name="Brand Kit: delivery slip blocks"
+    >
+        <xpath expr="//div[@name='div_sched_date']/.." position="after">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'top'" />
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'bottom'" />
+            </t>
+        </xpath>
+    </template>
+
+    <template
+        id="picking_operations_blocks"
+        inherit_id="stock.report_picking"
+        name="Brand Kit: picking operations blocks"
+    >
+        <xpath expr="//div[@name='div_sched_date']/.." position="after">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'top'" />
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'bottom'" />
+            </t>
+        </xpath>
+    </template>
+</odoo>

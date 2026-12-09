@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="document_type_style_view_form" model="ir.ui.view">
+        <field name="name">report.branding.document.style.form.stock</field>
+        <field name="model">report.branding.document.style</field>
+        <field name="inherit_id" ref="report_branding.document_type_style_view_form" />
+        <field name="arch" type="xml">
+            <group name="content" position="after">
+                <field name="type_code" invisible="1" />
+                <field name="delivery_expiry_available" invisible="1" />
+                <group
+                    string="Delivery slip options (Odoo settings of Inventory)"
+                    name="delivery_options"
+                    invisible="type_code != 'delivery_slip'"
+                >
+                    <div class="text-muted small" colspan="2">
+                        These settings apply to every company and also change the
+                        Inventory screens, so they are changed in the Inventory
+                        settings.
+                    </div>
+                    <field name="delivery_lots" widget="boolean_toggle" readonly="1" />
+                    <field
+                        name="delivery_expiry"
+                        widget="boolean_toggle"
+                        readonly="1"
+                        invisible="not delivery_expiry_available"
+                    />
+                    <field
+                        name="delivery_signature"
+                        widget="boolean_toggle"
+                        readonly="1"
+                    />
+                    <button
+                        name="action_open_inventory_settings"
+                        type="object"
+                        string="Inventory settings"
+                        icon="fa-cog"
+                        class="btn-link ps-0"
+                        colspan="2"
+                    />
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="document_type_delivery_slip" model="report.branding.document.type">
+        <field name="code">delivery_slip</field>
+        <field name="document_template">stock.report_delivery_document</field>
+        <field name="record_variable">o</field>
+        <field name="name">Delivery slips</field>
+        <field name="sequence">40</field>
+        <field
+            name="report_ids"
+            eval="[Command.set([ref('stock.action_report_delivery')])]"
+        />
+        <field name="res_model">stock.picking</field>
+        <field
+            name="preview_template"
+        >report_branding_stock.preview_delivery_slip</field>
+    </record>
+
+    <record id="document_type_picking" model="report.branding.document.type">
+        <field name="code">picking_operations</field>
+        <field name="document_template">stock.report_picking</field>
+        <field name="record_variable">o</field>
+        <field name="name">Picking operations</field>
+        <field name="sequence">50</field>
+        <field
+            name="report_ids"
+            eval="[Command.set([ref('stock.action_report_picking')])]"
+        />
+        <field name="res_model">stock.picking</field>
+        <field
+            name="preview_template"
+        >report_branding_stock.preview_picking_operations</field>
+    </record>
+</odoo>

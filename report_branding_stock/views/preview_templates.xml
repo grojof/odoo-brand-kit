@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        The delivery slip and picking operations templates include their own
+        HTML container: preview copies call Odoo's preview container instead.
+        Extensions of the originals apply to the copies too.
+    -->
+    <template
+        id="delivery_document_preview"
+        inherit_id="stock.report_delivery_document"
+        primary="True"
+    >
+        <xpath expr="//t[@t-call='web.html_container']" position="attributes">
+            <attribute name="t-call">web.html_preview_container</attribute>
+        </xpath>
+    </template>
+
+    <!-- As stock.report_deliveryslip, for one record. -->
+    <template id="preview_delivery_slip">
+        <t
+            t-call="report_branding_stock.delivery_document_preview"
+            t-lang="o._get_report_lang()"
+        />
+    </template>
+
+    <template
+        id="preview_picking_operations"
+        inherit_id="stock.report_picking"
+        primary="True"
+    >
+        <xpath expr="//t[@t-call='web.html_container']" position="attributes">
+            <attribute name="t-call">web.html_preview_container</attribute>
+        </xpath>
+    </template>
+</odoo>
