@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Global rules add up: brands' styles of the allowed companies. -->
+    <record id="document_style_brand_rule" model="ir.rule">
+        <field name="name">Document styles: brands of allowed companies</field>
+        <field
+            name="model_id"
+            ref="report_branding.model_report_branding_document_style"
+        />
+        <field
+            name="domain_force"
+        >['|', ('brand_id', '=', False), '|', ('brand_id.company_id', '=', False), ('brand_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="document_block_brand_rule" model="ir.rule">
+        <field name="name">Document blocks: brands of allowed companies</field>
+        <field
+            name="model_id"
+            ref="report_branding.model_report_branding_document_block"
+        />
+        <field
+            name="domain_force"
+        >['|', ('style_id.brand_id', '=', False), '|', ('style_id.brand_id.company_id', '=', False), ('style_id.brand_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_brand_form_view" model="ir.ui.view">
+        <field name="name">res.brand.form.report_branding_brand</field>
+        <field name="model">res.brand</field>
+        <field name="inherit_id" ref="brand.res_brand_form_view" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    name="action_open_branding_report"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-file-text-o"
+                    string="Documents"
+                    help="Style of this brand's documents (Brand Kit)"
+                />
+            </div>
+        </field>
+    </record>
+
+    <!--
+        Document style editor of a brand: the brand record itself, laid out as
+        the company editor (options on the left, live preview on the right).
+    -->
+    <record id="res_brand_view_form_report" model="ir.ui.view">
+        <field name="name">res.brand.form.branding_report_editor</field>
+        <field name="model">res.brand</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form class="o_report_branding_document_form">
+                <sheet>
+                    <div class="row g-4">
+                        <div class="col-xl-4">
+                            <div class="oe_title">
+                                <h1>
+                                    <field name="name" readonly="1" />
+                                </h1>
+                            </div>
+                            <div class="alert alert-info small" role="status">
+                                <p class="mb-1">
+                                    <strong
+                                >The design of this brand's documents</strong>:
+                                    invoices, quotations, delivery slips and contracts
+                                    that have this brand. Documents without a brand keep
+                                    the style of their company.
+                                </p>
+                                <p class="mb-0">
+                                    The brand has its own design only with a layout of
+                                    its own: choose it below. Without one, its documents
+                                    look as the company's.
+                                </p>
+                            </div>
+                            <group string="Look">
+                                <field
+                                    name="external_report_layout_id"
+                                    string="Layout"
+                                    domain="[('type', '=', 'qweb'), ('key', 'like', 'external_layout_')]"
+                                    options="{'no_create': True, 'no_open': True}"
+                                />
+                                <field
+                                    name="font"
+                                    invisible="not external_report_layout_id"
+                                />
+                                <field
+                                    name="branding_report_font_size"
+                                    placeholder="Layout default"
+                                    invisible="not external_report_layout_id"
+                                />
+                                <field
+                                    name="logo"
+                                    widget="image"
+                                    options="{'size': [0, 50]}"
+                                    invisible="not external_report_layout_id"
+                                />
+                                <field
+                                    name="branding_report_logo_height"
+                                    string="Logo height (px)"
+                                    invisible="not external_report_layout_id"
+                                />
+                                <label
+                                    for="primary_color"
+                                    string="Colours"
+                                    invisible="not external_report_layout_id"
+                                />
+                                <div
+                                    class="d-flex align-items-center gap-2"
+                                    invisible="not external_report_layout_id"
+                                >
+                                    <field name="primary_color" widget="color" />
+                                    <field name="secondary_color" widget="color" />
+                                </div>
+                                <field
+                                    name="branding_report_heading_color"
+                                    widget="branding_color"
+                                    invisible="not external_report_layout_id"
+                                />
+                                <field
+                                    name="branding_report_table_header_color"
+                                    widget="branding_color"
+                                    invisible="not external_report_layout_id"
+                                />
+                            </group>
+                            <group
+                                string="Content"
+                                invisible="not external_report_layout_id"
+                            >
+                                <field
+                                    name="branding_report_show_company_details"
+                                    widget="boolean_toggle"
+                                    options="{'autosave': False}"
+                                />
+                                <field
+                                    name="company_details"
+                                    string="Address"
+                                    invisible="not branding_report_show_company_details"
+                                />
+                                <field
+                                    name="branding_report_show_tagline"
+                                    widget="boolean_toggle"
+                                    options="{'autosave': False}"
+                                />
+                                <field
+                                    name="report_header"
+                                    string="Tagline"
+                                    invisible="not branding_report_show_tagline"
+                                />
+                                <field name="report_footer" string="Footer" />
+                                <field
+                                    name="branding_report_show_page_numbers"
+                                    widget="boolean_toggle"
+                                    options="{'autosave': False}"
+                                />
+                                <field
+                                    name="branding_report_header_image"
+                                    widget="image"
+                                    options="{'size': [0, 50]}"
+                                />
+                                <field
+                                    name="branding_report_header_image_height"
+                                    string="Header image height (px)"
+                                    invisible="not branding_report_header_image"
+                                />
+                            </group>
+                            <group
+                                string="Page"
+                                invisible="not external_report_layout_id"
+                            >
+                                <field
+                                    name="branding_report_margin_top"
+                                    string="Top margin (mm)"
+                                />
+                                <field
+                                    name="branding_report_margin_bottom"
+                                    string="Bottom margin (mm)"
+                                />
+                                <field
+                                    name="branding_report_header_spacing"
+                                    string="Header spacing (mm)"
+                                />
+                                <field
+                                    name="branding_report_background"
+                                    string="Stationery"
+                                    widget="image"
+                                    options="{'size': [0, 120]}"
+                                />
+                                <field
+                                    name="branding_report_background_margin"
+                                    string="Background margin (mm)"
+                                    invisible="not branding_report_background"
+                                />
+                            </group>
+                            <div invisible="not external_report_layout_id">
+                                <button
+                                    name="action_open_branding_documents"
+                                    type="object"
+                                    string="What each document of this brand changes"
+                                    icon="oi-arrow-right"
+                                    class="btn-link ps-0"
+                                />
+                            </div>
+                        </div>
+                        <div class="col-xl-8">
+                            <div class="o_base_branding_preview_column">
+                                <div
+                                    class="card"
+                                    invisible="not external_report_layout_id"
+                                >
+                                    <div class="card-header py-2 small text-muted">
+                                        Odoo's sample invoice with the style of this
+                                        brand. Paper size, margins and page breaks show
+                                        in the PDF.
+                                    </div>
+                                    <field
+                                        name="branding_report_preview"
+                                        widget="report_branding_document_preview"
+                                        nolabel="1"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

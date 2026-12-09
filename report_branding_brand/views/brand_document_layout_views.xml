@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- OCA's brand layout dialog: Brand Kit's link opens the brand's editor. -->
+    <record id="brand_document_layout_form_view" model="ir.ui.view">
+        <field name="name">brand.document.layout.form.report_branding_brand</field>
+        <field name="model">brand.document.layout</field>
+        <field
+            name="inherit_id"
+            ref="brand_external_report_layout.brand_document_layout_form_view"
+        />
+        <field name="arch" type="xml">
+            <div name="branding_report_link" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </div>
+            <div name="branding_report_link" position="after">
+                <div class="mt-3" colspan="2">
+                    <button
+                        name="action_open_branding_brand_editor"
+                        type="object"
+                        string="More options and a full-page preview in Brand Kit"
+                        icon="oi-arrow-right"
+                        class="btn-link ps-0"
+                    />
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>

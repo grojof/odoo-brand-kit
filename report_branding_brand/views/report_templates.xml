@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Brand Kit's options of each brand, under the brand's layout class. -->
+    <template
+        id="styles_brand_report"
+        inherit_id="brand_external_report_layout.styles_brand_report"
+        name="Brand Kit: brand report styles"
+    >
+        <xpath expr="//t[@t-foreach='brand_ids']" position="inside">
+            <t t-call="report_branding.owner_styles">
+                <t t-set="owner" t-value="brand" />
+                <t t-set="selector" t-valuef=".o_brand_{{ brand.id }}_layout" />
+            </t>
+        </xpath>
+    </template>
+</odoo>

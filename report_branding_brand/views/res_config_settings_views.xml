@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Settings > Brand Kit > Brands: documents per brand. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.view.form.inherit.report_branding_brand</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_branding.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <setting id="branding_brand_report_setting" position="inside">
+                <div
+                    class="content-group mt-2"
+                    invisible="not module_report_branding_brand"
+                >
+                    <div class="text-muted small">
+                        Open a brand and click Documents.
+                    </div>
+                    <button
+                        name="%(brand.res_brand_act_window)d"
+                        type="action"
+                        string="Open brands"
+                        icon="oi-arrow-right"
+                        class="btn-link ps-0"
+                    />
+                </div>
+            </setting>
+        </field>
+    </record>
+</odoo>
