@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <!--
+        Odoo shows the chat hub on small screens even when it is not "shown":
+        wrap it, keeping Odoo's own condition.
+    -->
+    <t t-inherit="mail.ChatHub" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-ChatHub')]" position="replace">
+            <t t-if="!chatHidden">$0</t>
+        </xpath>
+    </t>
+    <t t-inherit="discuss.CallInvitations" t-inherit-mode="extension">
+        <xpath
+            expr="//div[hasclass('o-discuss-CallInvitations')]"
+            position="attributes"
+        >
+            <attribute name="t-if" add="!chatHidden" separator=" and " />
+        </xpath>
+    </t>
+    <t t-inherit="mail.AvatarCardPopover" t-inherit-mode="extension">
+        <xpath expr="//button[@t-on-click.stop='onSendClick']" position="attributes">
+            <attribute name="t-if" add="!chatHidden" separator=" and " />
+        </xpath>
+    </t>
+</templates>
