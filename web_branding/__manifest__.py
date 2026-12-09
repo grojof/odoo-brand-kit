@@ -30,6 +30,9 @@
             "web_branding/static/src/identity/*",
             "web_branding/static/src/systray/*",
         ],
+        "web.assets_unit_tests": [
+            "web_branding/static/tests/**/*",
+        ],
     },
     "uninstall_hook": "uninstall_hook",
     "installable": True,

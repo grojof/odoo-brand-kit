@@ -168,6 +168,37 @@ class TestIdentity(HttpCase):
         self.assertIn('"branding_app_name": "Acme ERP"', web_client)
         self.assertIn('<meta name="theme-color" content="#1f3a5f"', web_client)
 
+    def test_offline_page(self):
+        """The offline page shows the application's icon and name."""
+        self.env["web.branding.theme"].action_reset_default()
+        page = self.url_open("/odoo/offline").text
+        self.assertNotIn("Acme ERP", page)
+        stock_icon = page.split("data:image/png;base64,")[1].split('"')[0]
+        self.theme.action_apply()
+        page = self.url_open("/odoo/offline").text
+        # Language independent: the name is the image's alt text and is in the
+        # sentence; the icon is not Odoo's.
+        self.assertIn('alt="Acme ERP"', page)
+        self.assertEqual(page.count("Acme ERP"), 2)
+        encoded = page.split("data:image/png;base64,")[1].split('"')[0]
+        self.assertNotEqual(encoded, stock_icon)
+        with Image.open(io.BytesIO(base64.b64decode(encoded))) as image:
+            # The theme's favicon (64 px), squared to 192 px.
+            self.assertEqual(image.size, (192, 192))
+
+    def test_app_name_in_dialogs(self):
+        """Hoot tests of the dialogs with the application name (needs Chrome)."""
+        self.browser_js(
+            "/web/tests?headless&loglevel=2&preset=desktop"
+            "&filter=web_branding%20application%20name",
+            "",
+            "",
+            login="admin",
+            timeout=300,
+            success_signal="[HOOT] Test suite succeeded",
+            error_checker=lambda message: "[HOOT]" not in message,
+        )
+
     def test_window_title(self):
         """The web client appends the application name (needs Chrome)."""
         self.theme.action_apply()
