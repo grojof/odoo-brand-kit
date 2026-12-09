@@ -9,7 +9,7 @@ from PIL import Image
 
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import BaseCase, HttpCase, tagged
-from odoo.tools import file_open
+from odoo.tools import file_open, mute_logger
 
 from odoo.addons.base_branding.models import image_utils
 
@@ -220,9 +220,12 @@ class TestIdentity(HttpCase):
         self.theme.action_apply()
         Identity = self.env["web.branding.identity"]
         Identity.env.registry.clear_cache()
-        with patch(
-            "odoo.addons.web_branding.models.branding_identity.square_png",
-            side_effect=OSError("truncated"),
+        with (
+            patch(
+                "odoo.addons.web_branding.models.branding_identity.square_png",
+                side_effect=OSError("truncated"),
+            ),
+            mute_logger("odoo.addons.web_branding.models.branding_identity"),
         ):
             self.assertIsNone(Identity._get_square_icon_b64(192))
             response = self.url_open("/odoo/offline")
