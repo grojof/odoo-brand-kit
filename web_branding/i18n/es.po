@@ -1,0 +1,49 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 13:38+0000\n"
+"PO-Revision-Date: 2026-12-09 13:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: web_branding
+#. odoo-python
+#: code:addons/web_branding/controllers/webmanifest.py:0
+msgid ""
+"Check your network connection and come back here. %s will load as soon as "
+"you're back online."
+msgstr ""
+"Compruebe su conexión de red y vuelva aquí. %s se cargará en cuanto vuelva a"
+" estar en línea."
+
+#. module: web_branding
+#: model:ir.model.fields,help:web_branding.field_web_branding_theme__website_rules_public_pages
+msgid "The Website app is installed: public pages follow the website theme."
+msgstr ""
+"La aplicación Sitio web está instalada: las páginas públicas siguen el tema "
+"del sitio web."
+
+#. module: web_branding
+#: model_terms:ir.ui.view,arch_db:web_branding.branding_theme_view_form
+msgid ""
+"The Website app is installed: public pages,\n"
+"                                        sign-in included, take the colours and fonts of\n"
+"                                        the website theme. Login options (logo, layout,\n"
+"                                        texts) still apply."
+msgstr ""
+"La aplicación Sitio web está instalada: las páginas públicas, incluido el "
+"inicio de sesión, toman los colores y tipos de letra del tema del sitio web."
+" Las opciones del inicio de sesión (logo, disposición, textos) se siguen "
+"aplicando."
+
+#. module: web_branding
+#: model:ir.model.fields,field_description:web_branding.field_web_branding_theme__website_rules_public_pages
+msgid "Website Rules Public Pages"
+msgstr "El sitio web rige las páginas públicas"

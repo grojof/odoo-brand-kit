@@ -1,0 +1,435 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 13:38+0000\n"
+"PO-Revision-Date: 2026-12-09 13:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"<b>Groups</b>: create a group (e.g.\n"
+"                                        \"Restricted interface\") and add its\n"
+"                                        users in its Users tab."
+msgstr ""
+"<b>Grupos</b>: cree un grupo (p. ej. \"Interfaz reducida\") y añada sus "
+"usuarios en su pestaña Usuarios."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"<b>Menus</b>: open each menu to hide, tab\n"
+"                                        Visibility, and add the group to Excluded\n"
+"                                        Groups. Exclude a parent menu to hide all its\n"
+"                                        menus."
+msgstr ""
+"<b>Menús</b>: abra cada menú que quiera ocultar, pestaña Visibilidad, y "
+"añada el grupo a Grupos excluidos. Excluya un menú padre para ocultar todos "
+"sus menús."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"A brand with a layout of its own styles its documents (invoices, quotations,"
+" delivery slips, contracts); the others keep the company's style."
+msgstr ""
+"Una marca con un diseño propio aplica su estilo a sus documentos (facturas, "
+"presupuestos, albaranes, contratos); las demás mantienen el estilo de la "
+"compañía."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"A brand with its own email style puts its name, contact details, logo, "
+"colours, banner and footer text in the emails of its records."
+msgstr ""
+"Una marca con su propio estilo de correo pone su nombre, datos de contacto, "
+"logo, colores, banner y texto de pie en los correos de sus registros."
+
+#. module: base_branding
+#: model:ir.actions.act_window,name:base_branding.action_branding_configuration
+#: model:ir.model,name:base_branding.model_base_branding
+#: model:ir.ui.menu,name:base_branding.menu_branding_root
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Brand Kit"
+msgstr "Brand Kit"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_enterprise_available
+msgid "Branding Enterprise Available"
+msgstr "Ofertas Enterprise disponibles"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_is_enterprise
+msgid "Branding Is Enterprise"
+msgstr "Es Odoo Enterprise"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_menu_restriction_available
+msgid "Branding Menu Restriction Available"
+msgstr "Interfaz reducida disponible"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_menu_restriction_installed
+msgid "Branding Menu Restriction Installed"
+msgstr "Interfaz reducida instalada"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_online_available
+msgid "Branding Online Available"
+msgstr "Servicios online disponibles"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_portal_available
+msgid "Branding Portal Available"
+msgstr "Portal disponible"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_website_available
+msgid "Branding Website Available"
+msgstr "Sitio web disponible"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__branding_website_installed
+msgid "Branding Website Installed"
+msgstr "Sitio web instalado"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Brands"
+msgstr "Marcas"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Colleagues can still write to these users: those\n"
+"                                direct messages are not shown or emailed to them.\n"
+"                                Keep their notification preference on \"Handle by\n"
+"                                Emails\"; with \"Handle in Odoo\" their\n"
+"                                notifications cannot be reached. Changes apply when\n"
+"                                the user reloads the page."
+msgstr ""
+"Los compañeros pueden seguir escribiendo a estos usuarios: esos mensajes "
+"directos no se les muestran ni se les envían por correo. Mantenga su "
+"preferencia de notificación en \"Gestionar por correo electrónico\"; con "
+"\"Gestionar en Odoo\" sus notificaciones quedan fuera de su alcance. Los "
+"cambios se aplican cuando el usuario recarga la página."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Colours, font and corners of the interface in light and dark, application "
+"name, logo and icons. Previewed before it is applied to everyone."
+msgstr ""
+"Colores, tipo de letra y esquinas de la interfaz en claro y oscuro, nombre "
+"de la aplicación, logo e iconos. Se previsualiza antes de aplicarlo a todos."
+
+#. module: base_branding
+#: model:ir.model,name:base_branding.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: base_branding
+#. odoo-javascript
+#: code:addons/base_branding/static/src/editor/color_field.esm.js:0
+msgid "Default"
+msgstr "Por defecto"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_report_branding
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Documents and emails"
+msgstr "Documentos y correos"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_report_branding_brand
+msgid "Documents per brand"
+msgstr "Documentos por marca"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_mail_branding
+msgid "Emails"
+msgstr "Correos"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_mail_branding_brand
+msgid "Emails per brand"
+msgstr "Correos por marca"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Groups"
+msgstr "Grupos"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Hide menus and the chat from some users, and remove Odoo's online services, "
+"offers and \"Powered by\". Most entries install an OCA module; unticking one"
+" uninstalls it."
+msgstr ""
+"Oculte menús y el chat a algunos usuarios, y quite los servicios online, las"
+" ofertas y el \"Con la tecnología de\" de Odoo. La mayoría de opciones "
+"instalan un módulo de la OCA; al desmarcarla se desinstala."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Hide menus from the members of chosen groups, e.g. a \"Restricted "
+"interface\" group without Discuss. A display setting, not a permission: "
+"access rights do not change and direct addresses still work."
+msgstr ""
+"Oculte menús a los miembros de los grupos que elija, p. ej. un grupo "
+"\"Interfaz reducida\" sin Conversaciones. Es un ajuste de visualización, no "
+"un permiso: los permisos de acceso no cambian y las direcciones directas "
+"siguen funcionando."
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_mail_chat_visibility
+msgid "Hide the chat"
+msgstr "Ocultar el chat"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Hides the Enterprise-only settings, the upgrade dialog and the paid apps in "
+"Apps. Also hides Odoo's About block in Settings."
+msgstr ""
+"Oculta los ajustes exclusivos de Enterprise, el diálogo de actualización y "
+"las aplicaciones de pago en Aplicaciones. También oculta el bloque Acerca de"
+" de Ajustes."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Interface"
+msgstr "Interfaz"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_web_branding
+msgid "Interface theme"
+msgstr "Tema de la interfaz"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_web_branding_login
+msgid "Login page"
+msgstr "Página de inicio de sesión"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Menus"
+msgstr "Menús"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Menus and Odoo references"
+msgstr "Menús y referencias a Odoo"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Never exclude \"Internal User\":\n"
+"                                    administrators belong to it too. The Menus tab of\n"
+"                                    a group does the opposite (shows menus to it).\n"
+"                                    Unticking this box uninstalls the module and\n"
+"                                    loses every exclusion."
+msgstr ""
+"No excluya nunca \"Usuario interno\": los administradores también pertenecen"
+" a él. La pestaña Menús de un grupo hace lo contrario (le muestra menús). Al"
+" desmarcar esta casilla se desinstala el módulo y se pierden todas las "
+"exclusiones."
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_portal_odoo_debranding
+msgid "No \"Powered by Odoo\" on public pages"
+msgstr "Sin \"Con la tecnología de Odoo\" en las páginas públicas"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_website_odoo_debranding
+msgid "No \"Powered by Odoo\" on the website"
+msgstr "Sin \"Con la tecnología de Odoo\" en el sitio web"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_remove_odoo_enterprise
+msgid "No Enterprise offers"
+msgstr "Sin ofertas de Enterprise"
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_disable_odoo_online
+msgid "No Odoo online services"
+msgstr "Sin servicios online de Odoo"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Odoo Enterprise: the weekly report is still sent (the\n"
+"                                subscription check depends on it); only the menus\n"
+"                                change."
+msgstr ""
+"Odoo Enterprise: el informe semanal se sigue enviando (la comprobación de la"
+" suscripción depende de él); solo cambian los menús."
+
+#. module: base_branding
+#: model:ir.ui.menu,name:base_branding.menu_branding_overview
+msgid "Overview"
+msgstr "Resumen"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Printed documents (invoices, quotations, delivery slips…): a general style "
+"and what each type of document changes, with a live preview."
+msgstr ""
+"Documentos impresos (facturas, presupuestos, albaranes…): un estilo general "
+"y lo que cambia cada tipo de documento, con vista previa en vivo."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Removes \"Powered by Odoo\" from the footer of public and portal pages and "
+"from the portal sidebar. The sign-in page has its own option in the login "
+"part; emails have theirs in the email part."
+msgstr ""
+"Quita \"Con la tecnología de Odoo\" del pie de las páginas públicas y del "
+"portal, y de la barra lateral del portal. La página de inicio de sesión "
+"tiene su propia opción en la parte de inicio de sesión; los correos, la suya"
+" en la parte de correos."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "Removes the website footer promotion of Odoo."
+msgstr "Quita la promoción de Odoo del pie del sitio web."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Requires the OCA repository server-brand in the addons\n"
+"                                path, then Apps &gt; Update Apps List."
+msgstr ""
+"Necesita el repositorio server-brand de la OCA en la ruta de módulos y "
+"después Aplicaciones &gt; Actualizar lista de aplicaciones."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Requires the OCA repository server-ux in the addons\n"
+"                                path, then Apps &gt; Update Apps List."
+msgstr ""
+"Necesita el repositorio server-ux de la OCA en la ruta de módulos y después "
+"Aplicaciones &gt; Actualizar lista de aplicaciones."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Requires the OCA repository website in the addons\n"
+"                                path, then Apps &gt; Update Apps List."
+msgstr ""
+"Necesita el repositorio website de la OCA en la ruta de módulos y después "
+"Aplicaciones &gt; Actualizar lista de aplicaciones."
+
+#. module: base_branding
+#: model:ir.model.fields,field_description:base_branding.field_res_config_settings__module_base_menu_visibility_restriction
+msgid "Restricted interface"
+msgstr "Interfaz reducida"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Several brands in one company (OCA brand): documents and emails of a record "
+"with a brand can carry the brand's own design. Needs the OCA brand modules."
+msgstr ""
+"Varias marcas en una compañía (OCA brand): los documentos y correos de un "
+"registro con marca pueden llevar el diseño propio de la marca. Necesita los "
+"módulos brand de la OCA."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Stops the weekly report sent to odoo.com (database, number of users, "
+"installed apps, company name, email and phone), removes Documentation, "
+"Support and My Odoo.com account from the user menu, and moves the app store "
+"menus under Technical > Parameters. After uninstalling, those menus stay "
+"there until the Base module is updated."
+msgstr ""
+"Detiene el informe semanal enviado a odoo.com (base de datos, número de "
+"usuarios, aplicaciones instaladas, nombre, correo y teléfono de la "
+"compañía), quita Documentación, Soporte y Mi cuenta Odoo.com del menú de "
+"usuario, y mueve los menús de las tiendas de aplicaciones a Técnico > "
+"Parámetros. Tras desinstalarlo, esos menús siguen allí hasta que se "
+"actualiza el módulo Base."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"The design around every email: header, logo, footer and \"Powered by\", with"
+" a preview. The text of each email stays in its email template."
+msgstr ""
+"El diseño alrededor de cada correo: cabecera, logo, pie y \"Con la "
+"tecnología de\", con vista previa. El texto de cada correo sigue en su "
+"plantilla de correo."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"The sign-in page: logo, layout, background, texts and links. Installs the "
+"interface theme too."
+msgstr ""
+"La página de inicio de sesión: logo, disposición, fondo, textos y enlaces. "
+"También instala el tema de la interfaz."
+
+#. module: base_branding
+#. odoo-javascript
+#: code:addons/base_branding/static/src/editor/theme_colors_button.xml:0
+msgid "Theme colours"
+msgstr "Colores del tema"
+
+#. module: base_branding
+#. odoo-javascript
+#: code:addons/base_branding/static/src/editor/color_field.xml:0
+msgid "Use the Odoo default"
+msgstr "Usar el valor por defecto de Odoo"
+
+#. module: base_branding
+#. odoo-javascript
+#: code:addons/base_branding/static/src/editor/theme_colors_button.xml:0
+msgid "Use the colours of the applied Brand Kit theme"
+msgstr "Usar los colores del tema de Brand Kit aplicado"
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"Users who cannot see the Discuss app lose the chat: no conversations icon, "
+"chat windows, chat notifications, call invitations, \"Send message\" on user"
+" cards, nor \"@\"/\"#\" searches in the command palette. Messages, notes and"
+" activities on records stay."
+msgstr ""
+"Los usuarios que no pueden ver la aplicación Conversaciones pierden el chat:"
+" sin icono de conversaciones, ventanas de chat, notificaciones de chat, "
+"invitaciones a llamadas, \"Enviar mensaje\" en las tarjetas de usuario ni "
+"búsquedas \"@\"/\"#\" en la paleta de comandos. Los mensajes, notas y "
+"actividades de los registros se mantienen."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid ""
+"What customers and suppliers receive. Settings of each company: switch "
+"company in the top bar to configure another one."
+msgstr ""
+"Lo que reciben clientes y proveedores. Ajustes de cada compañía: cambie de "
+"compañía en la barra superior para configurar otra."
+
+#. module: base_branding
+#: model_terms:ir.ui.view,arch_db:base_branding.res_config_settings_view_form
+msgid "What every user sees when working in Odoo and before signing in."
+msgstr "Lo que ve cada usuario al trabajar en Odoo y antes de iniciar sesión."

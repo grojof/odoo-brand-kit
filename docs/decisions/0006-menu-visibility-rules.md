@@ -9,7 +9,8 @@ tags: [architecture, menus, ux]
 
 # ADR-0006 — Menu visibility through rules evaluated in `_visible_menu_ids`
 
-**Date:** 2026-11-23 · **Status:** accepted
+**Date:** 2026-11-23 · **Status:** superseded by
+[ADR-0019](0019-menus-through-oca-visibility-restriction.md)
 
 ## Context
 

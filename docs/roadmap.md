@@ -79,29 +79,38 @@ flowchart TB
 | `web_database_manager_branding` (planned)                                | Server-wide: branding and gating of `/web/database/*` from `odoo.conf` keys; inert until enabled                                                                                                                            | hub                               |
 | `web_responsive_branding`, `web_dark_mode_branding` (planned, if needed) | Palette tokens / ordering fixes for OCA `web_responsive` and `web_dark_mode`                                                                                                                                                | theme, OCA module                 |
 | `report_branding_brand`, `mail_branding_brand`                           | Per-brand documents and emails with OCA/brand ([ADR-0018](decisions/0018-styles-per-brand.md))                                                                                                                              | report or mail, OCA brand modules |
+| `mail_chat_visibility`                                                   | Hides the chat from users who cannot see the Discuss app ([ADR-0019](decisions/0019-menus-through-oca-visibility-restriction.md))                                                                                           | `mail`                            |
 
-Not built, reused from the OCA instead: portal debranding (`portal_odoo_debranding`),
-menu visibility (`base_menu_visibility_restriction`, improved there if needed),
-debranding beyond the gaps (OCA/server-brand; a `web_debranding` for the backend gaps
-would be contributed there).
+Not built, reused from the OCA instead and installed from the hub: menu visibility
+(`base_menu_visibility_restriction`), Odoo online services, Enterprise offers and
+"Powered by" on public pages and the website (OCA/server-brand, OCA/website)
+([ADR-0019](decisions/0019-menus-through-oca-visibility-restriction.md),
+[ADR-0020](decisions/0020-odoo-references-reuse-oca-and-app-name.md)).
 
 ## Phases
 
-| #   | Phase                    | Deliverable                                                                                                                         |
-| --- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Repository foundation    | OCA copier template (own org), pre-commit, CI on `oca-ci` with a compatibility matrix, README map, docs skeleton, ADRs, GitHub repo |
-| 2   | Theme engine and editor  | `web_branding`: model, presets, preview pipeline, safe apply/rollback, editor, tests (asset order, light/dark tours)                |
-| 3   | Login and public screens | `web_branding_login`                                                                                                                |
-| 4   | Reports                  | `report_branding` and its document type bridges (`_account`, `_sale`, `_stock`, `_purchase`)                                        |
-| 5   | Email                    | `mail_branding`                                                                                                                     |
-| 6   | Menus and debranding     | Reuse/improve OCA `base_menu_visibility_restriction` and OCA/server-brand; backend gaps as `web_debranding` (OCA contribution)      |
-| 7   | Database manager         | `web_database_manager_branding` (server-wide, opt-in through `odoo.conf`)                                                           |
-| 8   | Compatibility            | `web_responsive_branding`, `web_dark_mode_branding` if needed, OCA/brand bridges, cross tests with OCA modules                      |
-| 9   | Release                  | Spanish translation, docs review, `18.0.1.0.0`                                                                                      |
+| #   | Phase                     | Deliverable                                                                                                                         |
+| --- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Repository foundation     | OCA copier template (own org), pre-commit, CI on `oca-ci` with a compatibility matrix, README map, docs skeleton, ADRs, GitHub repo |
+| 2   | Theme engine and editor   | `web_branding`: model, presets, preview pipeline, safe apply/rollback, editor, tests (asset order, light/dark tours)                |
+| 3   | Login and public screens  | `web_branding_login`                                                                                                                |
+| 4   | Reports                   | `report_branding` and its document type bridges (`_account`, `_sale`, `_stock`, `_purchase`)                                        |
+| 5   | Email                     | `mail_branding`                                                                                                                     |
+| 6   | Menus and Odoo references | Hub block for OCA menu visibility and debranding, `mail_chat_visibility`, application name in dialogs, public pages colours (done)  |
+| 7   | Database manager          | `web_database_manager_branding` (server-wide, opt-in through `odoo.conf`)                                                           |
+| 8   | Compatibility             | `web_responsive_branding`, `web_dark_mode_branding` if needed, OCA/brand bridges, cross tests with OCA modules                      |
+| 9   | Release                   | Spanish translation, docs review, `18.0.1.0.0`                                                                                      |
 
 ## Progress
 
 - **Phase 1** — done.
+- **Phase 6 (2026-12-09)** — done: Settings › Brand Kit › Menus and Odoo references
+  installs and explains OCA menu visibility and debranding modules;
+  `mail_chat_visibility` hides the chat from users without the Discuss app; the
+  application name replaces "Odoo" in dialogs and the offline page; public pages follow
+  the theme's primary colour, or the website theme when Website is installed
+  ([ADR-0019](decisions/0019-menus-through-oca-visibility-restriction.md),
+  [ADR-0020](decisions/0020-odoo-references-reuse-oca-and-app-name.md)).
 - **Brands (2026-11-25)** — `report_branding_brand` and `mail_branding_brand`: documents
   and emails per brand with OCA/brand, edited from the brand
   ([ADR-0018](decisions/0018-styles-per-brand.md)).

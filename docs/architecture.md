@@ -49,16 +49,18 @@ flowchart LR
 
 ## Surfaces and the mechanism behind each
 
-| Surface                                | Mechanism                                                                      | Module                                 |
-| -------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------- |
-| Backend colours (light and dark)       | Generated SCSS variables in `web._assets_primary_variables` and dark bundles   | `web_branding`                         |
-| Title, favicon, app name, PWA manifest | Session info + client service; `WebManifest` controller override               | `web_branding`                         |
-| Login, signup, reset password, TOTP    | Frontend SCSS variables + QWeb inheritance                                     | `web_branding_login`                   |
-| PDF and HTML reports                   | `web.styles_company_report` SCSS options, layout inheritance, per-report rules | `report_branding`                      |
-| Emails                                 | Options read from `company` inside Odoo's two email layouts, inline styles     | `mail_branding`                        |
-| Menus                                  | Rules evaluated in `ir.ui.menu._visible_menu_ids`                              | OCA `base_menu_visibility_restriction` |
-| Odoo branding and upsells              | Registries, QWeb inheritance, settings                                         | OCA/server-brand, `web_debranding`     |
-| Database selector and manager          | Server-wide controller override, `odoo.conf` keys                              | `web_database_manager_branding`        |
+| Surface                                                       | Mechanism                                                                                    | Module                                                 |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Backend colours (light and dark)                              | Generated SCSS variables in `web._assets_primary_variables` and dark bundles                 | `web_branding`                                         |
+| Public pages colours (sign-in, portal)                        | Frontend SCSS variables and `$theme-colors`; left out when Website is installed (`ir.asset`) | `web_branding`                                         |
+| Title, favicon, app name, PWA manifest, dialogs, offline page | Session info + client patches; `WebManifest` controller override                             | `web_branding`                                         |
+| Login, signup, reset password, TOTP                           | Frontend SCSS variables + QWeb inheritance                                                   | `web_branding_login`                                   |
+| PDF and HTML reports                                          | `web.styles_company_report` SCSS options, layout inheritance, per-report rules               | `report_branding`                                      |
+| Emails                                                        | Options read from `company` inside Odoo's two email layouts, inline styles                   | `mail_branding`                                        |
+| Menus                                                         | Rules evaluated in `ir.ui.menu._visible_menu_ids`                                            | OCA `base_menu_visibility_restriction`                 |
+| Chat for users without Discuss                                | `session_info` flag + client patches                                                         | `mail_chat_visibility`                                 |
+| Odoo branding and upsells                                     | Registries, QWeb inheritance, settings                                                       | OCA/server-brand, OCA/website (installed from the hub) |
+| Database selector and manager                                 | Server-wide controller override, `odoo.conf` keys                                            | `web_database_manager_branding`                        |
 
 ## Theme lifecycle
 
@@ -115,4 +117,5 @@ and the error is logged; printed documents are not affected.
   ([ADR-0009](decisions/0009-published-state-is-the-live-revision.md)).
 - The database manager has no database and is configured from `odoo.conf`
   ([ADR-0005](decisions/0005-database-manager-server-wide.md)).
-- Menu hiding is UX, not security ([ADR-0006](decisions/0006-menu-visibility-rules.md)).
+- Menu and chat hiding is UX, not security
+  ([ADR-0019](decisions/0019-menus-through-oca-visibility-restriction.md)).
