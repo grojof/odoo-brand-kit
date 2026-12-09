@@ -121,6 +121,22 @@ class TestTheme(TransactionCase):
         ):
             self.assertIn(frontend, frontend_urls())
 
+    def test_order_with_web_dark_mode(self):
+        """With OCA web_dark_mode, our dark variables come first: the palette
+        wins over its defaults, which win over Odoo's (job "OCA web")."""
+        if self.env["ir.module.module"]._get("web_dark_mode").state != "installed":
+            self.skipTest("OCA web_dark_mode is not installed")
+        light, dark = SOURCE_URLS["light"], SOURCE_URLS["dark"]
+        theirs = "/web_dark_mode/static/src/scss/primary_variables.dark.scss"
+        odoo = "/web/static/src/scss/primary_variables.scss"
+        for bundle in ("web.assets_web_dark", "web.assets_backend_lazy_dark"):
+            files, _external = self.env["ir.qweb"]._get_asset_content(bundle)
+            urls = [file["url"] for file in files]
+            with self.subTest(bundle):
+                self.assertNotIn(light, urls)
+                self.assertLess(urls.index(dark), urls.index(theirs))
+                self.assertLess(urls.index(theirs), urls.index(odoo))
+
     def test_bundle_wiring(self):
         def urls(bundle):
             files, _external = self.env["ir.qweb"]._get_asset_content(bundle)
