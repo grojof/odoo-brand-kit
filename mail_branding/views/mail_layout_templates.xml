@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        Brand Kit's options in Odoo's two email layouts. Their variants (with
+        the responsible's signature, follower invitation, Peppol, OCA contract…)
+        are built on them and get the options too.
+
+        Rules, so that those variants and other modules keep working:
+        - the options come from `company`, the only value every way of
+          sending an email passes; without them (`branding` False) the
+          layouts render exactly as Odoo's. `company` may be something else
+          than a company (OCA mail_brand puts a brand's partner there): only
+          records with Brand Kit's fields are asked for options;
+        - only before/after/attributes/move: no node of Odoo is replaced, and
+          Odoo's texts stay Odoo's (and keep their translations);
+        - nothing of ours repeats a node other views look for (the footer div
+          with style 'margin-top:16px;', `span#mail_unfollow`, the light
+          layout's logo `<img>` inside `<tbody>`).
+    -->
+
+    <!-- Header band of the notification layout (it has no logo of its own). -->
+    <template id="header_band" name="Brand Kit: email header band">
+        <table
+            role="presentation"
+            border="0"
+            cellpadding="0"
+            cellspacing="0"
+            width="100%"
+            t-att-bgcolor="branding['header_color']"
+            t-attf-style="max-width: 900px; width: 100%; background-color: {{ branding['header_color'] }}; border-collapse: separate; margin-bottom: 8px;"
+        >
+            <tr>
+                <td style="padding: 12px 16px;">
+                    <img
+                        t-if="branding['has_logo']"
+                        t-att-src="branding['logo_url']"
+                        t-attf-style="height: {{ branding['logo_height'] }}px; padding: 0px; margin: 0px;"
+                        t-att-alt="branding['name']"
+                    />
+                    <span
+                        t-else=""
+                        t-attf-style="color: {{ branding['header_text_color'] }}; font-size: 18px; font-weight: bold;"
+                        t-out="branding['name']"
+                    />
+                </td>
+            </tr>
+        </table>
+    </template>
+
+    <!-- Footer text, under the company details. -->
+    <template id="footer_text" name="Brand Kit: email footer text">
+        <div
+            t-if="branding and branding['footer']"
+            style="color: #999999; margin-top: 8px; font-size: 11px;"
+            t-out="branding['footer']"
+        />
+        <div
+            t-if="branding and branding['social']"
+            style="color: #999999; margin-top: 8px; font-size: 11px;"
+        >
+            <t t-foreach="branding['social']" t-as="link">
+                <a
+                    t-att-href="link[1]"
+                    target="_blank"
+                    style="color: #999999; text-decoration: underline;"
+                    t-out="link[0]"
+                />
+                <t t-if="not link_last"> · </t>
+            </t>
+        </div>
+    </template>
+
+    <!--
+        Banner under the header, as wide as the email (``branding_banner_width``
+        pixels). A linked image starts with a zero-width space at font size 0:
+        Odoo's plain-text version of the email prints a link without text as
+        "None [n]".
+    -->
+    <template id="banner_image" name="Brand Kit: email banner image">
+        <img
+            t-att-src="branding['banner_url']"
+            t-att-alt="branding['name']"
+            t-att-width="branding_banner_width"
+            t-attf-style="display: block; width: 100%; max-width: {{ branding_banner_width }}px; height: auto; border: 0;"
+        />
+    </template>
+    <template id="banner" name="Brand Kit: email banner">
+        <a
+            t-if="branding['banner_link']"
+            t-att-href="branding['banner_link']"
+            target="_blank"
+            style="display: block; font-size: 0; line-height: 0; text-decoration: none;"
+        >
+            &#8203;
+            <t t-call="mail_branding.banner_image" />
+        </a>
+        <t t-else="" t-call="mail_branding.banner_image" />
+    </template>
+
+    <template
+        id="mail_notification_layout"
+        inherit_id="mail.mail_notification_layout"
+        name="Brand Kit: notification layout"
+    >
+        <xpath expr="//t[@t-call='mail.notification_preview']" position="before">
+            <t
+                t-set="branding"
+                t-value="company and 'branding_mail_powered_by' in company and company._branding_mail_values(branding_lang, record)"
+            />
+            <!--
+                Footer in every notification to an external recipient (option),
+                keeping Odoo's condition on the author (a user of the company).
+                ``notification_group_name`` only exists for notifications.
+            -->
+            <t
+                t-set="show_footer"
+                t-value="show_footer or bool(branding and branding['footer_external'] and notification_group_name in branding['external_groups'] and author_user and author_user._is_internal())"
+            />
+        </xpath>
+        <!-- Where Odoo shows its header: emails with a button to the record. -->
+        <xpath expr="//t[@t-call='mail.notification_preview']" position="after">
+            <t
+                t-if="branding and branding['header_band'] and show_header"
+                t-call="mail_branding.header_band"
+            />
+            <div
+                t-if="branding and branding['banner_url'] and show_header"
+                style="max-width: 900px; margin-bottom: 8px;"
+            >
+                <t t-set="branding_banner_width" t-value="900" />
+                <t t-call="mail_branding.banner" />
+            </div>
+        </xpath>
+        <xpath expr="//b[@t-out='company.name']/.." position="inside">
+            <t t-call="mail_branding.footer_text" />
+        </xpath>
+        <!--
+            "Powered by": the unfollow link shares its line, and a text node
+            cannot be hidden alone. The link (one span, as Odoo's unfollow
+            handling expects) is moved into `branding_unfollow` and printed
+            in place, or alone on its line when "Powered by" is hidden.
+        -->
+        <xpath expr="//span[@id='mail_unfollow']" position="before">
+            <t t-out="branding_unfollow" />
+        </xpath>
+        <xpath expr="//span[@id='mail_unfollow']/.." position="attributes">
+            <attribute
+                name="t-if"
+                add="(not branding or branding['powered_by'])"
+                separator="and"
+            />
+        </xpath>
+        <xpath expr="//span[@id='mail_unfollow']/.." position="after">
+            <div
+                t-if="show_footer and branding and not branding['powered_by']"
+                style="color: #555555; font-size:11px;"
+            >
+                <t t-call="mail_branding.unfollow_alone" />
+            </div>
+        </xpath>
+        <xpath expr="//span[@id='mail_unfollow']/.." position="before">
+            <t t-set="branding_unfollow" />
+        </xpath>
+        <xpath expr="//t[@t-set='branding_unfollow']" position="inside">
+            <xpath expr="//span[@id='mail_unfollow']" position="move" />
+        </xpath>
+    </template>
+
+    <template
+        id="mail_notification_light"
+        inherit_id="mail.mail_notification_light"
+        name="Brand Kit: light layout"
+    >
+        <xpath expr="//t[@t-call='mail.notification_preview']" position="before">
+            <t
+                t-set="branding"
+                t-value="company and 'branding_mail_powered_by' in company and company._branding_mail_values(branding_lang, record)"
+            />
+            <t t-set="branding_band" t-value="branding and branding['header_band']" />
+        </xpath>
+        <!--
+            Header band: the first row of the header (document name and logo),
+            painted with the header colour. Only attributes these nodes do not
+            have in Odoo's layout, so the original renders unchanged.
+        -->
+        <xpath
+            expr="//td[@t-if='company and not company.uses_default_logo']/.."
+            position="attributes"
+        >
+            <attribute
+                name="t-att-bgcolor"
+            >branding['header_color'] if branding_band else None</attribute>
+            <attribute
+                name="t-att-style"
+            >('background-color: %s;' % branding['header_color']) if branding_band else None</attribute>
+        </xpath>
+        <xpath
+            expr="//td[@t-if='company and not company.uses_default_logo']/preceding-sibling::td[1]"
+            position="attributes"
+        >
+            <attribute
+                name="t-att-style"
+            >('padding: 12px 16px; color: %s;' % branding['header_text_color']) if branding_band else None</attribute>
+        </xpath>
+        <xpath
+            expr="//td[@t-if='company and not company.uses_default_logo']/preceding-sibling::td[1]//a"
+            position="attributes"
+        >
+            <attribute
+                name="t-att-style"
+            >('color: %s;' % branding['header_text_color']) if branding_band else None</attribute>
+        </xpath>
+        <xpath
+            expr="//td[@t-if='company and not company.uses_default_logo']"
+            position="attributes"
+        >
+            <attribute
+                name="t-att-style"
+            >'padding: 12px 16px;' if branding_band else None</attribute>
+        </xpath>
+        <!-- Banner: a row after the header row (after Odoo's logo). -->
+        <xpath
+            expr="//td[@t-if='company and not company.uses_default_logo']/ancestor::tr[2]"
+            position="after"
+        >
+            <tr t-if="branding and branding['banner_url']">
+                <td style="min-width: 590px; padding: 0 0 24px 0;">
+                    <t t-set="branding_banner_width" t-value="542" />
+                    <t t-call="mail_branding.banner" />
+                </td>
+            </tr>
+        </xpath>
+        <!-- Logo height (Odoo: 48 pixels). -->
+        <xpath
+            expr="//td[@t-if='company and not company.uses_default_logo']/img"
+            position="attributes"
+        >
+            <attribute
+                name="t-att-style"
+            >'padding: 0px; margin: 0px; height: %spx;' % (branding and branding['logo_height'] or 48)</attribute>
+        </xpath>
+        <xpath expr="//b[@t-out='company.name']/.." position="inside">
+            <t t-call="mail_branding.footer_text" />
+        </xpath>
+        <!-- "Powered by": see the notification layout. -->
+        <xpath expr="//span[@id='mail_unfollow']" position="before">
+            <t t-out="branding_unfollow" />
+        </xpath>
+        <xpath expr="//span[@id='mail_unfollow']/../.." position="attributes">
+            <attribute name="t-if">not branding or branding['powered_by']</attribute>
+        </xpath>
+        <xpath expr="//span[@id='mail_unfollow']/../.." position="after">
+            <tr t-if="branding and not branding['powered_by']">
+                <td align="center" style="min-width: 590px;">
+                    <t t-call="mail_branding.unfollow_alone" />
+                </td>
+            </tr>
+        </xpath>
+        <xpath expr="//span[@id='mail_unfollow']/../.." position="before">
+            <t t-set="branding_unfollow" />
+        </xpath>
+        <xpath expr="//t[@t-set='branding_unfollow']" position="inside">
+            <xpath expr="//span[@id='mail_unfollow']" position="move" />
+        </xpath>
+    </template>
+
+    <!--
+        The unfollow link without "Powered by": its leading separator ("| ")
+        is dropped. Empty in variants that move the link elsewhere (follower
+        invitation).
+    -->
+    <template id="unfollow_alone" name="Brand Kit: unfollow link alone">
+        <t t-out="branding_unfollow.replace('|', '', 1)" />
+    </template>
+
+    <!-- Account emails of auth_signup: own layouts, only "Powered by". -->
+    <template
+        id="reset_password_email"
+        inherit_id="auth_signup.reset_password_email"
+        name="Brand Kit: password reset email"
+    >
+        <xpath
+            expr="//a[contains(@href, 'utm_medium=auth')]/ancestor::tr[2]"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >object.company_id._branding_mail_powered_by()</attribute>
+        </xpath>
+    </template>
+    <template
+        id="alert_login_new_device"
+        inherit_id="auth_signup.alert_login_new_device"
+        name="Brand Kit: new device email"
+    >
+        <xpath
+            expr="//a[contains(@href, 'utm_medium=auth')]/ancestor::tr[2]"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >object.company_id._branding_mail_powered_by()</attribute>
+        </xpath>
+    </template>
+</odoo>

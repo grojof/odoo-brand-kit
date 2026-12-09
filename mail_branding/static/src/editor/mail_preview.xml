@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="mail_branding.MailPreview">
+        <iframe
+            src="about:blank"
+            class="o_mail_branding_frame"
+            t-ref="iframe"
+            title="Email preview"
+        />
+    </t>
+</templates>

@@ -1,0 +1,18 @@
+// Copyright 2026 Guillermo Rojo
+// License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
+// Full width, like the other Brand Kit editors.
+.o_mail_branding_form {
+    .o_form_sheet_bg,
+    .o_form_sheet {
+        max-width: none;
+    }
+}
+
+.o_mail_branding_frame {
+    display: block;
+    width: 100%;
+    min-height: 320px;
+    border: 0;
+    background-color: $o-white;
+}

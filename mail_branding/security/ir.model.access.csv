@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mail_editor_system,mail_editor system,model_mail_branding_editor,base.group_system,1,1,1,1

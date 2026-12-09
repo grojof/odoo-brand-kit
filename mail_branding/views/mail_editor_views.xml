@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        Email editor of the active company: options on the left, a sticky
+        preview of a fictitious email on the right. Nothing is written to the
+        company until the form is saved.
+    -->
+    <record id="mail_editor_view_form" model="ir.ui.view">
+        <field name="name">mail.branding.editor.form</field>
+        <field name="model">mail.branding.editor</field>
+        <field name="arch" type="xml">
+            <form class="o_mail_branding_form">
+                <sheet>
+                    <field name="branding_theme_primary" invisible="1" />
+                    <field name="branding_theme_secondary" invisible="1" />
+                    <widget
+                        name="branding_follow_company"
+                        action="mail_branding.mail_editor_open_action"
+                    />
+                    <div class="row g-4">
+                        <div class="col-xl-4">
+                            <div class="oe_title">
+                                <h1>Emails</h1>
+                            </div>
+                            <div
+                                class="text-muted mb-2"
+                                groups="base.group_multi_company"
+                            >
+                                <i class="fa fa-building-o me-1" title="Company" />
+                                <field
+                                    name="company_id"
+                                    readonly="1"
+                                    options="{'no_open': True}"
+                                    class="fw-bold"
+                                />
+                                <span class="small ms-1">
+                                    (switch company in the top bar to edit another one)
+                                </span>
+                            </div>
+                            <div class="alert alert-info small" role="status">
+                                <p class="mb-1">
+                                    <strong>The design around every email</strong> of
+                                    this company: header, logo, footer and buttons of
+                                    quotations, orders and invoices sent by email,
+                                    notifications of records, invitations and
+                                    confirmations. Change it here and see it in the
+                                    preview. Without changes, emails look as in Odoo.
+                                </p>
+                                <p class="mb-1">
+                                    <strong>The text of each email</strong> (what a
+                                    quotation email says…) is its email template: edit it
+                                    in Email templates. Odoo puts it inside this design
+                                    when it sends the email.
+                                </p>
+                                <p class="mb-2">
+                                    A few templates have a complete design of their own
+                                    (portal and signup invitations): they look as their
+                                    template says. The OCA module "Debrand emails"
+                                    (mail_debrand) removes "Powered by Odoo" from them.
+                                </p>
+                                <button
+                                    name="%(mail.action_email_template_tree_all)d"
+                                    type="action"
+                                    string="Email templates"
+                                    icon="oi-arrow-right"
+                                    class="btn-link p-0"
+                                />
+                            </div>
+                            <div
+                                class="alert alert-warning small"
+                                role="alert"
+                                invisible="not compatibility"
+                            >
+                                <strong>Other modules change emails too.</strong>
+                                <field
+                                    name="compatibility"
+                                    class="d-block mt-1"
+                                    nolabel="1"
+                                    readonly="1"
+                                />
+                            </div>
+                            <group string="Look">
+                                <field name="email_primary_color" invisible="1" />
+                                <field
+                                    name="branding_mail_header_color"
+                                    string="Header colour"
+                                    widget="branding_color"
+                                />
+                                <label
+                                    for="email_secondary_color"
+                                    string="Button colour"
+                                />
+                                <div class="d-flex align-items-center gap-2">
+                                    <field
+                                        name="email_secondary_color"
+                                        widget="color"
+                                    />
+                                    <widget
+                                        name="branding_theme_colors"
+                                        primary="branding_mail_header_color"
+                                        secondary="email_secondary_color"
+                                    />
+                                </div>
+                                <div class="text-muted small" colspan="2">
+                                    Header colour: of the header band (empty: Odoo's
+                                    email header colour). Button colour: Odoo's email
+                                    button colour (General Settings), which Odoo sets
+                                    again when the colours of documents change.
+                                </div>
+                                <field
+                                    name="branding_mail_header_band"
+                                    string="Header band"
+                                    widget="boolean_toggle"
+                                    options="{'autosave': False}"
+                                />
+                                <field
+                                    name="branding_mail_logo_height"
+                                    string="Logo height (px)"
+                                />
+                                <field
+                                    name="branding_mail_banner"
+                                    string="Banner"
+                                    widget="image"
+                                    options="{'size': [0, 60]}"
+                                />
+                                <field
+                                    name="branding_mail_banner_url"
+                                    string="Banner link"
+                                    placeholder="https://…"
+                                    invisible="not branding_mail_banner"
+                                />
+                                <div
+                                    class="text-muted small"
+                                    colspan="2"
+                                    invisible="not branding_mail_banner"
+                                >
+                                    PNG or JPEG, 512 KB and 1800 pixels wide at most.
+                                    Shown under the header where Odoo shows a header.
+                                    Many email clients show images only when the
+                                    reader allows it: keep the information of the
+                                    email in its text.
+                                </div>
+                            </group>
+                            <group string="Footer">
+                                <field
+                                    name="branding_mail_footer"
+                                    string="Text"
+                                    widget="html_mail"
+                                    class="oe-bordered-editor"
+                                    options="{'disableImage': true, 'disableFile': true}"
+                                    placeholder="e.g. a legal notice"
+                                />
+                                <div class="text-muted small" colspan="2">
+                                    Text, links and simple formatting (bold, lists):
+                                    images are not allowed. The preview shows the
+                                    change when you click outside the text.
+                                </div>
+                                <field
+                                    name="branding_mail_social_links"
+                                    string="Social links"
+                                    widget="boolean_toggle"
+                                    options="{'autosave': False}"
+                                />
+                                <div
+                                    class="text-muted small"
+                                    colspan="2"
+                                    invisible="not branding_mail_social_links"
+                                >
+                                    The company's social media accounts (also in the
+                                    company form). Full web addresses only; empty ones
+                                    are not shown.
+                                </div>
+                                <field
+                                    name="social_facebook"
+                                    string="Facebook"
+                                    placeholder="https://…"
+                                    invisible="not branding_mail_social_links"
+                                />
+                                <field
+                                    name="social_linkedin"
+                                    string="LinkedIn"
+                                    placeholder="https://…"
+                                    invisible="not branding_mail_social_links"
+                                />
+                                <field
+                                    name="social_instagram"
+                                    string="Instagram"
+                                    placeholder="https://…"
+                                    invisible="not branding_mail_social_links"
+                                />
+                                <field
+                                    name="social_twitter"
+                                    string="X"
+                                    placeholder="https://…"
+                                    invisible="not branding_mail_social_links"
+                                />
+                                <field
+                                    name="social_youtube"
+                                    string="YouTube"
+                                    placeholder="https://…"
+                                    invisible="not branding_mail_social_links"
+                                />
+                                <field
+                                    name="social_tiktok"
+                                    string="TikTok"
+                                    placeholder="https://…"
+                                    invisible="not branding_mail_social_links"
+                                />
+                                <field
+                                    name="social_github"
+                                    string="GitHub"
+                                    placeholder="https://…"
+                                    invisible="not branding_mail_social_links"
+                                />
+                                <field
+                                    name="branding_mail_footer_scope"
+                                    string="Footer in"
+                                    widget="radio"
+                                />
+                                <field
+                                    name="branding_mail_powered_by"
+                                    string="&quot;Powered by Odoo&quot;"
+                                    widget="boolean_toggle"
+                                    options="{'autosave': False}"
+                                />
+                                <div class="text-muted small" colspan="2">
+                                    The footer is the company details, the text above
+                                    and "Powered by". Light emails always have it. In
+                                    the other emails Odoo shows it only in documents
+                                    sent by email; choose "Every email to customers…"
+                                    to add it to the notifications of records too (see
+                                    the "Notification of a record" example).
+                                </div>
+                            </group>
+                        </div>
+                        <div class="col-xl-8">
+                            <div class="o_base_branding_preview_column">
+                                <div class="card">
+                                    <div
+                                        class="card-header d-flex align-items-center gap-2 py-2"
+                                    >
+                                        <span class="small text-muted me-auto">
+                                            A fictitious email, as recipients receive it.
+                                        </span>
+                                        <field
+                                            name="sample"
+                                            widget="selection_badge"
+                                            options="{'size': 'sm'}"
+                                            nolabel="1"
+                                        />
+                                    </div>
+                                    <field
+                                        name="preview"
+                                        widget="mail_branding_preview"
+                                        nolabel="1"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="mail_editor_action" model="ir.actions.act_window">
+        <field name="name">Emails</field>
+        <field name="res_model">mail.branding.editor</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Opens the editor on the current company (not a new record). -->
+    <record id="mail_editor_open_action" model="ir.actions.server">
+        <field name="name">Emails</field>
+        <field name="model_id" ref="model_mail_branding_editor" />
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_editor()</field>
+    </record>
+
+    <menuitem
+        id="menu_branding_mail"
+        name="Emails"
+        parent="base_branding.menu_branding_root"
+        action="mail_editor_open_action"
+        sequence="17"
+    />
+</odoo>

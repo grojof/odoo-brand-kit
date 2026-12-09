@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+        Odoo's email template form: where the design around the text comes
+        from. Generic on purpose: the sending flow, not the template, decides
+        whether an email is sent inside Odoo's layout.
+    -->
+    <record id="email_template_form" model="ir.ui.view">
+        <field name="name">mail.template.form.inherit.mail_branding</field>
+        <field name="model">mail.template</field>
+        <field name="inherit_id" ref="mail.email_template_form" />
+        <field name="arch" type="xml">
+            <field name="body_html" position="before">
+                <div
+                    class="alert alert-info small d-flex align-items-center gap-2 mb-2"
+                    role="status"
+                    groups="base.group_system"
+                >
+                    <span class="me-auto">
+                        This is the text of the email. When Odoo sends it inside its email
+                        layout (quotations, invoices, notifications…), the header, logo
+                        and footer around it come from Brand Kit. Preview shows the text
+                        only.
+                    </span>
+                    <button
+                        name="%(mail_branding.mail_editor_open_action)d"
+                        type="action"
+                        string="Design emails"
+                        icon="oi-arrow-right"
+                        class="btn-link text-nowrap p-0"
+                    />
+                </div>
+            </field>
+        </field>
+    </record>
+</odoo>
