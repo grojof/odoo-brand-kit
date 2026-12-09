@@ -1,6 +1,8 @@
 # Copyright 2026 Guillermo Rojo
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import re
+
 from odoo.tests import BaseCase
 
 from ..models import tokens
@@ -43,7 +45,11 @@ class TestTokens(BaseCase):
         )
         self.assertIn("$primary: #1d6fb8;", source)
         self.assertIn("$border-radius: 0;", source)
-        self.assertNotIn("$o-", source)
+        self.assertIn('$theme-colors: ("primary": #1d6fb8);', source)
+        # Only the frontend button maps of Odoo, no backend variable.
+        odoo_variables = set(re.findall(r"\$o-[\w-]+", source))
+        self.assertEqual(odoo_variables, {"$o-btn-bg-colors", "$o-btn-border-colors"})
+        self.assertNotIn("$theme-colors", tokens.generate_frontend({}))
 
     def test_rounded_corners_reach_hover_backgrounds(self):
         source = tokens.generate_backend({"border_radius": "rounded"}, "light")

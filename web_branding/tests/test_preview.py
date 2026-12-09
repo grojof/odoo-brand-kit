@@ -1,6 +1,8 @@
 # Copyright 2026 Guillermo Rojo
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import re
+
 from odoo.tests import HttpCase, new_test_user, tagged
 
 from ..models.branding_preview import COOKIE, encode_values
@@ -44,6 +46,37 @@ class TestPreview(HttpCase):
             headers={"If-None-Match": response.headers["ETag"]},
         )
         self.assertEqual(again.status_code, 304)
+
+    def _first(self, css, pattern):
+        match = re.search(pattern, css)
+        self.assertTrue(match, pattern)
+        return match.group(1).strip().lower()
+
+    def test_public_pages_follow_the_theme_colours(self):
+        """Login and portal: primary buttons, the primary colour and links use
+        the theme's primary colour, not its brand colour (Odoo builds them from
+        its palette, whose main colour is the backend brand colour); state
+        colours use the theme's too."""
+        self.authenticate("admin", "admin")
+        payload = encode_values(
+            {
+                "brand_light": "#5c1a2b",
+                "primary_light": "#1d6fb8",
+                "success_light": "#157347",
+            }
+        )
+        css = self.url_open(f"{CSS_FRONTEND}?t={payload}").text
+        btn = r"\.btn-primary\s*\{[^}]*?--btn-bg:\s*([^;}]+)"
+        self.assertEqual(self._first(css, btn), "#1d6fb8")
+        self.assertEqual(self._first(css, r"--primary:\s*([^;}]+)"), "#1d6fb8")
+        self.assertEqual(self._first(css, r"--link-color:\s*([^;}]+)"), "#1d6fb8")
+        self.assertEqual(self._first(css, r"--success:\s*([^;}]+)"), "#157347")
+        # Colours the theme does not set keep Odoo's.
+        stock = self.url_open(f"{CSS_FRONTEND}?t={encode_values({})}").text
+        self.assertEqual(
+            self._first(css, r"--secondary:\s*([^;}]+)"),
+            self._first(stock, r"--secondary:\s*([^;}]+)"),
+        )
 
     def test_invalid_requests_are_rejected(self):
         self.authenticate("admin", "admin")

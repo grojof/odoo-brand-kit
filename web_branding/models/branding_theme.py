@@ -116,6 +116,10 @@ class BrandKitTheme(models.Model):
         compute="_compute_dark_mode_available",
         help="A dark mode module is installed, so users can see the dark colours.",
     )
+    website_rules_public_pages = fields.Boolean(
+        compute="_compute_website_rules_public_pages",
+        help="The Website app is installed: public pages follow the website theme.",
+    )
 
     # Colour tokens: one field per token and scheme (see tokens.TOKENS).
     brand_light = _token("brand", "light")
@@ -194,6 +198,11 @@ class BrandKitTheme(models.Model):
     # ------------------------------------------------------------------
     # Computes
     # ------------------------------------------------------------------
+
+    def _compute_website_rules_public_pages(self):
+        skip = self.env["ir.asset"]._branding_skip_frontend_variables()
+        for theme in self:
+            theme.website_rules_public_pages = skip
 
     def _compute_dark_mode_available(self):
         available = bool(

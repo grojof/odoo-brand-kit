@@ -353,14 +353,42 @@ def generate_frontend(values):
     """SCSS for ``web._assets_frontend_helpers`` (login, portal, public pages)."""
     values = clean_values(values)
     lines = [HEADER]
+    theme_colors = {}
     for token in TOKENS:
         value = values.get(field_name(token.key, "light"))
         if not value:
             continue
         for variable in token.frontend:
             lines.append(f"{variable}: {value};")
+            if variable in THEME_COLOR_VARIABLES:
+                theme_colors[variable[1:]] = value
+    lines += _theme_color_lines(theme_colors)
     lines += _common_lines(values, "bs")
     return "\n".join(lines) + "\n"
+
+
+# Bootstrap colours whose classes and CSS variables (``.btn-success``,
+# ``--primary``) come from the ``$theme-colors`` map, not from ``$primary``.
+THEME_COLOR_VARIABLES = ("$primary", "$success", "$info", "$warning", "$danger")
+
+
+def _theme_color_lines(theme_colors):
+    """Frontend maps built by ``web_editor`` (always installed: auto-install on
+    ``web``) from Odoo's palette, whose main colour is the backend brand colour.
+    ``web_editor`` merges the palette under the keys already set, so these keys
+    keep the theme's colours; the others keep Odoo's. Primary buttons have maps
+    of their own (``bootstrap_review_frontend.scss``)."""
+    if not theme_colors:
+        return []
+    items = ", ".join(f'"{name}": {value}' for name, value in theme_colors.items())
+    lines = [f"$theme-colors: ({items});"]
+    if "primary" in theme_colors:
+        primary = theme_colors["primary"]
+        lines += [
+            f'$o-btn-bg-colors: ("primary": {primary});',
+            f'$o-btn-border-colors: ("primary": {primary});',
+        ]
+    return lines
 
 
 def generate_sources(values):
