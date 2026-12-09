@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="document_type_style_view_form" model="ir.ui.view">
+        <field name="name">report.branding.document.style.form.account</field>
+        <field name="model">report.branding.document.style</field>
+        <field name="inherit_id" ref="report_branding.document_type_style_view_form" />
+        <field name="arch" type="xml">
+            <group name="content" position="after">
+                <field name="type_code" invisible="1" />
+                <group
+                    string="Invoice options (Odoo settings of Invoicing)"
+                    name="invoice_options"
+                    invisible="type_code != 'invoice'"
+                >
+                    <div class="text-muted small" colspan="2">
+                        Odoo settings of the company: switching one saves it, for every
+                        invoice.
+                    </div>
+                    <field name="invoice_qr_code" widget="boolean_toggle" />
+                    <field name="invoice_amount_in_words" widget="boolean_toggle" />
+                    <field
+                        name="invoice_tax_company_currency"
+                        widget="boolean_toggle"
+                    />
+                </group>
+                <group
+                    string="Terms and conditions (Odoo settings of Invoicing)"
+                    name="terms_options"
+                    invisible="type_code not in ('invoice', 'sale_order')"
+                >
+                    <field name="use_invoice_terms" widget="boolean_toggle" />
+                    <field
+                        name="terms_type"
+                        widget="radio"
+                        invisible="not use_invoice_terms"
+                    />
+                    <field
+                        name="invoice_terms"
+                        invisible="not use_invoice_terms or terms_type == 'html'"
+                        placeholder="Terms printed on new invoices and quotations"
+                    />
+                    <div
+                        class="text-muted small"
+                        colspan="2"
+                        invisible="not use_invoice_terms"
+                    >
+                        Copied into each new invoice and quotation, where they can be
+                        edited: existing documents keep their own text.
+                    </div>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>

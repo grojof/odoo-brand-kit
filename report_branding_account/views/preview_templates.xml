@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- As account.report_payment_receipt, in Odoo's preview page. -->
+    <template id="preview_payment_receipt">
+        <t t-call="web.html_preview_container">
+            <t
+                t-set="lang"
+                t-value="o.partner_id.lang or o.company_id.partner_id.lang"
+            />
+            <t t-call="account.report_payment_receipt_document" t-lang="lang" />
+        </t>
+    </template>
+
+    <!--
+        Odoo's invoice preview (account.report_invoice_document_preview, a copy
+        of the invoice document with its extensions, e.g. l10n_es) for an
+        in-memory sample invoice: the lines are sorted without their id, which
+        sample records do not have.
+    -->
+    <template
+        id="invoice_document_preview"
+        inherit_id="account.report_invoice_document_preview"
+        primary="True"
+    >
+        <xpath expr="//t[@t-set='lines']" position="attributes">
+            <attribute
+                name="t-value"
+            >o.invoice_line_ids.sorted(key=lambda l: (-l.sequence, l.date, l.move_name), reverse=True)</attribute>
+        </xpath>
+    </template>
+
+    <template id="preview_invoice">
+        <t t-call="web.html_preview_container">
+            <t t-call="report_branding_account.invoice_document_preview" />
+        </t>
+    </template>
+</odoo>

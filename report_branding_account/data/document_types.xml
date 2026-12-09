@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="document_type_invoice" model="report.branding.document.type">
+        <field name="code">invoice</field>
+        <field name="document_template">account.report_invoice_document</field>
+        <field name="record_variable">o</field>
+        <field name="name">Invoices and credit notes</field>
+        <field name="sequence">10</field>
+        <field
+            name="report_ids"
+            eval="[Command.set([ref('account.account_invoices'), ref('account.account_invoices_without_payment')])]"
+        />
+        <field name="res_model">account.move</field>
+        <field name="preview_template">report_branding_account.preview_invoice</field>
+        <!-- No sample (no chart of accounts yet): Odoo's own sample invoice. -->
+        <field name="sample_template">web.report_invoice_wizard_preview</field>
+    </record>
+
+    <record id="document_type_payment_receipt" model="report.branding.document.type">
+        <field name="code">payment_receipt</field>
+        <field name="document_template">account.report_payment_receipt_document</field>
+        <field name="record_variable">o</field>
+        <field name="name">Payment receipts</field>
+        <field name="sequence">20</field>
+        <field
+            name="report_ids"
+            eval="[Command.set([ref('account.action_report_payment_receipt')])]"
+        />
+        <field name="res_model">account.payment</field>
+        <field
+            name="preview_template"
+        >report_branding_account.preview_payment_receipt</field>
+    </record>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Guillermo Rojo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Extra blocks of the document style, at fixed positions. -->
+    <template
+        id="invoice_blocks"
+        inherit_id="account.report_invoice_document"
+        name="Brand Kit: invoice blocks"
+    >
+        <xpath expr="//table[@name='invoice_line_table']" position="before">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'top'" />
+            </t>
+        </xpath>
+        <xpath expr="//div[@name='comment']" position="after">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'bottom'" />
+            </t>
+        </xpath>
+    </template>
+
+    <template
+        id="payment_receipt_blocks"
+        inherit_id="account.report_payment_receipt_document"
+        name="Brand Kit: payment receipt blocks"
+    >
+        <xpath expr="//table[@name='invoices']" position="before">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'top'" />
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <t t-call="report_branding.document_blocks">
+                <t t-set="branding_block_position" t-value="'bottom'" />
+            </t>
+        </xpath>
+    </template>
+</odoo>
