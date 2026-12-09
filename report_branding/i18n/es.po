@@ -1,0 +1,1547 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* report_branding
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 17:37+0000\n"
+"PO-Revision-Date: 2026-12-09 17:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/report_options.py:0
+msgid "%(field)s is too large."
+msgstr "%(field)s es demasiado grande."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/report_options.py:0
+msgid ""
+"%(field)s must be a PNG or JPEG file: PDF documents do not render other "
+"formats reliably."
+msgstr ""
+"%(field)s debe ser un archivo PNG o JPEG: los documentos PDF no muestran "
+"otros formatos de forma fiable."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/report_options.py:0
+msgid "%(field)s must be between %(low)s and %(high)s."
+msgstr "%(field)s debe estar entre %(low)s y %(high)s."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/design_transfer.py:0
+msgid "%(name)s cannot be empty."
+msgstr "%(name)s no puede estar vacío."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/design_transfer.py:0
+msgid "%(name)s has a wrong value."
+msgstr "%(name)s tiene un valor incorrecto."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/design_transfer.py:0
+msgid "%(name)s is not a valid file."
+msgstr "%(name)s no es un archivo válido."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+msgid "%s is not valid."
+msgstr "%s no es válido."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+msgid "%s: its app is not installed, skipped."
+msgstr "%s: su aplicación no está instalada, se omite."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_show_page_numbers
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_show_page_numbers
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_show_page_numbers
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_show_page_numbers
+msgid "'Page 1 / 2' in the footer of PDF documents."
+msgstr "'Página 1 / 2' en el pie de página de los documentos PDF."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_style__header_spacing
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_style__margin_bottom
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_style__margin_top
+msgid "0: same as the general style."
+msgstr "0: igual que el estilo general."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_type.py:0
+msgid "1 Sample Street"
+msgstr "Calle Ejemplo 1"
+
+#. module: report_branding
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_mixin__branding_report_font_size__10
+#: model:ir.model.fields.selection,name:report_branding.selection__res_brand__branding_report_font_size__10
+#: model:ir.model.fields.selection,name:report_branding.selection__res_company__branding_report_font_size__10
+msgid "10 pt"
+msgstr "10 pt"
+
+#. module: report_branding
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_mixin__branding_report_font_size__11
+#: model:ir.model.fields.selection,name:report_branding.selection__res_brand__branding_report_font_size__11
+#: model:ir.model.fields.selection,name:report_branding.selection__res_company__branding_report_font_size__11
+msgid "11 pt"
+msgstr "11 pt"
+
+#. module: report_branding
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_mixin__branding_report_font_size__12
+#: model:ir.model.fields.selection,name:report_branding.selection__res_brand__branding_report_font_size__12
+#: model:ir.model.fields.selection,name:report_branding.selection__res_company__branding_report_font_size__12
+msgid "12 pt"
+msgstr "12 pt"
+
+#. module: report_branding
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_mixin__branding_report_font_size__9
+#: model:ir.model.fields.selection,name:report_branding.selection__res_brand__branding_report_font_size__9
+#: model:ir.model.fields.selection,name:report_branding.selection__res_company__branding_report_font_size__9
+msgid "9 pt"
+msgstr "9 pt"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.design_import_view_form
+msgid ""
+":\n"
+"                    the general style, if the file has it, and the documents it\n"
+"                    contains (with their extra blocks). Export the current designs first\n"
+"                    to keep a backup."
+msgstr ""
+": el estilo general, si el archivo lo incluye, y los documentos que contiene"
+" (con sus bloques adicionales). Exporte antes los diseños actuales para "
+"conservar una copia de seguridad."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.owner_styles
+msgid ""
+";\n"
+"                    color: preview-color-contrast("
+msgstr ""
+";\n"
+"                    color: preview-color-contrast("
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "<i class=\"fa fa-building-o me-1\" title=\"Company\"/>"
+msgstr "<i class=\"fa fa-building-o me-1\" title=\"Compañía\"/>"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.view_base_document_layout
+msgid ""
+"<i class=\"fa fa-paint-brush me-1\"/>\n"
+"                        More options and a full-page preview in Brand Kit"
+msgstr ""
+"<i class=\"fa fa-paint-brush me-1\"/> Más opciones y vista previa a página "
+"completa en Brand Kit"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid ""
+"<span class=\"small ms-1\">\n"
+"                                    (switch company in the top bar to edit another one)\n"
+"                                </span>"
+msgstr ""
+"<span class=\"small ms-1\">(cambie de compañía en la barra superior para "
+"editar otra)</span>"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid ""
+"<span class=\"small text-muted me-auto\">\n"
+"                                            Odoo's sample invoice with the general style.\n"
+"                                            Paper size, margins and page breaks show in the\n"
+"                                            PDF.\n"
+"                                        </span>"
+msgstr ""
+"<span class=\"small text-muted me-auto\">La factura de ejemplo de Odoo con "
+"el estilo general. El tamaño del papel, los márgenes y los saltos de página "
+"se ven en el PDF.</span>"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid ""
+"<strong>Only for this type of document.</strong> Leave\n"
+"                                    an option on \"Same as general style\" to keep the\n"
+"                                    design of every document."
+msgstr ""
+"<strong>Solo para este tipo de documento.</strong> Deje una opción en "
+"\"Igual que el estilo general\" para mantener el diseño de todos los "
+"documentos."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "<strong>Other modules change documents too.</strong>"
+msgstr "<strong>Otros módulos también modifican los documentos.</strong>"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid ""
+"<strong>The design of every printed document</strong>\n"
+"                                    of this company: invoices, quotations, delivery\n"
+"                                    slips, purchase orders and any other document. These\n"
+"                                    are Odoo's own document layout settings (Settings &gt;\n"
+"                                    Configure Document Layout), with Brand Kit's extras."
+msgstr ""
+"<strong>El diseño de todos los documentos impresos</strong> de esta "
+"compañía: facturas, presupuestos, albaranes, pedidos de compra y cualquier "
+"otro documento. Son los ajustes de diseño de documento del propio Odoo "
+"(Ajustes &gt; Configurar diseño de documento), con los extras de Brand Kit."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "<strong>Two backgrounds would be printed.</strong>"
+msgstr "<strong>Se imprimirían dos fondos.</strong>"
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_report_branding_design_import__file
+msgid "A design exported from Brand Kit."
+msgstr "Un diseño exportado desde Brand Kit."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+msgid "A document style belongs to exactly one owner."
+msgstr "Un estilo de documento pertenece a un único propietario."
+
+#. module: report_branding
+#: model:ir.model.constraint,message:report_branding.constraint_report_branding_document_style_company_type_unique
+msgid "A document type has one style per company."
+msgstr "Un tipo de documento tiene un estilo por compañía."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Address"
+msgstr "Dirección"
+
+#. module: report_branding
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_block__position__bottom
+msgid "After the totals"
+msgstr "Después de los totales"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__background_mode
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Background"
+msgstr "Fondo"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__background
+msgid "Background image"
+msgstr "Imagen de fondo"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_background_margin
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_background_margin
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__background_margin
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_background_margin
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_background_margin
+msgid "Background margin"
+msgstr "Margen del fondo"
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_table_header_color
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_table_header_color
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_table_header_color
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_table_header_color
+msgid ""
+"Background of table headers; the text colour follows for contrast. Empty: "
+"the style of the layout."
+msgstr ""
+"Fondo de los encabezados de tabla; el color del texto se adapta para dar "
+"contraste. Vacío: el estilo del diseño."
+
+#. module: report_branding
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_block__position__top
+msgid "Before the lines"
+msgstr "Antes de las líneas"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__block_id
+msgid "Block"
+msgstr "Bloque"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/design_transfer.py:0
+msgid "Blocks of %s must be a list."
+msgstr "Los bloques de %s deben ser una lista."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid ""
+"Blocks printed in the header and the footer of every\n"
+"                                        document."
+msgstr ""
+"Bloques impresos en el encabezado y el pie de página de todos los "
+"documentos."
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_margin_bottom
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_margin_bottom
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__margin_bottom
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_margin_bottom
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_margin_bottom
+msgid "Bottom margin"
+msgstr "Margen inferior"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Bottom margin (mm)"
+msgstr "Margen inferior (mm)"
+
+#. module: report_branding
+#: model:ir.model,name:report_branding.model_report_branding_document_block
+msgid "Brand Kit document block"
+msgstr "Bloque de documento de Brand Kit"
+
+#. module: report_branding
+#: model:ir.model,name:report_branding.model_report_branding_document_block_field
+msgid "Brand Kit document block field"
+msgstr "Campo de bloque de documento de Brand Kit"
+
+#. module: report_branding
+#: model:ir.model,name:report_branding.model_report_branding_mixin
+msgid "Brand Kit document options"
+msgstr "Opciones de documento de Brand Kit"
+
+#. module: report_branding
+#: model:ir.model,name:report_branding.model_report_branding_document_style
+msgid "Brand Kit document style"
+msgstr "Estilo de documento de Brand Kit"
+
+#. module: report_branding
+#: model:ir.model,name:report_branding.model_report_branding_document_type
+msgid "Brand Kit document type"
+msgstr "Tipo de documento de Brand Kit"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_background_conflicts
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_background_conflicts
+msgid "Branding Report Background Conflicts"
+msgstr "Conflictos de fondo"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_compatibility
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_compatibility
+msgid "Branding Report Compatibility"
+msgstr "Avisos de compatibilidad"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_logo_is_webp
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_logo_is_webp
+msgid "Branding Report Logo Is Webp"
+msgstr "El logo es WebP"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_theme_primary
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_theme_primary
+msgid "Branding Theme Primary"
+msgstr "Color primario del tema"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_theme_secondary
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_theme_secondary
+msgid "Branding Theme Secondary"
+msgstr "Color secundario del tema"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.design_import_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_list
+msgid "Changes from the general style"
+msgstr "Cambios respecto al estilo general"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__type_code
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__code
+msgid "Code"
+msgstr "Código"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Colours"
+msgstr "Colores"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid ""
+"Columns or computed values go in a module of your\n"
+"                                    own that extends the document template, as below\n"
+"                                    (Odoo's standard way, kept on upgrades)."
+msgstr ""
+"Las columnas o los valores calculados van en un módulo propio que extienda "
+"la plantilla del documento, como el de abajo (la forma estándar de Odoo, que"
+" se conserva en las actualizaciones)."
+
+#. module: report_branding
+#: model:ir.model,name:report_branding.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_design_import__company_id
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__company_id
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: report_branding
+#: model:ir.model,name:report_branding.model_base_document_layout
+msgid "Company Document Layout"
+msgstr "Diseño de documentos de la compañía"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_show_company_details
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_show_company_details
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__show_company_details
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_show_company_details
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_show_company_details
+msgid "Company details"
+msgstr "Detalles de la compañía"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__content
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Content"
+msgstr "Contenido"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_design_import__create_uid
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__create_uid
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__create_uid
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__create_uid
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_design_import__create_date
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__create_date
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__create_date
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__create_date
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.res_config_settings_view_form_document_layout
+msgid "Design documents (Brand Kit)"
+msgstr "Diseñar documentos (Brand Kit)"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__developer_snippet
+msgid "Developer Snippet"
+msgstr "Fragmento para desarrolladores"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_design_import__display_name
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__display_name
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__display_name
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__display_name
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__type_id
+msgid "Document"
+msgstr "Documento"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__document_note
+msgid "Document Note"
+msgstr "Nota del documento"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__document_template
+msgid "Document Template"
+msgstr "Plantilla del documento"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/wizards/design_import.py:0
+msgid "Document designs"
+msgstr "Diseños de documentos"
+
+#. module: report_branding
+#. odoo-javascript
+#: code:addons/report_branding/static/src/editor/document_preview.xml:0
+msgid "Document preview"
+msgstr "Vista previa del documento"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_document_style_ids
+msgid "Document styles"
+msgstr "Estilos de documento"
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_heading_color
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_heading_color
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_heading_color
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_heading_color
+msgid "Document titles and totals. Empty: the primary colour."
+msgstr "Títulos y totales del documento. Vacío: el color primario."
+
+#. module: report_branding
+#: model:ir.actions.act_window,name:report_branding.document_style_list_action
+#: model:ir.actions.server,name:report_branding.document_list_open_action
+#: model:ir.ui.menu,name:report_branding.menu_branding_document_style
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: report_branding
+#: model_terms:ir.actions.act_window,help:report_branding.document_style_list_action
+msgid ""
+"Documents come with the apps: install Invoicing, Sales, Inventory or\n"
+"                Purchase to style their documents separately. The general style applies\n"
+"                to every document meanwhile."
+msgstr ""
+"Los documentos llegan con las aplicaciones: instale Facturación, Ventas, "
+"Inventario o Compra para dar estilo a sus documentos por separado. Mientras "
+"tanto, el estilo general se aplica a todos los documentos."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Download the design of this document."
+msgstr "Descargar el diseño de este documento."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_list
+msgid "Download the general style and every document of the company (backup)."
+msgstr ""
+"Descargar el estilo general y todos los documentos de la compañía (copia de "
+"seguridad)."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Edit the general style"
+msgstr "Editar el estilo general"
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_block_field__label
+msgid "Empty: the name of the field."
+msgstr "Vacío: el nombre del campo."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_font_size
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_font_size
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_font_size
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_font_size
+msgid "Empty: the size of the layout."
+msgstr "Vacío: el tamaño del diseño."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Export"
+msgstr "Exportar"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_list
+msgid "Export all"
+msgstr "Exportar todo"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__block_ids
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Extra blocks"
+msgstr "Bloques adicionales"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+msgid "Fictitious sample document: only the style is the one of %(company)s."
+msgstr "Documento de ejemplo ficticio: solo el estilo es el de %(company)s."
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__field_path
+msgid "Field"
+msgstr "Campo"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__field_ids
+msgid "Fields"
+msgstr "Campos"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_design_import__file
+msgid "File"
+msgstr "Archivo"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_design_import__filename
+msgid "Filename"
+msgstr "Nombre del archivo"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Font"
+msgstr "Tipo de letra"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Footer"
+msgstr "Pie de página"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "For developers"
+msgstr "Para desarrolladores"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+#: model:ir.actions.act_window,name:report_branding.document_style_action
+#: model:ir.actions.server,name:report_branding.document_style_open_action
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_list
+msgid "General style"
+msgstr "Estilo general"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_header_image
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_header_image
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__header_image_mode
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_header_image
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_header_image
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Header image"
+msgstr "Imagen del encabezado"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__header_image
+msgid "Header image file"
+msgstr "Archivo de imagen del encabezado"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_header_image_height
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_header_image_height
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__header_image_height
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_header_image_height
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_header_image_height
+msgid "Header image height"
+msgstr "Altura de la imagen del encabezado"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Header image height (px)"
+msgstr "Altura de la imagen del encabezado (px)"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_header_spacing
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_header_spacing
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__header_spacing
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_header_spacing
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_header_spacing
+msgid "Header spacing"
+msgstr "Espaciado del encabezado"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Header spacing (mm)"
+msgstr "Espaciado del encabezado (mm)"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_heading_color
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_heading_color
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_heading_color
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_heading_color
+msgid "Headings"
+msgstr "Títulos"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Height (px)"
+msgstr "Altura (px)"
+
+#. module: report_branding
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__show_company_details__hide
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__show_page_numbers__hide
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__show_tagline__hide
+msgid "Hide"
+msgstr "Ocultar"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_design_import__id
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__id
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__id
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__id
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.design_import_view_form
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_list
+msgid "Import"
+msgstr "Importar"
+
+#. module: report_branding
+#: model:ir.model,name:report_branding.model_report_branding_design_import
+msgid "Import Brand Kit document designs"
+msgstr "Importar diseños de documentos de Brand Kit"
+
+#. module: report_branding
+#: model:ir.actions.act_window,name:report_branding.design_import_action
+#: model_terms:ir.ui.view,arch_db:report_branding.design_import_view_form
+msgid "Import document designs"
+msgstr "Importar diseños de documentos"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/wizards/design_import.py:0
+msgid "Imported: %s."
+msgstr "Importado: %s."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_background_margin
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_background_margin
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_background_margin
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_background_margin
+msgid ""
+"In millimetres: distance between the background and every edge of the sheet."
+" Printers rarely print right up to the edge."
+msgstr ""
+"En milímetros: distancia entre el fondo y cada borde de la hoja. Las "
+"impresoras rara vez imprimen hasta el mismo borde."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_header_spacing
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_margin_bottom
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_header_spacing
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_margin_bottom
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_header_spacing
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_margin_bottom
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_header_spacing
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_margin_bottom
+msgid "In millimetres; 0 keeps the paper format."
+msgstr "En milímetros; 0 mantiene el formato de papel."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_margin_top
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_margin_top
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_margin_top
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_margin_top
+msgid ""
+"In millimetres; 0 keeps the paper format. Increase it when the header grows "
+"(larger logo, header image)."
+msgstr ""
+"En milímetros; 0 mantiene el formato de papel. Auméntelo cuando crezca el "
+"encabezado (logo más grande, imagen del encabezado)."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_header_image_height
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_header_image_height
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_header_image_height
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_header_image_height
+msgid "In pixels."
+msgstr "En píxeles."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_logo_height
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_logo_height
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_logo_height
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_logo_height
+msgid "In pixels; 0 keeps the size of the layout."
+msgstr "En píxeles; 0 mantiene el tamaño del diseño."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid ""
+"In the Documents list, each type of document can change\n"
+"                                    its background, header image, margins and the blocks it\n"
+"                                    shows; everything else always follows this style."
+msgstr ""
+"En la lista Documentos, cada tipo de documento puede cambiar su fondo, la "
+"imagen del encabezado, los márgenes y los bloques que muestra; todo lo demás"
+" sigue siempre este estilo."
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__label
+msgid "Label"
+msgstr "Etiqueta"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_design_import__write_uid
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__write_uid
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__write_uid
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__write_uid
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_design_import__write_date
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__write_date
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__write_date
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__write_date
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Layout"
+msgstr "Diseño"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/design_transfer.py:0
+msgid "Layout %s is not installed."
+msgstr "El diseño %s no está instalado."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Layout default"
+msgstr "Por defecto del diseño"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Layout, font, logo and colours of every document."
+msgstr "Diseño, tipo de letra, logo y colores de todos los documentos."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid ""
+"Layout, fonts, colours, logo, address and footer always\n"
+"                                    come from the general style."
+msgstr ""
+"El diseño, los tipos de letra, los colores, el logo, la dirección y el pie "
+"de página proceden siempre del estilo general."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_list
+msgid ""
+"Layout, fonts, colours, logo, footer and page options of every document."
+msgstr ""
+"Diseño, tipos de letra, colores, logo, pie de página y opciones de página de"
+" todos los documentos."
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_logo_height
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_logo_height
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_logo_height
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_logo_height
+msgid "Logo height"
+msgstr "Altura del logo"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Logo height (px)"
+msgstr "Altura del logo (px)"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Look"
+msgstr "Aspecto"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Margin (mm)"
+msgstr "Margen (mm)"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Margins (mm, 0 = same as general style)"
+msgstr "Márgenes (mm, 0 = igual que el estilo general)"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid ""
+"Margins and paper size only show in the PDF. Increase\n"
+"                                        the top margin when the header grows (larger logo,\n"
+"                                        header image). 0 keeps the paper format."
+msgstr ""
+"Los márgenes y el tamaño del papel solo se ven en el PDF. Aumente el margen "
+"superior cuando crezca el encabezado (logo más grande, imagen del "
+"encabezado). 0 mantiene el formato de papel."
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__res_model
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__res_model
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__res_model
+msgid "Model"
+msgstr "Modelo"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Name of the field"
+msgstr "Nombre del campo"
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_type__record_variable
+msgid "Name of the record in the document template."
+msgstr "Nombre del registro en la plantilla del documento."
+
+#. module: report_branding
+#: model_terms:ir.actions.act_window,help:report_branding.document_style_list_action
+msgid "No documents yet"
+msgstr "Todavía no hay documentos"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+msgid "No sample available for this document: a blank page with its style."
+msgstr ""
+"No hay ejemplo disponible para este documento: una página en blanco con su "
+"estilo."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.preview_empty_document
+msgid ""
+"No sample is available for this document. This page shows\n"
+"                            the header, footer and page options it is printed with."
+msgstr ""
+"No hay ningún ejemplo disponible para este documento. Esta página muestra el"
+" encabezado, el pie de página y las opciones de página con los que se "
+"imprime."
+
+#. module: report_branding
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__background_mode__none
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__header_image_mode__none
+msgid "None"
+msgstr "Ninguno"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+msgid "Nothing was imported: %(error)s"
+msgstr "No se ha importado nada: %(error)s"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/compatibility.py:0
+msgid ""
+"OCA report_display_name_in_footer rebuilds the page numbers of the Standard "
+"and Folder layouts: they stay visible with those layouts."
+msgstr ""
+"El módulo report_display_name_in_footer de la OCA reconstruye los números de"
+" página de los diseños Standard y Folder: siguen visibles con esos diseños."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/compatibility.py:0
+msgid ""
+"OCA report_footer_html adds a footer to: %s. The bottom margin set here "
+"replaces the paper format's: keep room for it."
+msgstr ""
+"El módulo report_footer_html de la OCA añade un pie de página a: %s. El "
+"margen inferior configurado aquí sustituye al del formato de papel: deje "
+"espacio para él."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/compatibility.py:0
+msgid ""
+"OCA report_positioned_image places images on documents too: check they do "
+"not overlap the header image or the page background."
+msgstr ""
+"El módulo report_positioned_image de la OCA también coloca imágenes en los "
+"documentos: compruebe que no se superponen a la imagen del encabezado ni al "
+"fondo de página."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/compatibility.py:0
+msgid ""
+"OCA report_qweb_pdf_cover adds cover pages to: %s. Check how they look with "
+"the background."
+msgstr ""
+"El módulo report_qweb_pdf_cover de la OCA añade portadas a: %s. Compruebe "
+"cómo se ven con el fondo."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/compatibility.py:0
+msgid "OCA report_qweb_pdf_watermark also prints a background on: %s."
+msgstr ""
+"El módulo report_qweb_pdf_watermark de la OCA también imprime un fondo en: "
+"%s."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/compatibility.py:0
+msgid ""
+"OCA web_font_size_report_layout sets the text size of documents too, and "
+"takes precedence: leave Text size empty here and use its option on the "
+"company."
+msgstr ""
+"El módulo web_font_size_report_layout de la OCA también define el tamaño del"
+" texto de los documentos y tiene prioridad: deje vacío Tamaño del texto aquí"
+" y use su opción en la compañía."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_type__document_template
+msgid ""
+"Odoo template of the document body, for developers who extend it in a module"
+" of their own (shown in the document form, debug mode)."
+msgstr ""
+"Plantilla de Odoo del cuerpo del documento, para desarrolladores que la "
+"extienden en un módulo propio (se muestra en el formulario del documento, en"
+" modo de desarrollador)."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/compatibility.py:0
+msgid ""
+"Odoo's own layout background (Look > Background) is printed as well: set it "
+"to Blank."
+msgstr ""
+"También se imprime el fondo del diseño del propio Odoo (Aspecto > Fondo): "
+"póngalo en Vacío."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid ""
+"Odoo's own light background behind the content. Locked to Blank while a "
+"stationery background is set (Page tab): only one background is printed."
+msgstr ""
+"El fondo claro del propio Odoo detrás del contenido. Bloqueado en Vacío "
+"mientras haya un fondo de papel membretado (pestaña Página): solo se imprime"
+" un fondo."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.res_config_settings_view_form
+msgid "Open documents"
+msgstr "Abrir documentos"
+
+#. module: report_branding
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__background_mode__custom
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__header_image_mode__custom
+msgid "Own image"
+msgstr "Imagen propia"
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_background
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_background
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_background
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_background
+msgid ""
+"PNG or JPEG printed under every page and stretched to the sheet: letterhead,"
+" stationery with the commercial register details, watermark. Design it with "
+"the proportions of the paper format."
+msgstr ""
+"PNG o JPEG impreso bajo cada página y ajustado a la hoja: membrete, papel "
+"membretado con los datos del registro mercantil, marca de agua. Diséñelo con"
+" las proporciones del formato de papel."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Page"
+msgstr "Página"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.preview_page_numbers
+msgid "Page 1 / 1"
+msgstr "Página 1 / 1"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_background
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_background
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_background
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_background
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Page background"
+msgstr "Fondo de página"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_show_page_numbers
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_show_page_numbers
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__show_page_numbers
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_show_page_numbers
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_show_page_numbers
+msgid "Page numbers"
+msgstr "Números de página"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/design_transfer.py:0
+msgid "Paper format %s not found."
+msgstr "No se ha encontrado el formato de papel %s."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid ""
+"Paper size,\n"
+"                                            margins and page breaks show in the PDF."
+msgstr ""
+"El tamaño del papel, los márgenes y los saltos de página se ven en el PDF."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid ""
+"Paper, margins and the stationery printed under every\n"
+"                                        page."
+msgstr "Papel, márgenes y el papel membretado impreso bajo cada página."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Phone, email, bank account, tax ID..."
+msgstr "Teléfono, correo electrónico, cuenta bancaria, NIF..."
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__position
+msgid "Position"
+msgstr "Posición"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__preview
+msgid "Preview"
+msgstr "Vista previa"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__preview_template
+msgid "Preview Template"
+msgstr "Plantilla de vista previa"
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_type__report_ids
+msgid "Printed documents of this type."
+msgstr "Documentos impresos de este tipo."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid ""
+"Printed under every document. To print it on some\n"
+"                                            documents only, leave it empty here and set it in\n"
+"                                            those documents (Documents list)."
+msgstr ""
+"Se imprime bajo todos los documentos. Para imprimirlo solo en algunos, "
+"déjelo vacío aquí y configúrelo en esos documentos (lista Documentos)."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_type__preview_template
+msgid ""
+"QWeb template rendering the record in Odoo's preview page "
+"(web.html_preview_container)."
+msgstr ""
+"Plantilla QWeb que muestra el registro en la página de vista previa de Odoo "
+"(web.html_preview_container)."
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__record_variable
+msgid "Record Variable"
+msgstr "Variable del registro"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_list
+msgid "Replace designs with those of a file exported from Brand Kit."
+msgstr ""
+"Sustituir los diseños por los de un archivo exportado desde Brand Kit."
+
+#. module: report_branding
+#: model:ir.model,name:report_branding.model_ir_actions_report
+msgid "Report Action"
+msgstr "Acción de informe"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__report_ids
+msgid "Reports"
+msgstr "Informes"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__background_mode__company
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__header_image_mode__company
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__show_company_details__company
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__show_page_numbers__company
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__show_tagline__company
+msgid "Same as general style"
+msgstr "Igual que el estilo general"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_type.py:0
+msgid "Sample City"
+msgstr "Ciudad de ejemplo"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__sample_template
+msgid "Sample Template"
+msgstr "Plantilla de ejemplo"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Save & PDF preview"
+msgstr "Guardar y vista previa en PDF"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Save the general style and print a sample document as a real PDF."
+msgstr ""
+"Guardar el estilo general e imprimir un documento de ejemplo como un PDF "
+"real."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid "Save this style and open the sample document as a real PDF."
+msgstr "Guardar este estilo y abrir el documento de ejemplo como un PDF real."
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__sequence
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block_field__sequence
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__type_sequence
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_type__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: report_branding
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__show_company_details__show
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__show_page_numbers__show
+#: model:ir.model.fields.selection,name:report_branding.selection__report_branding_document_style__show_tagline__show
+msgid "Show"
+msgstr "Mostrar"
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_header_image
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_header_image
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_header_image
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_header_image
+msgid ""
+"Shown in the top right corner of the header (e.g. certifications or partner "
+"logos)."
+msgstr ""
+"Se muestra en la esquina superior derecha del encabezado (p. ej. "
+"certificaciones o logos de socios)."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/compatibility.py:0
+msgid ""
+"Some brands have their own layout (OCA brand_external_report_layout). Their "
+"documents take the layout, colours and font of the brand, and the page "
+"background, margins, header image and extra blocks of their company. Text "
+"size, logo height and heading and table header colours may not apply to "
+"them: the OCA module marks their pages with the brand's number where Odoo "
+"expects the company's."
+msgstr ""
+"Algunas marcas tienen su propio diseño (brand_external_report_layout de la "
+"OCA). Sus documentos toman el diseño, los colores y el tipo de letra de la "
+"marca, y el fondo de página, los márgenes, la imagen del encabezado y los "
+"bloques adicionales de su compañía. Puede que el tamaño del texto, la altura"
+" del logo y los colores de los títulos y de los encabezados de tabla no se "
+"les apliquen: el módulo de la OCA marca sus páginas con el número de la "
+"marca donde Odoo espera el de la compañía."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Stationery"
+msgstr "Papel membretado"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__style_id
+msgid "Style"
+msgstr "Estilo"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__summary
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_table_header_color
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_table_header_color
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_table_header_color
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_table_header_color
+msgid "Table headers"
+msgstr "Encabezados de tabla"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_show_tagline
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_show_tagline
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__show_tagline
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_show_tagline
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_show_tagline
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Tagline"
+msgstr "Lema"
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_style__type_code
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_type__code
+msgid ""
+"Technical key of the type, used by modules to add options to its document "
+"styles (e.g. invoice, delivery_slip)."
+msgstr ""
+"Clave técnica del tipo, que usan los módulos para añadir opciones a sus "
+"estilos de documento (p. ej. invoice, delivery_slip)."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_type__sample_template
+msgid ""
+"Template previewed when the type has no sample document of its own (e.g. "
+"Odoo's own sample invoice)."
+msgstr ""
+"Plantilla que se previsualiza cuando el tipo no tiene un documento de "
+"ejemplo propio (p. ej. la factura de ejemplo del propio Odoo)."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_type_style_view_form
+msgid ""
+"Text and fields of the document (e.g. the customer\n"
+"                                reference or a field of your own module), printed before\n"
+"                                the lines or after the totals. Text is formatted HTML;\n"
+"                                fields are printed as Odoo prints them."
+msgstr ""
+"Texto y campos del documento (p. ej. la referencia del cliente o un campo de"
+" su propio módulo), impresos antes de las líneas o después de los totales. "
+"El texto es HTML con formato; los campos se imprimen como los imprime Odoo."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_report_branding_document_style__block_ids
+msgid ""
+"Text and fields of the document printed before the lines or after the "
+"totals."
+msgstr ""
+"Texto y campos del documento impresos antes de las líneas o después de los "
+"totales."
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_font_size
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_font_size
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_font_size
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_font_size
+msgid "Text size"
+msgstr "Tamaño del texto"
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_show_company_details
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_show_company_details
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_show_company_details
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_show_company_details
+msgid "The company address block of the header."
+msgstr "El bloque de dirección de la compañía en el encabezado."
+
+#. module: report_branding
+#: model:ir.model.fields,help:report_branding.field_base_document_layout__branding_report_show_tagline
+#: model:ir.model.fields,help:report_branding.field_brand_document_layout__branding_report_show_tagline
+#: model:ir.model.fields,help:report_branding.field_report_branding_mixin__branding_report_show_tagline
+#: model:ir.model.fields,help:report_branding.field_res_company__branding_report_show_tagline
+msgid ""
+"The company tagline, in the header or the footer depending on the layout."
+msgstr ""
+"El lema de la compañía, en el encabezado o en el pie de página según el "
+"diseño."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.design_import_view_form
+msgid "The designs in the file replace those of"
+msgstr "Los diseños del archivo sustituyen a los de"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+msgid "The documents of the file are not valid."
+msgstr "Los documentos del archivo no son válidos."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_block.py:0
+msgid "The field %(path)s cannot be printed: %(reason)s."
+msgstr "No se puede imprimir el campo %(path)s: %(reason)s."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/wizards/design_import.py:0
+msgid "The file could not be read."
+msgstr "No se ha podido leer el archivo."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/wizards/design_import.py:0
+msgid "The file is not valid JSON."
+msgstr "El archivo no es un JSON válido."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/wizards/design_import.py:0
+msgid "The file is too large."
+msgstr "El archivo es demasiado grande."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/compatibility.py:0
+msgid ""
+"The layout %(layout)s is not one of Odoo's: the header image, page numbers, "
+"company details and tagline options may not apply to it. Text size, colours,"
+" margins and the page background do."
+msgstr ""
+"El diseño %(layout)s no es uno de los de Odoo: puede que las opciones de "
+"imagen del encabezado, números de página, detalles de la compañía y lema no "
+"se le apliquen. El tamaño del texto, los colores, los márgenes y el fondo de"
+" página sí."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/compatibility.py:0
+msgid ""
+"The paper format %(format)s passes its own margin arguments to wkhtmltopdf "
+"(OCA report_wkhtmltopdf_param): they may override the margins set here."
+msgstr ""
+"El formato de papel %(format)s pasa sus propios argumentos de margen a "
+"wkhtmltopdf (report_wkhtmltopdf_param de la OCA): pueden prevalecer sobre "
+"los márgenes configurados aquí."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.preview_empty_document
+msgid ""
+"The sample of this document could not be rendered (see the\n"
+"                            server log). Printed documents are not affected. This page\n"
+"                            shows the header, footer and page options it is printed\n"
+"                            with."
+msgstr ""
+"No se ha podido generar el ejemplo de este documento (consulte el registro "
+"del servidor). Los documentos impresos no se ven afectados. Esta página "
+"muestra el encabezado, el pie de página y las opciones de página con los que"
+" se imprime."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+msgid "This file is not a Brand Kit document design."
+msgstr "Este archivo no es un diseño de documento de Brand Kit."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid ""
+"This logo is a WebP image: in PDF documents its\n"
+"                                            transparent areas print black. Upload it as PNG or\n"
+"                                            SVG."
+msgstr ""
+"Este logo es una imagen WebP: en los documentos PDF sus zonas transparentes "
+"se imprimen en negro. Súbalo como PNG o SVG."
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_block__title
+msgid "Title"
+msgstr "Título"
+
+#. module: report_branding
+#: model:ir.model.fields,field_description:report_branding.field_base_document_layout__branding_report_margin_top
+#: model:ir.model.fields,field_description:report_branding.field_brand_document_layout__branding_report_margin_top
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_document_style__margin_top
+#: model:ir.model.fields,field_description:report_branding.field_report_branding_mixin__branding_report_margin_top
+#: model:ir.model.fields,field_description:report_branding.field_res_company__branding_report_margin_top
+msgid "Top margin"
+msgstr "Margen superior"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "Top margin (mm)"
+msgstr "Margen superior (mm)"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/design_transfer.py:0
+msgid "Unknown keys in %(where)s: %(keys)s"
+msgstr "Claves desconocidas en %(where)s: %(keys)s"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/document_style.py:0
+msgid "Unknown keys in the file: %s"
+msgstr "Claves desconocidas en el archivo: %s"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/design_transfer.py:0
+msgid "Wrong block fields in %s."
+msgstr "Campos de bloque incorrectos en %s."
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/design_transfer.py:0
+msgid "Wrong block in %s."
+msgstr "Bloque incorrecto en %s."
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.document_style_view_form
+msgid "e.g. Global Business Solutions"
+msgstr "p. ej. Soluciones empresariales globales"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.owner_styles
+msgid "font-size:"
+msgstr "font-size:"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.owner_styles
+msgid ""
+"h2, .o_total strong, .o_company_tagline {\n"
+"                    color:"
+msgstr ""
+"h2, .o_total strong, .o_company_tagline {\n"
+"                    color:"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.owner_styles
+msgid ""
+"img.o_company_logo, img.o_company_logo_small, img.o_company_logo_big {\n"
+"                    max-height:"
+msgstr ""
+"img.o_company_logo, img.o_company_logo_small, img.o_company_logo_big {\n"
+"                    max-height:"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.owner_styles
+msgid "pt;"
+msgstr "pt;"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.owner_styles
+msgid ""
+"px;\n"
+"                    max-width: none;\n"
+"                    height: auto;\n"
+"                }"
+msgstr ""
+"px;\n"
+"                    max-width: none;\n"
+"                    height: auto;\n"
+"                }"
+
+#. module: report_branding
+#: model_terms:ir.ui.view,arch_db:report_branding.owner_styles
+msgid ""
+"table thead th {\n"
+"                    background-color:"
+msgstr ""
+"table thead th {\n"
+"                    background-color:"
+
+#. module: report_branding
+#. odoo-python
+#: code:addons/report_branding/models/design_transfer.py:0
+msgid "the general style"
+msgstr "el estilo general"

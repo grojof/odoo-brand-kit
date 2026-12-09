@@ -104,6 +104,9 @@ Not built, reused from the OCA instead and installed from the hub: menu visibili
 ## Progress
 
 - **Phase 1** — done.
+- **Phase 9 (2026-12-09)** — done: Spanish translations of every module, docs reviewed,
+  `SECURITY.md`, `CONTRIBUTING.md`, [changelog](../CHANGELOG.md); release `18.0.1.0.0`
+  (Beta).
 - **Phase 8 (2026-12-09)** — done: compatibility with OCA `web_dark_mode` and
   `web_responsive` through the theme's variables and a CI job, warnings for overlapping
   OCA modules, Website login options

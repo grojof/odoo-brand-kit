@@ -10,7 +10,7 @@
     "author": "Guillermo Rojo",
     "maintainers": ["grojof"],
     "license": "AGPL-3",
-    "development_status": "Alpha",
+    "development_status": "Beta",
     "depends": ["base_setup", "web"],
     "data": [
         "views/res_config_settings_views.xml",

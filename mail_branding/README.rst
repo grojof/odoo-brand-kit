@@ -10,9 +10,9 @@ Brand Kit: Emails
    !! source digest: sha256:93f02540f4b91796a6ccd4e7da3a3eefe636f5dbfd87ac264852185766b54275
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Alpha
+    :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
@@ -51,11 +51,6 @@ emails (OCA ``mail_debrand``, ``mail_brand``, ``mail_layout_force``,
 ``mail_show_follower``, Odoo's Peppol and Recruitment), about other
 customisations of the email layouts and about layouts edited in the
 database.
-
-.. IMPORTANT::
-   This is an alpha version, the data model and design can change at any time without warning.
-   Only for development or testing purpose, do not use in production.
-   `More details on development status <https://odoo-community.org/page/development-status>`_
 
 **Table of contents**
 

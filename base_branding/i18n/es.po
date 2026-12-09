@@ -375,7 +375,7 @@ msgid ""
 "The design around every email: header, logo, footer and \"Powered by\", with"
 " a preview. The text of each email stays in its email template."
 msgstr ""
-"El diseño alrededor de cada correo: cabecera, logo, pie y \"Con la "
+"El diseño alrededor de cada correo: encabezado, logo, pie y \"Con la "
 "tecnología de\", con vista previa. El texto de cada correo sigue en su "
 "plantilla de correo."
 

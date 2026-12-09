@@ -1,0 +1,342 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* report_branding_brand
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 17:37+0000\n"
+"PO-Revision-Date: 2026-12-09 17:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_show_page_numbers
+msgid "'Page 1 / 2' in the footer of PDF documents."
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid ""
+"<strong>The design of this brand's documents</strong>:\n"
+"                                    invoices, quotations, delivery slips and contracts\n"
+"                                    that have this brand. Documents without a brand keep\n"
+"                                    the style of their company."
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.constraint,message:report_branding_brand.constraint_report_branding_document_style_one_owner
+msgid "A document style belongs to a company or to a brand."
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.constraint,message:report_branding_brand.constraint_report_branding_document_style_brand_type_unique
+msgid "A document type has one style per brand."
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Address"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_background_margin
+msgid "Background margin"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Background margin (mm)"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_table_header_color
+msgid ""
+"Background of table headers; the text colour follows for contrast. Empty: "
+"the style of the layout."
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_margin_bottom
+msgid "Bottom margin"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Bottom margin (mm)"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model,name:report_branding_brand.model_res_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_report_branding_document_style__brand_id
+msgid "Brand"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model,name:report_branding_brand.model_brand_document_layout
+msgid "Brand Document Layout"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model,name:report_branding_brand.model_report_branding_document_style
+msgid "Brand Kit document style"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_preview
+msgid "Branding Report Preview"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Colours"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model,name:report_branding_brand.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_show_company_details
+msgid "Company details"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Content"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_document_style_ids
+msgid "Document styles"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_heading_color
+msgid "Document titles and totals. Empty: the primary colour."
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_form_view
+msgid "Documents"
+msgstr ""
+
+#. module: report_branding_brand
+#. odoo-python
+#: code:addons/report_branding_brand/models/res_brand.py:0
+msgid "Documents of %s"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_font_size
+msgid "Empty: the size of the layout."
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Footer"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_header_image
+msgid "Header image"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_header_image_height
+msgid "Header image height"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Header image height (px)"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_header_spacing
+msgid "Header spacing"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Header spacing (mm)"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_heading_color
+msgid "Headings"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_background_margin
+msgid ""
+"In millimetres: distance between the background and every edge of the sheet."
+" Printers rarely print right up to the edge."
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_header_spacing
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_margin_bottom
+msgid "In millimetres; 0 keeps the paper format."
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_margin_top
+msgid ""
+"In millimetres; 0 keeps the paper format. Increase it when the header grows "
+"(larger logo, header image)."
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_header_image_height
+msgid "In pixels."
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_logo_height
+msgid "In pixels; 0 keeps the size of the layout."
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Layout"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Layout default"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_logo_height
+msgid "Logo height"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Logo height (px)"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Look"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.brand_document_layout_form_view
+msgid "More options and a full-page preview in Brand Kit"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid ""
+"Odoo's sample invoice with the style of this\n"
+"                                        brand. Paper size, margins and page breaks show\n"
+"                                        in the PDF."
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_config_settings_view_form
+msgid "Open a brand and click Documents."
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_config_settings_view_form
+msgid "Open brands"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_background
+msgid ""
+"PNG or JPEG printed under every page and stretched to the sheet: letterhead,"
+" stationery with the commercial register details, watermark. Design it with "
+"the proportions of the paper format."
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Page"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_background
+msgid "Page background"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_show_page_numbers
+msgid "Page numbers"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_header_image
+msgid ""
+"Shown in the top right corner of the header (e.g. certifications or partner "
+"logos)."
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Stationery"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_form_view
+msgid "Style of this brand's documents (Brand Kit)"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_table_header_color
+msgid "Table headers"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_show_tagline
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Tagline"
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_font_size
+msgid "Text size"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid ""
+"The brand has its own design only with a layout of\n"
+"                                    its own: choose it below. Without one, its documents\n"
+"                                    look as the company's."
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_show_company_details
+msgid "The company address block of the header."
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,help:report_branding_brand.field_res_brand__branding_report_show_tagline
+msgid ""
+"The company tagline, in the header or the footer depending on the layout."
+msgstr ""
+
+#. module: report_branding_brand
+#: model:ir.model.fields,field_description:report_branding_brand.field_res_brand__branding_report_margin_top
+msgid "Top margin"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "Top margin (mm)"
+msgstr ""
+
+#. module: report_branding_brand
+#: model_terms:ir.ui.view,arch_db:report_branding_brand.res_brand_view_form_report
+msgid "What each document of this brand changes"
+msgstr ""

@@ -10,9 +10,9 @@ Brand Kit: Quotations and sales orders
    !! source digest: sha256:d3d6e3cafaa6088565dfc03555d72839f1e49ca0da6bbcf5fd160d1b82f9360b
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Alpha
+    :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
@@ -29,11 +29,6 @@ preview is reused), so each one can have its own document style
 (background, header image, margins, company details, tagline, page
 numbers) and is previewed with a fictitious sample document (built in
 memory, never saved) in the document style editor.
-
-.. IMPORTANT::
-   This is an alpha version, the data model and design can change at any time without warning.
-   Only for development or testing purpose, do not use in production.
-   `More details on development status <https://odoo-community.org/page/development-status>`_
 
 **Table of contents**
 

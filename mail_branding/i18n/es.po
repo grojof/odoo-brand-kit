@@ -1,0 +1,848 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mail_branding
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 17:37+0000\n"
+"PO-Revision-Date: 2026-12-09 17:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid ""
+"\"Debrand emails\" (mail_debrand) removes \"Powered by Odoo\" and every link"
+" to odoo.com when emails are sent, whatever the option here."
+msgstr ""
+"\"Debrand emails\" (mail_debrand) quita \"Con la tecnología de Odoo\" y "
+"todos los enlaces a odoo.com al enviar los correos, sea cual sea la opción "
+"elegida aquí."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid ""
+"\"Force email layout\" (mail_layout_force) sends some emails with another "
+"layout (%s): only Odoo's layouts get these options."
+msgstr ""
+"\"Force email layout\" (mail_layout_force) envía algunos correos con otro "
+"diseño (%s): solo los diseños de Odoo reciben estas opciones."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid ""
+"\"Mail brand\" (mail_brand) replaces the logo of light emails: the logo "
+"height does not apply to them."
+msgstr ""
+"\"Mail brand\" (mail_brand) sustituye el logo de los correos sencillos: la "
+"altura del logo no se les aplica."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "\"Powered by Odoo\""
+msgstr "\"Con la tecnología de Odoo\""
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_powered_by
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_powered_by
+msgid "\"Powered by Odoo\" in emails"
+msgstr "\"Con la tecnología de Odoo\" en los correos"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid ""
+"\"Show followers\" (mail_show_follower) adds a box with the recipients at "
+"the top of emails, not shown in the preview."
+msgstr ""
+"\"Show followers\" (mail_show_follower) añade un recuadro con los "
+"destinatarios en la parte superior de los correos, que no se muestra en la "
+"vista previa."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid "%s (created in the database)"
+msgstr "%s (creada en la base de datos)"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "<i class=\"fa fa-building-o me-1\" title=\"Company\"/>"
+msgstr "<i class=\"fa fa-building-o me-1\" title=\"Compañía\"/>"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.email_template_form
+msgid ""
+"<span class=\"me-auto\">\n"
+"                        This is the text of the email. When Odoo sends it inside its email\n"
+"                        layout (quotations, invoices, notifications…), the header, logo\n"
+"                        and footer around it come from Brand Kit. Preview shows the text\n"
+"                        only.\n"
+"                    </span>"
+msgstr ""
+"<span class=\"me-auto\">Este es el texto del correo. Cuando Odoo lo envía "
+"dentro de su diseño de correo (presupuestos, facturas, notificaciones…), el "
+"encabezado, el logo y el pie de página que lo rodean vienen de Brand Kit. La"
+" vista previa muestra solo el texto.</span>"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"<span class=\"small ms-1\">\n"
+"                                    (switch company in the top bar to edit another one)\n"
+"                                </span>"
+msgstr ""
+"<span class=\"small ms-1\">(cambie de compañía en la barra superior para "
+"editar otra)</span>"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"<span class=\"small text-muted me-auto\">\n"
+"                                            A fictitious email, as recipients receive it.\n"
+"                                        </span>"
+msgstr ""
+"<span class=\"small text-muted me-auto\">Un correo ficticio, tal como lo "
+"reciben los destinatarios.</span>"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "<strong>Other modules change emails too.</strong>"
+msgstr "<strong>Otros módulos también cambian los correos.</strong>"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"<strong>The design around every email</strong> of\n"
+"                                    this company: header, logo, footer and buttons of\n"
+"                                    quotations, orders and invoices sent by email,\n"
+"                                    notifications of records, invitations and\n"
+"                                    confirmations. Change it here and see it in the\n"
+"                                    preview. Without changes, emails look as in Odoo."
+msgstr ""
+"<strong>El diseño alrededor de cada correo</strong> de esta compañía: "
+"encabezado, logo, pie de página y botones de los presupuestos, pedidos y "
+"facturas enviados por correo, de las notificaciones de registros, de las "
+"invitaciones y de las confirmaciones. Cámbielo aquí y véalo en la vista "
+"previa. Sin cambios, los correos se ven como en Odoo."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"<strong>The text of each email</strong> (what a\n"
+"                                    quotation email says…) is its email template: edit it\n"
+"                                    in Email templates. Odoo puts it inside this design\n"
+"                                    when it sends the email."
+msgstr ""
+"<strong>El texto de cada correo</strong> (lo que dice el correo de un "
+"presupuesto…) es su plantilla de correo electrónico: edítelo en Plantillas "
+"de correo electrónico. Odoo lo coloca dentro de este diseño al enviar el "
+"correo."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"A few templates have a complete design of their own\n"
+"                                    (portal and signup invitations): they look as their\n"
+"                                    template says. The OCA module \"Debrand emails\"\n"
+"                                    (mail_debrand) removes \"Powered by Odoo\" from them."
+msgstr ""
+"Algunas plantillas tienen un diseño completo propio (invitaciones al portal "
+"y de registro): se ven como indica su plantilla. El módulo de la OCA "
+"\"Debrand emails\" (mail_debrand) les quita \"Con la tecnología de Odoo\"."
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_footer
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_footer
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_footer
+msgid ""
+"Added under the company details at the bottom of emails (e.g. a legal "
+"notice). It shows wherever Odoo shows its footer."
+msgstr ""
+"Se añade bajo los datos de la compañía al final de los correos (p. ej. un "
+"aviso legal). Aparece allí donde Odoo muestra su pie de página."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "Appointment"
+msgstr "Cita"
+
+#. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_company__branding_mail_footer_scope__odoo
+msgid "As Odoo: quotations, orders and invoices sent by email"
+msgstr "Como Odoo: presupuestos, pedidos y facturas enviados por correo"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Banner"
+msgstr "Banner"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Banner link"
+msgstr "Enlace del banner"
+
+#. module: mail_branding
+#: model:ir.model,name:mail_branding.model_mail_branding_editor
+msgid "Brand Kit email editor"
+msgstr "Editor de correos de Brand Kit"
+
+#. module: mail_branding
+#: model:ir.model,name:mail_branding.model_mail_branding_mixin
+msgid "Brand Kit email options"
+msgstr "Opciones de correo de Brand Kit"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_banner_version
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_banner_version
+msgid "Branding Mail Banner Version"
+msgstr "Versión del banner del correo"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_theme_primary
+msgid "Branding Theme Primary"
+msgstr "Color primario del tema"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_theme_secondary
+msgid "Branding Theme Secondary"
+msgstr "Color secundario del tema"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Button colour"
+msgstr "Color del botón"
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_header_color
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_header_color
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_header_color
+msgid ""
+"Colour of the header band. Empty: Odoo's email header colour (General "
+"Settings)."
+msgstr ""
+"Color de la franja de encabezado. Vacío: el color del encabezado del correo "
+"electrónico de Odoo (Opciones generales)."
+
+#. module: mail_branding
+#: model:ir.model,name:mail_branding.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__compatibility
+msgid "Compatibility"
+msgstr "Compatibilidad"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.email_template_form
+msgid "Design emails"
+msgstr "Diseñar correos"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.res_config_settings_view_form_mail
+msgid "Design emails (Brand Kit)"
+msgstr "Diseñar correos (Brand Kit)"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "Do not hesitate to contact us if you have any questions."
+msgstr "No dude en ponerse en contacto con nosotros si tiene alguna pregunta."
+
+#. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__mail_branding_editor__sample__document
+msgid "Document sent to a customer"
+msgstr "Documento enviado a un cliente"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__email_secondary_color
+msgid "Email Button Color"
+msgstr "Color del botón del correo electrónico"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__email_primary_color
+msgid "Email Header Color"
+msgstr "Color del encabezado del correo electrónico"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_banner
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_banner
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_banner
+msgid "Email banner"
+msgstr "Banner del correo"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_banner_url
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_banner_url
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_banner_url
+msgid "Email banner link"
+msgstr "Enlace del banner del correo"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_footer_scope
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_footer_scope
+msgid "Email footer in"
+msgstr "Pie de página del correo en"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_footer
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_footer
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_footer
+msgid "Email footer text"
+msgstr "Texto del pie de página del correo"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_header_band
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_header_band
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_header_band
+msgid "Email header band"
+msgstr "Franja de encabezado del correo"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_header_color
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_header_color
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_header_color
+msgid "Email header colour"
+msgstr "Color del encabezado del correo"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_logo_height
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_mixin__branding_mail_logo_height
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_logo_height
+msgid "Email logo height"
+msgstr "Altura del logo del correo"
+
+#. module: mail_branding
+#. odoo-javascript
+#: code:addons/mail_branding/static/src/editor/mail_preview.xml:0
+msgid "Email preview"
+msgstr "Vista previa del correo"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Email templates"
+msgstr "Plantillas de correo electrónico"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+#: model:ir.actions.act_window,name:mail_branding.mail_editor_action
+#: model:ir.actions.server,name:mail_branding.mail_editor_open_action
+#: model:ir.ui.menu,name:mail_branding.menu_branding_mail
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Emails"
+msgstr "Correos"
+
+#. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__res_company__branding_mail_footer_scope__external
+msgid "Every email to customers and other external recipients"
+msgstr "Todos los correos a clientes y otros destinatarios externos"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__sample
+msgid "Example"
+msgstr "Ejemplo"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Facebook"
+msgstr "Facebook"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__social_facebook
+msgid "Facebook Account"
+msgstr "Cuenta de Facebook"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Footer"
+msgstr "Pie de página"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Footer in"
+msgstr "Pie de página en"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "GitHub"
+msgstr "GitHub"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__social_github
+msgid "GitHub Account"
+msgstr "Cuenta de GitHub"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Header band"
+msgstr "Franja de encabezado"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Header colour"
+msgstr "Color del encabezado"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"Header colour: of the header band (empty: Odoo's\n"
+"                                    email header colour). Button colour: Odoo's email\n"
+"                                    button colour (General Settings), which Odoo sets\n"
+"                                    again when the colours of documents change."
+msgstr ""
+"Color del encabezado: el de la franja de encabezado (vacío: el color del "
+"encabezado del correo electrónico de Odoo). Color del botón: el color del "
+"botón del correo electrónico de Odoo (Opciones generales), que Odoo vuelve a"
+" establecer cuando cambian los colores de los documentos."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "Hello %s,"
+msgstr "Hola, %s:"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_banner
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_banner
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_banner
+msgid ""
+"Image under the header of emails (PNG or JPEG, 512 KB and 1800 pixels wide "
+"at most), e.g. a campaign: in light emails and in emails with a button to "
+"the document. Many email clients show images only when the reader allows it:"
+" never put information the email needs in it."
+msgstr ""
+"Imagen bajo el encabezado de los correos (PNG o JPEG, como máximo 512 KB y "
+"1800 píxeles de ancho), p. ej. una campaña: en los correos sencillos y en "
+"los correos con un botón al documento. Muchos clientes de correo solo "
+"muestran las imágenes si el lector lo permite: no ponga en ella información "
+"que el correo necesite."
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_logo_height
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_logo_height
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_logo_height
+msgid ""
+"In pixels. Odoo sends the logo 180 pixels wide at most: a taller logo may "
+"look blurry."
+msgstr ""
+"En píxeles. Odoo envía el logo con un ancho máximo de 180 píxeles: un logo "
+"más alto puede verse borroso."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Instagram"
+msgstr "Instagram"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__social_instagram
+msgid "Instagram Account"
+msgstr "Cuenta de Instagram"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid ""
+"Invoices sent through Peppol keep the Peppol notice of Odoo under the "
+"signature."
+msgstr ""
+"Las facturas enviadas por Peppol mantienen el aviso de Peppol de Odoo bajo "
+"la firma."
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__mail_branding_editor__sample__light
+msgid "Light email"
+msgstr "Correo sencillo"
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_footer_scope
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_footer_scope
+msgid ""
+"Light emails always have the footer. In other emails Odoo shows it only in "
+"documents sent by email; this option adds it to every notification sent by a"
+" user of the company to an external recipient (not to emails sent from email"
+" templates by automated actions)."
+msgstr ""
+"Los correos sencillos siempre tienen el pie de página. En los demás correos,"
+" Odoo solo lo muestra en los documentos enviados por correo; esta opción lo "
+"añade a todas las notificaciones que un usuario de la compañía envía a un "
+"destinatario externo (no a los correos enviados desde plantillas de correo "
+"electrónico por acciones automatizadas)."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__social_linkedin
+msgid "LinkedIn Account"
+msgstr "Cuenta de LinkedIn"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid ""
+"Links to an odoo.com address (footer text, banner, social links or company "
+"website) are removed by mail_debrand too, the banner with its link."
+msgstr ""
+"mail_debrand también quita los enlaces a una dirección de odoo.com (texto "
+"del pie de página, banner, redes sociales o sitio web de la compañía); en el"
+" caso del banner, lo quita junto con su enlace."
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_social_links
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_social_links
+msgid ""
+"Links to the company's social media accounts in the footer of emails, as "
+"text (they read well in every email client)."
+msgstr ""
+"Enlaces a las cuentas de redes sociales de la compañía en el pie de página "
+"de los correos, como texto (se leen bien en cualquier cliente de correo)."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Logo height (px)"
+msgstr "Altura del logo (px)"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Look"
+msgstr "Aspecto"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "Meeting with %s"
+msgstr "Reunión con %s"
+
+#. module: mail_branding
+#: model:ir.model.fields.selection,name:mail_branding.selection__mail_branding_editor__sample__notification
+msgid "Notification of a record"
+msgstr "Notificación de un registro"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.res_config_settings_view_form
+msgid "Open emails"
+msgstr "Abrir correos"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid ""
+"Other modules change Odoo's email layouts and may change how these options "
+"look: %s."
+msgstr ""
+"Otros módulos cambian los diseños de correo de Odoo y pueden cambiar cómo se"
+" ven estas opciones: %s."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"PNG or JPEG, 512 KB and 1800 pixels wide at most.\n"
+"                                    Shown under the header where Odoo shows a header.\n"
+"                                    Many email clients show images only when the\n"
+"                                    reader allows it: keep the information of the\n"
+"                                    email in its text."
+msgstr ""
+"PNG o JPEG, como máximo 512 KB y 1800 píxeles de ancho. Se muestra bajo el "
+"encabezado allí donde Odoo muestra un encabezado. Muchos clientes de correo "
+"solo muestran las imágenes si el lector lo permite: mantenga la información "
+"del correo en su texto."
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_header_band
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_header_band
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_header_band
+msgid ""
+"Paint the top of emails with the email header colour and the logo: in emails"
+" with a button to the document (quotations, invoices, notifications of "
+"records) and in light emails (invitations, confirmations…). Off: Odoo's "
+"header."
+msgstr ""
+"Pinta la parte superior de los correos con el color del encabezado del "
+"correo y el logo: en los correos con un botón al documento (presupuestos, "
+"facturas, notificaciones de registros) y en los correos sencillos "
+"(invitaciones, confirmaciones…). Desactivado: el encabezado de Odoo."
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__preview
+msgid "Preview"
+msgstr "Vista previa"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "Quotation"
+msgstr "Presupuesto"
+
+#. module: mail_branding
+#: model:ir.model,name:mail_branding.model_ir_qweb
+msgid "Qweb"
+msgstr "Qweb"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid ""
+"Recruitment (hr_recruitment) makes the background around light emails white."
+msgstr ""
+"Reclutamiento (hr_recruitment) pone en blanco el fondo alrededor de los "
+"correos sencillos."
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_powered_by
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_powered_by
+msgid "Show \"Powered by Odoo\" at the bottom of emails, as Odoo does."
+msgstr ""
+"Muestra \"Con la tecnología de Odoo\" al final de los correos, como hace "
+"Odoo."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Social links"
+msgstr "Redes sociales"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__branding_mail_social_links
+#: model:ir.model.fields,field_description:mail_branding.field_res_company__branding_mail_social_links
+msgid "Social links in emails"
+msgstr "Redes sociales en los correos"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "Task"
+msgstr "Tarea"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "Text"
+msgstr "Texto"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"Text, links and simple formatting (bold, lists):\n"
+"                                    images are not allowed. The preview shows the\n"
+"                                    change when you click outside the text."
+msgstr ""
+"Texto, enlaces y formato sencillo (negrita, listas): no se permiten "
+"imágenes. La vista previa muestra el cambio al hacer clic fuera del texto."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_branding_mixin.py:0
+msgid "The banner link must be a web address (https://...)."
+msgstr "El enlace del banner debe ser una dirección web (https://...)."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"The company's social media accounts (also in the\n"
+"                                    company form). Full web addresses only; empty ones\n"
+"                                    are not shown."
+msgstr ""
+"Las cuentas de redes sociales de la compañía (también en el formulario de la"
+" compañía). Solo direcciones web completas; las vacías no se muestran."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "The deadline of this task moved to next Friday."
+msgstr "La fecha límite de esta tarea se ha aplazado al próximo viernes."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_branding_mixin.py:0
+msgid "The email banner cannot be used: %s"
+msgstr "No se puede usar el banner del correo: %s"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_branding_mixin.py:0
+msgid "The email banner is %(width)s pixels wide: %(max)s at most."
+msgstr ""
+"El banner del correo tiene %(width)s píxeles de ancho: el máximo es %(max)s."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_branding_mixin.py:0
+msgid "The email header colour must be a colour like #1f3a5f."
+msgstr "El color del encabezado del correo debe ser un color como #1f3a5f."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid ""
+"The email layout %s was edited in the database and Odoo's updates no longer "
+"reach it: Brand Kit's options depend on its structure."
+msgstr ""
+"El diseño de correo %s se editó en la base de datos y las actualizaciones de"
+" Odoo ya no le llegan: las opciones de Brand Kit dependen de su estructura."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/compatibility.py:0
+msgid ""
+"The email layout %s was edited in the database: the edit is lost the next "
+"time its module is updated."
+msgstr ""
+"El diseño de correo %s se editó en la base de datos: el cambio se perderá la"
+" próxima vez que se actualice su módulo."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid ""
+"The footer is the company details, the text above\n"
+"                                    and \"Powered by\". Light emails always have it. In\n"
+"                                    the other emails Odoo shows it only in documents\n"
+"                                    sent by email; choose \"Every email to customers…\"\n"
+"                                    to add it to the notifications of records too (see\n"
+"                                    the \"Notification of a record\" example)."
+msgstr ""
+"El pie de página son los datos de la compañía, el texto de arriba y \"Con la"
+" tecnología de\". Los correos sencillos siempre lo tienen. En los demás "
+"correos, Odoo solo lo muestra en los documentos enviados por correo; elija "
+"\"Todos los correos a clientes…\" para añadirlo también a las notificaciones"
+" de registros (vea el ejemplo \"Notificación de un registro\")."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_branding_mixin.py:0
+msgid "The logo height of emails must be between %(low)s and %(high)s pixels."
+msgstr ""
+"La altura del logo de los correos debe estar entre %(low)s y %(high)s "
+"píxeles."
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "TikTok"
+msgstr "TikTok"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__social_tiktok
+msgid "TikTok Account"
+msgstr "Cuenta de TikTok"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "View Appointment"
+msgstr "Ver cita"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "View Quotation"
+msgstr "Ver presupuesto"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "View Task"
+msgstr "Ver tarea"
+
+#. module: mail_branding
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_editor__branding_mail_banner_url
+#: model:ir.model.fields,help:mail_branding.field_mail_branding_mixin__branding_mail_banner_url
+#: model:ir.model.fields,help:mail_branding.field_res_company__branding_mail_banner_url
+msgid "Web address opened by a click on the banner (optional)."
+msgstr "Dirección web que se abre al hacer clic en el banner (opcional)."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "Website redesign"
+msgstr "Rediseño del sitio web"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "X"
+msgstr "X"
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__social_twitter
+msgid "X Account"
+msgstr "Cuenta de X"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "YouTube"
+msgstr "YouTube"
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "Your appointment is confirmed for Monday at 10:00."
+msgstr "Su cita está confirmada para el lunes a las 10:00."
+
+#. module: mail_branding
+#. odoo-python
+#: code:addons/mail_branding/models/mail_editor.py:0
+msgid "Your quotation S00042 amounting to $ 1,250.00 is ready for review."
+msgstr ""
+"Su presupuesto S00042 por un importe de 1.250,00 € está disponible para su "
+"revisión."
+
+#. module: mail_branding
+#: model:ir.model.fields,field_description:mail_branding.field_mail_branding_editor__social_youtube
+msgid "Youtube Account"
+msgstr "Cuenta de Youtube"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "e.g. a legal notice"
+msgstr "p. ej. un aviso legal"
+
+#. module: mail_branding
+#: model_terms:ir.ui.view,arch_db:mail_branding.mail_editor_view_form
+msgid "https://…"
+msgstr "https://…"

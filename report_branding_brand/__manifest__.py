@@ -10,7 +10,7 @@
     "author": "Guillermo Rojo",
     "maintainers": ["grojof"],
     "license": "AGPL-3",
-    "development_status": "Alpha",
+    "development_status": "Beta",
     "depends": ["report_branding", "brand_external_report_layout"],
     "data": [
         "security/document_style_security.xml",

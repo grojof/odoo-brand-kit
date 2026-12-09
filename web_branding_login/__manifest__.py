@@ -9,7 +9,7 @@
     "author": "Guillermo Rojo",
     "maintainers": ["grojof"],
     "license": "AGPL-3",
-    "development_status": "Alpha",
+    "development_status": "Beta",
     "depends": ["web_branding"],
     "data": [
         "views/branding_theme_views.xml",
